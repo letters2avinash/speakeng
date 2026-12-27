@@ -256,3 +256,30 @@ Each entry: what was decided, why, and what would change the decision. Newest ph
 ### D-051 Reporting and blocking
 - **Decision:** Reports can be filed on posts, comments, profiles and messages (reasons: harassment, sexual content, spam, hate, self-harm, scam, privacy, other). Blocking removes friendship and follows, and stops messages and profile views in both directions.
 - **Review:** Staff review the queue in the admin panel (Phase 10).
+
+## Phase 8: safety, legal and privacy
+
+### D-052 Automatic filter is empty by design
+- **Decision:** `blocked_terms` ships empty (`supabase/seed/003_safety_terms.sql`). Admins add terms after review. Each term is `reject` (refused) or `hide` (posted, hidden, and a report is opened automatically).
+- **Why:** A term list written by one team will miss Hindi, Bengali, Tamil and the other languages, and may over-block ordinary words. Native-speaker moderators must own the list. A starter list here would look finished when it is not.
+- **Needs input:** Moderator review of the starter list in each supported language.
+
+### D-053 Moderation actions are logged
+- **Decision:** Every hide, restore, delete, warn or dismissal is written to `moderation_actions` with the actor and an optional note, and the report is closed with who handled it. Staff can read and write these rows. Learners cannot.
+- **Why:** Under DPDP and the platform's own duties, the team has to show what it did and why.
+
+### D-054 Legal pages are drafts
+- **Decision:** Privacy, terms, refund and grievance pages are published as drafts, with a visible banner, and bracketed items to confirm. The grievance officer's name comes from `GRIEVANCE_OFFICER_NAME`. Until it is set, the page shows a placeholder.
+- **Why:** The brief asks for drafts marked for legal review. These are not legal advice, and they must not be presented as final.
+- **Needs input:** Counsel review, a named grievance officer, retention periods, refund windows, and governing law.
+
+### D-055 Right of access and erasure
+- **Decision:** `/api/account/export` returns the learner's own data as JSON, and it does not include speaking recordings (those stay in storage and can be requested). Account deletion anonymises the profile and removes the login (D-022).
+- **Why:** These are the two rights the product can offer now without a manual process.
+
+### D-056 Minors: summary of safeguards
+- **Decision:** Under 18 (ages 13 to 17): guardian consent before community, messages and live sessions; private profile; friends-only posts; messaging friends only; "Young learner" on leaderboards; no targeted ads and no tracking. Speaking, lessons and the leaderboard are open without consent.
+- **Why:** This follows the brief and D-011. It is listed in one place for the legal review.
+
+### D-057 No advertising or behavioural tracking
+- **Decision:** The site has no ad pixels and no third-party analytics. Error reporting (Sentry) is planned for Phase 11 and will not collect personal data beyond what is needed to debug.

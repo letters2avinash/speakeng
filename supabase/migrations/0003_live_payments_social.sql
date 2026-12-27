@@ -683,6 +683,8 @@ create policy messages_members_read on public.messages for select to authenticat
 create policy messages_send on public.messages for insert to authenticated with check (sender_id = auth.uid());
 create policy messages_delete_own on public.messages for update to authenticated
   using (sender_id = auth.uid()) with check (sender_id = auth.uid());
+create policy messages_staff_update on public.messages for update to authenticated
+  using (public.is_staff()) with check (public.is_staff());
 
 create policy notifications_own on public.notifications for select to authenticated using (user_id = auth.uid());
 create policy notifications_mark_read on public.notifications for update to authenticated
