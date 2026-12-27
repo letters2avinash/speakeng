@@ -137,3 +137,47 @@ Each entry: what was decided, why, and what would change the decision. Newest ph
 - **Decision:** `issue_certificate()` issues a code (`TE-` + 10 characters) only when every published lesson is complete. `/certificates/[code]` verifies it publicly and shows the first name only.
 - **Why:** Verification without exposing full names to the internet.
 - **Limit:** No PDF certificate yet. A printable page is shown. A PDF generator can come later.
+
+## Phase 4: speaking lab and scoring engines
+
+### D-029 Engines and the pipeline
+- **Decision:** Two adapter interfaces, both swappable through env:
+  - **Pronunciation:** Azure AI Speech REST, phoneme granularity, comprehensive dimension, en-IN, region `centralindia` by default.
+  - **Audio judge:** Gemini (`gemini-2.5-flash` by default), which takes the WAV directly. It scores fluency, grammar, vocabulary, relevance and confidence, and is told to ignore accent.
+  The orchestrator is `scoreAttempt()` in `src/lib/speech/pipeline.ts`. Missing keys fall back to mock scoring, and the result is marked `is_mock`. **Real engine errors fail the attempt** (status `failed`, code `ENGINE_UNAVAILABLE`). A learner is never shown a made-up score from a real provider failing.
+- **Why Azure and Gemini:** Azure is the mature option for phoneme-level scores with an en-IN locale and an India region. Claude does not take audio input today, so the audio judge is a non-Claude model. Gemini accepts WAV inline, at low cost.
+- **Revisit when:** A better audio model appears, or Azure's phoneme output proves too coarse for the flagged sound list.
+
+### D-030 Unscripted tasks transcribe first
+- **Decision:** Echo Chamber and Clear Voice Reading have known text, so the prompt is the reference for pronunciation. The other six tasks are unscripted. For those, Azure speech-to-text runs first and the transcript becomes the pronunciation reference.
+- **Why:** Azure's pronunciation assessment needs reference text. Transcript-as-reference measures how well the spoken words match the sounds the engine expects. It does not measure intelligibility against a target, which is weaker.
+- **Cost:** Two Azure calls for unscripted answers.
+- **Limit:** Accuracy on unscripted answers is lower than on scripted ones. The UI should not present the two as equally precise.
+
+### D-031 Cost per attempt (estimates, to verify)
+- **Decision:** Rates are in `src/lib/speech/scoring.ts` (`COST_RATES`) and stored per attempt in `speaking_scores.cost_micro_usd`.
+  - Azure pronunciation: about $1 per audio hour (unverified: the Microsoft Q&A thread and the price page would not render).
+  - Gemini 2.5 Flash audio input: about $1 per million tokens, at 32 tokens per second of audio (unverified: secondary sources).
+  - Gemini text: about $0.30 per million input and $2.50 per million output (unverified).
+- **Estimate:** A 30-second answer is about **$0.011 (roughly ₹0.9)**, mostly the pronunciation call. Monthly AI cost per learner depends on usage (see the final report).
+- **Action:** Confirm current rates on the Azure and Google pricing pages before the first paid plan launches. Update `COST_RATES`. The tests will check the arithmetic.
+
+### D-032 Scoring formula
+- **Decision:**
+  - Overall = 0.30 clarity + 0.20 fluency + 0.15 rhythm and stress + 0.15 grammar + 0.10 vocabulary + 0.10 relevance. Confidence is shown but not in the overall.
+  - Clarity = 85% engine accuracy + 15% completeness, minus penalties for issues that hurt understanding (v/w, z/j, s/sh, vowel length, added vowels).
+  - Standard mode penalises only understanding issues. Strict mode also penalises other accent differences and stress errors, at a higher weight.
+  - Bands: developing below 50, competent 50–69, proficient 70–84, advanced 85 and above.
+- **Why:** The brief asks for clarity over accent, with flags only where understanding suffers. Weights are a first proposal, to be checked against human examiner ratings before launch (a calibration task, not done here).
+
+### D-033 Storage and the 16 kHz WAV upload
+- **Decision:** The browser converts each recording to 16 kHz mono 16-bit WAV (see D-018), uploads it to `speaking-audio/<uid>/<uuid>.wav`, and then calls `submitAttemptAction`. The server checks the path belongs to the learner, checks size and the WAV header, then scores.
+- **Limit:** Serverless time limits. A scored attempt makes two or three provider calls and can take 10 to 20 seconds. Long answers may need a queue. Noted for the deploy phase.
+
+### D-034 Daily free-tier cap
+- **Decision:** Free learners get 15 scored attempts per India calendar day (`FREE_DAILY_SPEAKING_ATTEMPTS`). The cap is checked against attempts in the learner's own data (RLS). Plans can raise it (Phase 9).
+- **Why:** Engine calls cost money. Without a cap, a free account can spend without limit.
+
+### D-035 Model answers and listening
+- **Decision:** Listening prompts and model answers are read by the device's speech synthesis (free, offline on most phones). Model answers come from the judge. Mock mode returns a placeholder labelled as demo.
+- **Why:** Human-recorded model answers are a content cost. A pre-recorded answer per question can replace this later without changing the UI.

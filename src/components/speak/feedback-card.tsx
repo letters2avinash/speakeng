@@ -1,0 +1,90 @@
+"use client";
+
+import { speakText } from "./speak-utils";
+
+type Fix = { spot: string; issue: string; tip: string; severity: string };
+export type FeedbackView = {
+  overall: number;
+  band: string;
+  sub: { clarity: number; fluency: number; rhythmStress: number; grammar: number; vocabulary: number; relevance: number; confidence: number };
+  fixes: Fix[];
+  modelAnswer: string;
+  mode: string;
+};
+
+const SUB_LABELS: Array<[keyof FeedbackView["sub"], string]> = [
+  ["clarity", "Clarity"],
+  ["fluency", "Fluency"],
+  ["rhythmStress", "Rhythm and stress"],
+  ["grammar", "Grammar"],
+  ["vocabulary", "Vocabulary range"],
+  ["relevance", "Relevance"],
+  ["confidence", "Confidence"],
+];
+
+const BAND_TEXT: Record<string, string> = {
+  developing: "Developing",
+  competent: "Competent",
+  proficient: "Proficient",
+  advanced: "Advanced",
+};
+
+/** Feedback card: overall Speaking Score, sub-scores, the top fixes with exact spots, and a model answer. */
+export function FeedbackCard({ result, isMock }: { result: FeedbackView; isMock: boolean }) {
+  return (
+    <section aria-labelledby="score-title" className="rounded-3xl border border-ink-200 bg-white p-5 shadow-sm md:p-8">
+      {isMock && (
+        <p role="note" className="mb-4 rounded-lg bg-accent-100 p-3 text-sm text-ink-900">
+          Demo scoring is on. Scores are generated for testing and are not real assessments.
+        </p>
+      )}
+      <div className="flex flex-wrap items-end gap-6">
+        <div>
+          <p id="score-title" className="text-sm font-semibold uppercase tracking-wide text-brand-600">Speaking Score</p>
+          <p className="text-6xl font-bold tabular-nums" aria-label={`Speaking Score ${result.overall} out of 100`}>{result.overall}</p>
+          <p className="text-sm text-ink-700">{BAND_TEXT[result.band] ?? result.band} · {result.mode === "strict" ? "Strict mode" : "Standard mode"}</p>
+        </div>
+        <dl className="grid flex-1 grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
+          {SUB_LABELS.map(([key, label]) => (
+            <div key={key}>
+              <dt className="text-xs text-ink-500">{label}</dt>
+              <dd className="mt-1 flex items-center gap-2">
+                <span className="h-2 flex-1 rounded-full bg-ink-100" aria-hidden="true">
+                  <span className="block h-2 rounded-full bg-brand-600" style={{ width: `${result.sub[key]}%` }} />
+                </span>
+                <span className="w-8 text-right text-sm font-semibold tabular-nums">{result.sub[key]}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div className="mt-8">
+        <h3 className="font-semibold">Fix these first</h3>
+        {result.fixes.length === 0 ? (
+          <p className="mt-2 text-sm text-ink-700">Nothing that hurts understanding. Keep going.</p>
+        ) : (
+          <ol className="mt-3 space-y-3">
+            {result.fixes.map((f, i) => (
+              <li key={i} className="rounded-xl bg-ink-50 p-4">
+                <p className="text-sm">
+                  <span className="font-semibold">Spot:</span> <q className="font-medium">{f.spot}</q>
+                </p>
+                <p className="mt-1 text-sm">{f.issue}</p>
+                <p className="mt-1 text-sm text-ink-700"><span className="font-semibold">Try:</span> {f.tip}</p>
+              </li>
+            ))}
+          </ol>
+        )}
+      </div>
+
+      <div className="mt-8">
+        <h3 className="font-semibold">Model answer</h3>
+        <p className="mt-2 whitespace-pre-line text-ink-800">{result.modelAnswer}</p>
+        <button type="button" onClick={() => speakText(result.modelAnswer)} className="mt-3 min-h-11 rounded-lg border border-ink-950 px-4 text-sm font-semibold">
+          Listen to model answer
+        </button>
+      </div>
+    </section>
+  );
+}
