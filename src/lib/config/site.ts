@@ -8,7 +8,7 @@ export const BRAND = {
   parentCompany: "Preptician Edutech LLP",
   tagline: "Speak English with confidence.",
   footerLine: "TalkEng is a product of Preptician Edutech LLP",
-  logoPath: "/brand/logo.svg", // placeholder until the Preptician logo file is added
+  logoPath: "/brand/logo.png", // TalkEng logo (supplied by the owner)
   themeColor: "#4F46E5",
   backgroundColor: "#0B1020",
 } as const;
@@ -38,7 +38,7 @@ export const SOCIAL_LINKS = {
 export type SocialKey = keyof typeof SOCIAL_LINKS;
 
 /**
- * Base URL. Read from env so the domain (speakeng.pro) can be connected later
+ * Base URL. Read from env so the domain (speakeng.fun) can be connected later
  * without a code change. Falls back to the Vercel URL, then localhost.
  */
 export function siteUrl(): string {

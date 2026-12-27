@@ -4,7 +4,7 @@ Spoken English for Indian learners: grammar, vocabulary and sentence-structure c
 **TalkEng is a product of Preptician Edutech LLP.**
 
 - Contact: +91 75959 77955 (phone and WhatsApp Business) · avinash@preptician.pro
-- Domain: speakeng.pro (connected at deployment, see below)
+- Domain: speakeng.fun (connected at deployment, see below)
 - Decision log: [`DECISIONS.md`](./DECISIONS.md)
 
 ## Stack
@@ -66,7 +66,7 @@ All settings are in `.env.example`, with comments. Key switches:
 
 | Variable | Effect |
 |---|---|
-| `NEXT_PUBLIC_SITE_URL` | Base URL for links and emails. Set to `https://speakeng.pro` once the domain is live. |
+| `NEXT_PUBLIC_SITE_URL` | Base URL for links and emails. Set to `https://speakeng.fun` once the domain is live. |
 | `SPEECH_PRONUNCIATION_PROVIDER`, `SPEECH_JUDGE_PROVIDER` | `mock` or `azure` / `gemini`. A real provider needs its key, or it falls back to mock (flagged on screen). |
 | `SPEECH_STRICT_MODE_ENABLED` | Turns strict scoring on for TalkEng Plus learners. |
 | `CASHFREE_ENV` | `sandbox` (default). `production` is refused unless `ALLOW_LIVE_PAYMENTS=true`. |
@@ -81,7 +81,7 @@ All settings are in `.env.example`, with comments. Key switches:
 ### 1. Supabase
 1. Create or choose a project (region: `ap-south-1` Mumbai is closest to the audience).
 2. Apply the migrations and seeds (above).
-3. Authentication → URL configuration: set **Site URL** to `https://speakeng.pro` and add `https://speakeng.pro/auth/callback` and the Vercel preview URL to **Redirect URLs**.
+3. Authentication → URL configuration: set **Site URL** to `https://speakeng.fun` and add `https://speakeng.fun/auth/callback` and the Vercel preview URL to **Redirect URLs**.
 4. Authentication → Email: enable email confirmation. Customise templates later with the legal team.
 5. Copy the project URL, anon key and service role key into Vercel (below).
 
@@ -90,9 +90,9 @@ All settings are in `.env.example`, with comments. Key switches:
 2. Framework preset: Next.js. Build command: default. Node 22.
 3. Environment variables: every key in `.env.example`. Use production values only where approved. Keep `CASHFREE_ENV=sandbox`.
 4. Deploy. The cron job in `vercel.json` runs once a day (`0 3 * * *`). **Vercel's Hobby plan allows only daily cron.** On Pro, change it to hourly (`0 * * * *`) for one-hour webinar reminders.
-5. Add the domain `speakeng.pro` (and `www.speakeng.pro`) under Settings → Domains. Vercel shows the DNS values to use.
+5. Add the domain `speakeng.fun` (and `www.speakeng.fun`) under Settings → Domains. Vercel shows the DNS values to use.
 
-### 3. DNS at Hostinger (speakeng.pro)
+### 3. DNS at Hostinger (speakeng.fun)
 Use the values Vercel shows for your project. The usual records are:
 
 | Type | Name | Value |
@@ -104,7 +104,7 @@ Use the values Vercel shows for your project. The usual records are:
 Remove any old A or AAAA records on `@` that point elsewhere. Propagation can take a few hours.
 
 ### 4. Cashfree (sandbox)
-Webhook URL: `https://speakeng.pro/api/webhooks/cashfree`. Events: payment success and payment failed. Test with sandbox keys before any live approval.
+Webhook URL: `https://speakeng.fun/api/webhooks/cashfree`. Events: payment success and payment failed. Test with sandbox keys before any live approval.
 
 ### 5. Checks after deploy
 - `/`, `/learn`, `/speak`, `/pricing` load. `/dashboard` redirects guests to sign-in.

@@ -11,7 +11,7 @@ Each entry: what was decided, why, and what would change the decision. Newest ph
 
 ### D-002 Brand and contact in one file
 - **Decision:** Brand, contact and social links live in `src/lib/config/site.ts`. The domain comes from `NEXT_PUBLIC_SITE_URL`, falling back to `VERCEL_URL`, then localhost.
-- **Why:** The domain (speakeng.pro) is connected later. One env value changes every absolute URL. Social links are placeholders until the real pages exist.
+- **Why:** The domain (speakeng.fun) is connected later. One env value changes every absolute URL. Social links are placeholders until the real pages exist.
 
 ### D-003 Logo placeholder
 - **Decision:** `public/brand/logo.svg` is a placeholder mark. PWA PNG icons are rendered from it by `scripts/render-icons.cjs`.
@@ -373,3 +373,13 @@ Each entry: what was decided, why, and what would change the decision. Newest ph
 
 ### D-074 Deployment status
 - **Not done here:** Vercel deployment. The sandbox has no Vercel token or CLI, and the network does not allow Vercel's API. The Supabase connection is available, but both existing projects belong to other work and were left untouched (D-007).
+
+## Domain and logo update
+
+### D-075 Domain is speakeng.fun
+- **Decision:** The site's domain is `speakeng.fun` (the owner's registration). Every reference, including the default site URL, the auth redirect guidance, the email sender, the score card footer and the README, now uses it. The earlier `speakeng.pro` references in this log are superseded.
+- **Action for owner:** Add DNS records at the registrar that holds speakeng.fun, using the values Vercel shows on the project's Domains page.
+
+### D-076 Logo is the owner's supplied artwork
+- **Decision:** `public/brand/logo.png` (512 px) replaces the placeholder SVG. PWA icons (192, 512 and maskable 512) are generated from it. The placeholder SVG and its render script are removed.
+- **Note:** The supplied artwork has a white background. The icons use a white background too, so the maskable icon has a safe margin.

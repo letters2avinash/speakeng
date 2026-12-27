@@ -57,7 +57,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
             </div>
           ))}
         </div>
-        <div style={{ marginTop: "auto", fontSize: 30, color: "#CBD5E1" }}>{first} · speakeng.pro</div>
+        <div style={{ marginTop: "auto", fontSize: 30, color: "#CBD5E1" }}>{first} · speakeng.fun</div>
       </div>
     ),
     { width: 1080, height: 1080, headers: { "Cache-Control": "private, max-age=3600" } },
