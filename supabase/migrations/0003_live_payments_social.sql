@@ -1,3 +1,4 @@
+set check_function_bodies = off;
 -- 0003: live sessions, plans and payments, social feed, messaging, moderation.
 
 -- ---------------------------------------------------------------------------
