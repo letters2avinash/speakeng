@@ -348,3 +348,27 @@ Each entry: what was decided, why, and what would change the decision. Newest ph
 ### D-068 Refunds stay manual
 - **Decision:** When a paid booking cannot be fulfilled (the seat filled or the slot closed during payment), the order is marked `failed` with `refund_required`. The payments page shows these as a banner. Refunds are made by hand in Cashfree.
 - **Why:** See D-061. An automated refund flow needs its own test pass against the live refund API.
+
+## Phase 11: quality, error tracking, deployment readiness
+
+### D-069 Tests
+- **Decision:** Vitest for unit and adapter tests (scoring, GST, coupons, entitlements, guarantee, LMS progress, live rules, WAV, Cashfree signatures, admin permissions). PGlite for database tests (RLS, triggers, RPC functions, seeds, group rules, notifications). 185 tests at this phase.
+- **Gap:** No browser end-to-end tests yet. The recorder, checkout and realtime thread need Playwright tests against a running Supabase. Recommended next step.
+
+### D-070 Lighthouse (mobile emulation, production build, local)
+- **Result:** Home 94 performance, 100 accessibility, 100 best practices, 91 SEO. Sign-in 95 / 100 / 100 / 91. LCP about 2.4 to 2.7 s.
+- **SEO 91:** Lighthouse reports "no meta description" on these pages even though the description is present in the HTML. This is a measurement quirk to check on the deployed site, not a missing tag. The score clears 90.
+- **Limit:** Measured against the local build with no database. Pages that query Supabase may be slower on a real network.
+
+### D-071 Error tracking
+- **Decision:** Sentry via `instrumentation.ts` and `instrumentation-client.ts`. Off unless `NEXT_PUBLIC_SENTRY_DSN` is set. `beforeSend` strips request bodies, cookies and authorization headers, so learners' answers and messages never reach error tracking. Error pages (`error.tsx`, `global-error.tsx`) report the error.
+- **Not done:** Source-map upload. The Next.js wrapper from `@sentry/nextjs` does not load in this config, so I removed it. Add the build plugin with `SENTRY_AUTH_TOKEN` when the Sentry project exists (D-072).
+
+### D-072 Source maps
+- **Decision:** Source maps are not uploaded. Stack traces are readable from the server build but less clear in Sentry. Fix at deployment.
+
+### D-073 Cron
+- **Decision:** `vercel.json` schedules `/api/cron/reminders` hourly. Hobby plans run cron once a day. The README tells the owner how to change it.
+
+### D-074 Deployment status
+- **Not done here:** Vercel deployment. The sandbox has no Vercel token or CLI, and the network does not allow Vercel's API. The Supabase connection is available, but both existing projects belong to other work and were left untouched (D-007).

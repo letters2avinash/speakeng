@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { listCourses } from "@/lib/lms/queries";
 
-export const metadata = { title: "Learn" };
+export const metadata = { title: "Learn", description: "Grammar, vocabulary and sentence-structure courses with lessons, quizzes and certificates." };
 
 const TIER_LABEL: Record<string, string> = { free: "Free", plus: "TalkEng Plus", programme: "12-week programme" };
 const CATEGORY_LABEL: Record<string, string> = { grammar: "Grammar", vocabulary: "Vocabulary", sentence_structure: "Sentence structures" };

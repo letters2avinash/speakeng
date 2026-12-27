@@ -10,6 +10,7 @@ const securityHeaders = [
   },
 ];
 
+
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
@@ -21,4 +22,6 @@ const nextConfig = {
   },
 };
 
+// Error tracking is initialised in instrumentation.ts and instrumentation-client.ts. No build wrapper is used,
+// so source maps are not uploaded. Add the Sentry build plugin with SENTRY_AUTH_TOKEN later (see DECISIONS.md D-072).
 export default nextConfig;
