@@ -113,3 +113,27 @@ Each entry: what was decided, why, and what would change the decision. Newest ph
 
 ### D-023 Route protection
 - **Decision:** Middleware refreshes the session cookie on every request. Routes under `/dashboard`, `/account`, `/admin`, `/speak/history`, `/community/new` and `/checkout` redirect guests to sign-in with a `next` path. Pages still check roles, because middleware is not a security boundary on its own.
+
+## Phase 3: LMS
+
+### D-024 Learning order and unlock
+- **Decision:** Lessons run in order: module sort, then lesson sort. Lesson 1 is always open. Each later lesson opens when the one before it is complete. The UI uses `unlockedLessonIds()` for locks, and the database enforces the same rule in `complete_lesson()`.
+- **Why:** The brief asks for sequential unlock. Using one rule in two places, and testing both, prevents drift.
+
+### D-025 Grading happens on the server
+- **Decision:** Exercises are graded by `grade_exercise()`. Quizzes are graded by `submit_quiz()`, which scores all answers at once and records the attempt. Answer keys are never sent to the browser. Lesson completion needs a passed quiz when the lesson has one.
+- **Why:** A learner who can read the answer key will get 100%, which makes progress and certificates meaningless.
+
+### D-026 Video is unlisted YouTube via the privacy-enhanced domain
+- **Decision:** Lessons embed `youtube-nocookie.com` with `loading="lazy"`. Video IDs are stored per lesson. The seed has no IDs yet, so lessons show text only.
+- **Why:** The brief asks for unlisted YouTube videos. The no-cookie domain limits tracking, which matters for under-18 users. Lazy loading saves data on slow networks.
+- **Needs input:** The owner's unlisted video IDs.
+
+### D-027 Notes are private and served by signed URL
+- **Decision:** PDFs live in the private `lesson-notes` bucket. The lesson page creates a 10-minute signed URL only when the lesson is unlocked for that learner.
+- **Why:** Public links to course PDFs spread freely. Short-lived signed URLs keep notes with enrolled learners.
+
+### D-028 Certificates
+- **Decision:** `issue_certificate()` issues a code (`TE-` + 10 characters) only when every published lesson is complete. `/certificates/[code]` verifies it publicly and shows the first name only.
+- **Why:** Verification without exposing full names to the internet.
+- **Limit:** No PDF certificate yet. A printable page is shown. A PDF generator can come later.
