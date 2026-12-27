@@ -1,0 +1,1943 @@
+{
+  "taskTypes": [
+    {
+      "slug": "echo-chamber",
+      "name": "Echo Chamber",
+      "description": "Listen to a sentence and say it back exactly.",
+      "instructions": "You will hear one sentence. Repeat it as clearly as you can.",
+      "prepSeconds": 0,
+      "maxSeconds": 20
+    },
+    {
+      "slug": "clear-voice-reading",
+      "name": "Clear Voice Reading",
+      "description": "Read a short passage aloud with clear stress and pauses.",
+      "instructions": "You have 30 seconds to look at the passage. Then read it aloud.",
+      "prepSeconds": 30,
+      "maxSeconds": 45
+    },
+    {
+      "slug": "scene-sketch",
+      "name": "Scene Sketch",
+      "description": "Describe a scene in detail, as if to a friend who cannot see it.",
+      "instructions": "Read the scene. You have 20 seconds to plan, then describe what is happening.",
+      "prepSeconds": 20,
+      "maxSeconds": 40
+    },
+    {
+      "slug": "quick-quips",
+      "name": "Quick Quips",
+      "description": "Answer a simple everyday question in one or two sentences.",
+      "instructions": "Answer in one or two sentences. Be direct.",
+      "prepSeconds": 0,
+      "maxSeconds": 15
+    },
+    {
+      "slug": "story-relay",
+      "name": "Story Relay",
+      "description": "Read a short story, then retell it in your own words.",
+      "instructions": "The story is visible for 30 seconds. Then it hides. Retell it from memory.",
+      "prepSeconds": 30,
+      "maxSeconds": 60
+    },
+    {
+      "slug": "spotlight-talk",
+      "name": "Spotlight Talk",
+      "description": "Give a two-minute talk from a cue card.",
+      "instructions": "Plan for one minute. Then speak for up to two minutes on the topic and points given.",
+      "prepSeconds": 60,
+      "maxSeconds": 120
+    },
+    {
+      "slug": "open-floor",
+      "name": "Open Floor",
+      "description": "Discuss a question and respond to a follow-up.",
+      "instructions": "Give your opinion with at least one reason and one example.",
+      "prepSeconds": 0,
+      "maxSeconds": 60
+    },
+    {
+      "slug": "hot-seat",
+      "name": "Hot Seat",
+      "description": "Answer interview-style questions as if for a job or course.",
+      "instructions": "Answer the question as a candidate would. Use a clear example.",
+      "prepSeconds": 10,
+      "maxSeconds": 45
+    }
+  ],
+  "questions": {
+    "echo-chamber": [
+      {
+        "prompt": "The library closes at six, so please return the books before then.",
+        "keywords": [
+          "library",
+          "return"
+        ]
+      },
+      {
+        "prompt": "My cousin is preparing for the bank exam this year.",
+        "keywords": [
+          "cousin",
+          "preparing"
+        ]
+      },
+      {
+        "prompt": "Could you tell me how to reach the railway station from here?",
+        "keywords": [
+          "railway",
+          "station"
+        ]
+      },
+      {
+        "prompt": "She has been learning to play the harmonium since last summer.",
+        "keywords": [
+          "harmonium",
+          "learning"
+        ]
+      },
+      {
+        "prompt": "The bus was late, so I missed the first lecture of the day.",
+        "keywords": [
+          "late",
+          "lecture"
+        ]
+      },
+      {
+        "prompt": "Please write your roll number clearly on the answer sheet.",
+        "keywords": [
+          "roll",
+          "clearly"
+        ]
+      },
+      {
+        "prompt": "Our hostel warden checks attendance every night at ten.",
+        "keywords": [
+          "warden",
+          "attendance"
+        ]
+      },
+      {
+        "prompt": "I would like to order two masala dosas and one filter coffee.",
+        "keywords": [
+          "order",
+          "coffee"
+        ]
+      },
+      {
+        "prompt": "The power went out during the exam, but nobody panicked.",
+        "keywords": [
+          "power",
+          "panicked"
+        ]
+      },
+      {
+        "prompt": "Do you think the new metro line will reduce traffic on this road?",
+        "keywords": [
+          "metro",
+          "traffic"
+        ]
+      },
+      {
+        "prompt": "My father works as an accountant in a small textile company.",
+        "keywords": [
+          "accountant",
+          "textile"
+        ]
+      },
+      {
+        "prompt": "The teacher asked us to present our project on Monday morning.",
+        "keywords": [
+          "present",
+          "project"
+        ]
+      },
+      {
+        "prompt": "Water the plants twice a week, especially during the summer months.",
+        "keywords": [
+          "water",
+          "summer"
+        ]
+      },
+      {
+        "prompt": "I have already paid the fees, but the receipt has not arrived yet.",
+        "keywords": [
+          "receipt",
+          "fees"
+        ]
+      },
+      {
+        "prompt": "Let us meet outside the canteen after the chemistry practical.",
+        "keywords": [
+          "canteen",
+          "practical"
+        ]
+      },
+      {
+        "prompt": "The flight to Bengaluru was delayed because of heavy fog.",
+        "keywords": [
+          "flight",
+          "delayed"
+        ]
+      },
+      {
+        "prompt": "He apologised for forgetting my birthday, and I forgave him at once.",
+        "keywords": [
+          "apologised",
+          "forgave"
+        ]
+      },
+      {
+        "prompt": "The shopkeeper gave me a discount because I bought three notebooks.",
+        "keywords": [
+          "discount",
+          "notebooks"
+        ]
+      },
+      {
+        "prompt": "Our college fest will include a debate, a quiz and a dance competition.",
+        "keywords": [
+          "fest",
+          "competition"
+        ]
+      },
+      {
+        "prompt": "I usually revise for an hour before going to sleep.",
+        "keywords": [
+          "revise",
+          "hour"
+        ]
+      },
+      {
+        "prompt": "The doctor advised her to rest for at least three days.",
+        "keywords": [
+          "doctor",
+          "advised"
+        ]
+      },
+      {
+        "prompt": "Could we reschedule the interview to Thursday afternoon?",
+        "keywords": [
+          "reschedule",
+          "interview"
+        ]
+      },
+      {
+        "prompt": "They moved to Pune when their daughter got admission to the university.",
+        "keywords": [
+          "admission",
+          "university"
+        ]
+      },
+      {
+        "prompt": "It is important to keep your documents safe while you travel.",
+        "keywords": [
+          "documents",
+          "travel"
+        ]
+      },
+      {
+        "prompt": "The internet at our village is weak, so downloads take a long time.",
+        "keywords": [
+          "internet",
+          "village"
+        ]
+      },
+      {
+        "prompt": "Please switch off the fan and the lights when you leave the room.",
+        "keywords": [
+          "switch",
+          "lights"
+        ]
+      },
+      {
+        "prompt": "My sister wants to become a pilot after finishing her graduation.",
+        "keywords": [
+          "pilot",
+          "graduation"
+        ]
+      },
+      {
+        "prompt": "The cricket match was postponed because of rain in the morning.",
+        "keywords": [
+          "postponed",
+          "rain"
+        ]
+      },
+      {
+        "prompt": "Learning a new language takes patience, practice and a little courage.",
+        "keywords": [
+          "patience",
+          "courage"
+        ]
+      },
+      {
+        "prompt": "We are planning a small picnic near the lake next Sunday.",
+        "keywords": [
+          "picnic",
+          "planning"
+        ]
+      },
+      {
+        "prompt": "The bakery down the street sells the freshest bread in the area.",
+        "keywords": [
+          "bakery",
+          "freshest"
+        ]
+      },
+      {
+        "prompt": "I think the group project will be easier if we divide the work early.",
+        "keywords": [
+          "divide",
+          "project"
+        ]
+      },
+      {
+        "prompt": "Before the interview, I practised my introduction in front of the mirror.",
+        "keywords": [
+          "introduction",
+          "practised"
+        ]
+      }
+    ],
+    "clear-voice-reading": [
+      {
+        "prompt": "Every morning, Meena walks to the community library. She reads the newspaper, borrows two novels, and returns home before the sun becomes too strong.",
+        "keywords": [
+          "library",
+          "newspaper"
+        ]
+      },
+      {
+        "prompt": "The school announced a new science fair. Each student can present one experiment, and the best three projects will travel to the district competition in December.",
+        "keywords": [
+          "science",
+          "competition"
+        ]
+      },
+      {
+        "prompt": "When you apply for a passport, keep your original certificates ready. The officer may ask for your address proof, your birth certificate and two recent photographs.",
+        "keywords": [
+          "passport",
+          "documents"
+        ]
+      },
+      {
+        "prompt": "Our neighbourhood has started a cleanliness drive. Volunteers collect plastic waste every Saturday, and families are invited to join them in the park at seven.",
+        "keywords": [
+          "cleanliness",
+          "volunteers"
+        ]
+      },
+      {
+        "prompt": "Rahul had prepared for the interview for weeks. On the day itself, he arrived early, greeted the panel politely, and spoke slowly about his internship at the shop.",
+        "keywords": [
+          "interview",
+          "internship"
+        ]
+      },
+      {
+        "prompt": "The monsoon arrived two days early this year. Farmers in the valley were relieved, though the local council warned residents to avoid the low bridge near the river.",
+        "keywords": [
+          "monsoon",
+          "council"
+        ]
+      },
+      {
+        "prompt": "A good study routine begins with a clear plan. Divide your subjects into small blocks, take a short break after each block, and review your notes before bed.",
+        "keywords": [
+          "routine",
+          "revise"
+        ]
+      },
+      {
+        "prompt": "The new metro line has cut the travel time between the airport and the old city. Commuters now reach their offices in under forty minutes, even during peak hours.",
+        "keywords": [
+          "metro",
+          "commuters"
+        ]
+      },
+      {
+        "prompt": "Dear hostel residents, the water supply will be paused tomorrow from nine until noon for repairs. Please store enough water and plan your laundry accordingly.",
+        "keywords": [
+          "water",
+          "repairs"
+        ]
+      },
+      {
+        "prompt": "Sana started a small tailoring business from her home. She began with three customers, but within a year, word of mouth had brought her more orders than she could handle alone.",
+        "keywords": [
+          "business",
+          "customers"
+        ]
+      },
+      {
+        "prompt": "The museum's new gallery explains how river valley towns developed over centuries. Visitors can touch replicas of old tools and listen to short audio guides in English and Hindi.",
+        "keywords": [
+          "museum",
+          "gallery"
+        ]
+      },
+      {
+        "prompt": "Before starting a new job, read the offer letter carefully. Check the joining date, the salary structure, the working hours and the notice period you are expected to give.",
+        "keywords": [
+          "offer",
+          "salary"
+        ]
+      },
+      {
+        "prompt": "The team meeting was short but productive. We agreed on the timeline, assigned tasks to each member, and decided to review progress at the end of every week.",
+        "keywords": [
+          "meeting",
+          "timeline"
+        ]
+      },
+      {
+        "prompt": "Water conservation is everyone's responsibility. Fix leaking taps quickly, reuse water for cleaning where possible, and never leave the tap running while brushing your teeth.",
+        "keywords": [
+          "conservation",
+          "leaking"
+        ]
+      },
+      {
+        "prompt": "The mountain trail was steep but beautiful. Our group stopped near a small waterfall, ate lunch quietly, and took photographs before walking down before the evening fog.",
+        "keywords": [
+          "trail",
+          "waterfall"
+        ]
+      },
+      {
+        "prompt": "Ankita wanted to improve her English before university. She watched short news clips daily, wrote a diary entry every night, and asked a friend to correct her spoken sentences.",
+        "keywords": [
+          "english",
+          "diary"
+        ]
+      },
+      {
+        "prompt": "The bank has launched a simple app for paying bills. Customers can register with their mobile number, set a strong password and receive instant confirmation after every payment.",
+        "keywords": [
+          "bank",
+          "payment"
+        ]
+      },
+      {
+        "prompt": "Last Diwali, our family cleaned the house together, decorated the entrance with lamps and shared sweets with the neighbours. It was a day full of warmth and laughter.",
+        "keywords": [
+          "festival",
+          "neighbours"
+        ]
+      },
+      {
+        "prompt": "The community kitchen serves hot meals to workers near the construction site. Volunteers cook early each morning, and the meals are packed in steel containers to reduce waste.",
+        "keywords": [
+          "kitchen",
+          "volunteers"
+        ]
+      },
+      {
+        "prompt": "Good communication at work depends on listening as much as speaking. Ask questions when you are unsure, summarise what you heard, and confirm the next steps before you leave the room.",
+        "keywords": [
+          "communication",
+          "listening"
+        ]
+      },
+      {
+        "prompt": "The school bus route has changed this term. Parents should check the new timings on the notice board, and children must wait at the new stop near the post office.",
+        "keywords": [
+          "bus",
+          "notice"
+        ]
+      },
+      {
+        "prompt": "Many young people now start online courses to learn new skills. The best courses offer practice tasks, regular feedback and a certificate that employers can verify.",
+        "keywords": [
+          "courses",
+          "feedback"
+        ]
+      },
+      {
+        "prompt": "The train was crowded, but the passengers helped each other. An elderly woman shared her water bottle, and a student gave up his seat so a mother could sit with her child.",
+        "keywords": [
+          "train",
+          "passengers"
+        ]
+      },
+      {
+        "prompt": "Our hospital recently opened a small clinic in the district village. Nurses visit each home weekly, check blood pressure and remind families about vaccination dates.",
+        "keywords": [
+          "clinic",
+          "vaccination"
+        ]
+      },
+      {
+        "prompt": "Learning to cook teaches patience and planning. Read the recipe completely first, gather all ingredients, and keep the kitchen tidy so you can focus on the taste.",
+        "keywords": [
+          "recipe",
+          "patience"
+        ]
+      },
+      {
+        "prompt": "The river festival attracts visitors from far away. Boats decorated with flowers float slowly past the ghats while musicians play folk songs on the bank.",
+        "keywords": [
+          "festival",
+          "boats"
+        ]
+      },
+      {
+        "prompt": "In every interview, the panel wants to know how you think. Explain your reasoning step by step, admit what you do not know, and show that you are willing to learn quickly.",
+        "keywords": [
+          "interview",
+          "reasoning"
+        ]
+      },
+      {
+        "prompt": "The new health insurance scheme covers families in rural districts. They can register at a local centre with their ID card and get a card within two weeks.",
+        "keywords": [
+          "insurance",
+          "registration"
+        ]
+      },
+      {
+        "prompt": "Solar panels are becoming common on school rooftops. They reduce electricity bills, teach students about energy, and keep classrooms cool during the long afternoon hours.",
+        "keywords": [
+          "solar",
+          "energy"
+        ]
+      },
+      {
+        "prompt": "The cricket academy in our town trains children on weekends. Coaches focus on footwork, fitness and teamwork, and they invite parents to watch the final practice match each month.",
+        "keywords": [
+          "academy",
+          "teamwork"
+        ]
+      },
+      {
+        "prompt": "Rita joined the debate club to build confidence. In her first competition, she was nervous, but she spoke clearly, answered each question and made her friends proud.",
+        "keywords": [
+          "debate",
+          "confidence"
+        ]
+      },
+      {
+        "prompt": "The city library has extended its hours during the exam season. Students can now study until ten at night, and a quiet reading room is open on Sundays too.",
+        "keywords": [
+          "library",
+          "exam"
+        ]
+      }
+    ],
+    "scene-sketch": [
+      {
+        "prompt": "A crowded railway platform at dawn. Tea vendors call out, a family sits on large bags, and a loudspeaker announces a delayed train.",
+        "context": "Describe the people, the place and the mood.",
+        "keywords": [
+          "platform",
+          "vendors"
+        ]
+      },
+      {
+        "prompt": "A college canteen at lunchtime. Students share one table, a fan turns slowly, and a plate of samosas sits in the middle.",
+        "context": "Describe the scene and what the students might be talking about.",
+        "keywords": [
+          "canteen",
+          "students"
+        ]
+      },
+      {
+        "prompt": "A village market after the rain. Vegetable sellers cover their baskets with plastic, children splash in puddles, and a cycle rickshaw waits at the corner.",
+        "context": "Describe the setting and the activity.",
+        "keywords": [
+          "market",
+          "rain"
+        ]
+      },
+      {
+        "prompt": "An office desk with an open laptop, a cold cup of coffee, a stack of files and a sticky note reading 'Call the client at 3'.",
+        "context": "Describe the desk and what the worker's day might be like.",
+        "keywords": [
+          "office",
+          "files"
+        ]
+      },
+      {
+        "prompt": "A family kitchen during Diwali. A grandmother rolls out dough, a young boy arranges diyas on a tray, and the window shows fireworks in the sky.",
+        "context": "Describe the people and the feeling in the room.",
+        "keywords": [
+          "kitchen",
+          "diyas"
+        ]
+      },
+      {
+        "prompt": "A hospital waiting room in the morning. A father holds a sleeping toddler, an older man reads a newspaper, and a nurse calls out a name.",
+        "context": "Describe the room and the people waiting.",
+        "keywords": [
+          "hospital",
+          "waiting"
+        ]
+      },
+      {
+        "prompt": "A riverside ghat at sunset. Priests light small lamps, tourists take photographs, and a few boats drift slowly toward the centre of the water.",
+        "context": "Describe the scene from the viewpoint of a tourist.",
+        "keywords": [
+          "ghat",
+          "sunset"
+        ]
+      },
+      {
+        "prompt": "A school playground during the break. Some children play cricket with a tennis ball, others sit under a neem tree sharing tiffin boxes.",
+        "context": "Describe the activities and the atmosphere.",
+        "keywords": [
+          "playground",
+          "cricket"
+        ]
+      },
+      {
+        "prompt": "A bus stop on a busy highway. A woman checks her phone, a dog sleeps beside the bench, and a large truck stops with its hazard lights blinking.",
+        "context": "Describe what each person is doing.",
+        "keywords": [
+          "bus",
+          "highway"
+        ]
+      },
+      {
+        "prompt": "A small tailoring shop. A sewing machine is running, cloth rolls line the wall, and a customer stands in front of a mirror holding a half-finished kurta.",
+        "context": "Describe the shop and the customer's reaction.",
+        "keywords": [
+          "tailor",
+          "kurta"
+        ]
+      },
+      {
+        "prompt": "A computer lab in a school. Twelve students sit at screens, one teacher walks between the rows, and a projector shows a diagram of the water cycle.",
+        "context": "Describe the room and what the teacher is doing.",
+        "keywords": [
+          "lab",
+          "projector"
+        ]
+      },
+      {
+        "prompt": "A mountain village in winter. Snow covers the roofs, smoke rises from chimneys, and a small child walks ahead of a goat along a narrow path.",
+        "context": "Describe the landscape and daily life.",
+        "keywords": [
+          "mountain",
+          "snow"
+        ]
+      },
+      {
+        "prompt": "A busy hotel reception at checkout time. Guests stand in a line with suitcases, a receptionist types quickly, and a bellboy carries luggage to a waiting car.",
+        "context": "Describe the reception and the guests.",
+        "keywords": [
+          "hotel",
+          "checkout"
+        ]
+      },
+      {
+        "prompt": "A community garden on a rooftop. Tomato plants climb wooden frames, two neighbours water the beds, and a small bee hovers over a yellow flower.",
+        "context": "Describe the garden and the people caring for it.",
+        "keywords": [
+          "garden",
+          "tomato"
+        ]
+      },
+      {
+        "prompt": "A crowded metro train in the evening. Commuters hold the rail, a student reads a book, and a musician plays a bamboo flute near the door.",
+        "context": "Describe the train and the passengers.",
+        "keywords": [
+          "metro",
+          "commuters"
+        ]
+      },
+      {
+        "prompt": "A village post office with a wooden counter. An old man sends a letter, a clerk stamps an envelope, and a poster about savings accounts hangs on the wall.",
+        "context": "Describe the office and the interaction.",
+        "keywords": [
+          "post",
+          "letter"
+        ]
+      },
+      {
+        "prompt": "A cricket ground on a Sunday morning. Players warm up on the grass, a coach holds a clipboard, and spectators sit in plastic chairs under a large tree.",
+        "context": "Describe the ground and the activity.",
+        "keywords": [
+          "cricket",
+          "coach"
+        ]
+      },
+      {
+        "prompt": "A busy bakery at six in the morning. Bread trays cool on racks, a baker shapes dough, and a queue of customers waits outside the glass door.",
+        "context": "Describe the bakery and the customers.",
+        "keywords": [
+          "bakery",
+          "bread"
+        ]
+      },
+      {
+        "prompt": "A classroom after a school exam. Desks are pushed to the side, students cluster around a window, and the teacher gathers the answer sheets in a neat pile.",
+        "context": "Describe the room and how the students feel.",
+        "keywords": [
+          "classroom",
+          "exam"
+        ]
+      },
+      {
+        "prompt": "A hilltop temple at dusk. Bells ring from inside, a line of visitors climbs the stone steps, and the lights of the town appear below.",
+        "context": "Describe the view and the visitors.",
+        "keywords": [
+          "temple",
+          "steps"
+        ]
+      },
+      {
+        "prompt": "A busy airport arrivals hall. Families hold handmade welcome signs, a security officer checks a passport, and a tall man pulls a trolley with three bags.",
+        "context": "Describe the hall and the people waiting.",
+        "keywords": [
+          "airport",
+          "arrivals"
+        ]
+      },
+      {
+        "prompt": "A small library corner in a home. A shelf of old books, a reading lamp, a cat asleep on a cushion, and a half-finished cup of tea.",
+        "context": "Describe the corner and the atmosphere.",
+        "keywords": [
+          "library",
+          "cushion"
+        ]
+      },
+      {
+        "prompt": "A fishing harbour early in the morning. Boats return with nets, women sort the fish on wooden tables, and gulls circle above the water.",
+        "context": "Describe the harbour and the work being done.",
+        "keywords": [
+          "harbour",
+          "boats"
+        ]
+      },
+      {
+        "prompt": "A busy traffic junction with a red signal. Auto rickshaws wait in front, a cyclist weaves between cars, and a traffic police officer blows a whistle.",
+        "context": "Describe the junction and the people.",
+        "keywords": [
+          "junction",
+          "traffic"
+        ]
+      },
+      {
+        "prompt": "A wedding hall decorated with marigold garlands. Guests in colourful clothes talk in small groups, and a band plays softly near the stage.",
+        "context": "Describe the hall and the guests.",
+        "keywords": [
+          "wedding",
+          "garlands"
+        ]
+      },
+      {
+        "prompt": "An overcrowded street food stall at night. Steam rises from a large pan, a young vendor flips dosas, and customers hold paper plates.",
+        "context": "Describe the stall and the customers.",
+        "keywords": [
+          "stall",
+          "dosa"
+        ]
+      },
+      {
+        "prompt": "A home study table covered with textbooks, a laptop with a video lecture paused on the screen, and a glass of water next to a highlighter.",
+        "context": "Describe the table and what the student is preparing for.",
+        "keywords": [
+          "study",
+          "lecture"
+        ]
+      },
+      {
+        "prompt": "A tea estate in the hills. Pickers wearing bright scarves move along green rows, a truck waits near the gate, and mist covers the far slopes.",
+        "context": "Describe the estate and the workers.",
+        "keywords": [
+          "tea",
+          "estate"
+        ]
+      },
+      {
+        "prompt": "A community hall during a voting day. A line of citizens waits calmly, volunteers hand out water, and a notice board lists the polling booths.",
+        "context": "Describe the hall and the process.",
+        "keywords": [
+          "voting",
+          "booth"
+        ]
+      },
+      {
+        "prompt": "A small shop selling mobile phone accessories. Chargers hang on hooks, a young man repairs a screen with a tiny screwdriver, and a customer waits with a phone in hand.",
+        "context": "Describe the shop and the repair.",
+        "keywords": [
+          "shop",
+          "repair"
+        ]
+      }
+    ],
+    "quick-quips": [
+      {
+        "prompt": "What is your favourite season, and why?",
+        "keywords": [
+          "season",
+          "because"
+        ]
+      },
+      {
+        "prompt": "How do you usually travel to college or work?",
+        "keywords": [
+          "travel",
+          "usually"
+        ]
+      },
+      {
+        "prompt": "What did you have for breakfast today?",
+        "keywords": [
+          "breakfast",
+          "today"
+        ]
+      },
+      {
+        "prompt": "Which language do you use most at home?",
+        "keywords": [
+          "language",
+          "home"
+        ]
+      },
+      {
+        "prompt": "What is one app you use every day?",
+        "keywords": [
+          "app",
+          "daily"
+        ]
+      },
+      {
+        "prompt": "Do you prefer studying in the morning or at night?",
+        "keywords": [
+          "morning",
+          "night"
+        ]
+      },
+      {
+        "prompt": "What subject do you find the hardest, and why?",
+        "keywords": [
+          "subject",
+          "hardest"
+        ]
+      },
+      {
+        "prompt": "Who is the person you admire most?",
+        "keywords": [
+          "admire",
+          "person"
+        ]
+      },
+      {
+        "prompt": "What would you do with a free day?",
+        "keywords": [
+          "free",
+          "day"
+        ]
+      },
+      {
+        "prompt": "Do you like cooking? Why or why not?",
+        "keywords": [
+          "cooking",
+          "why"
+        ]
+      },
+      {
+        "prompt": "What is the best book you have read recently?",
+        "keywords": [
+          "book",
+          "recently"
+        ]
+      },
+      {
+        "prompt": "How many hours do you sleep on a normal night?",
+        "keywords": [
+          "sleep",
+          "hours"
+        ]
+      },
+      {
+        "prompt": "What is your favourite festival?",
+        "keywords": [
+          "festival",
+          "favourite"
+        ]
+      },
+      {
+        "prompt": "Would you rather live in a city or a village?",
+        "keywords": [
+          "city",
+          "village"
+        ]
+      },
+      {
+        "prompt": "What is one goal you have for this year?",
+        "keywords": [
+          "goal",
+          "year"
+        ]
+      },
+      {
+        "prompt": "Which sport do you enjoy watching?",
+        "keywords": [
+          "sport",
+          "watching"
+        ]
+      },
+      {
+        "prompt": "What is the first thing you do when you wake up?",
+        "keywords": [
+          "wake",
+          "first"
+        ]
+      },
+      {
+        "prompt": "Do you use public transport often?",
+        "keywords": [
+          "public",
+          "transport"
+        ]
+      },
+      {
+        "prompt": "What is a small thing that makes you happy?",
+        "keywords": [
+          "small",
+          "happy"
+        ]
+      },
+      {
+        "prompt": "Where would you like to travel next?",
+        "keywords": [
+          "travel",
+          "next"
+        ]
+      },
+      {
+        "prompt": "How do you usually relax after a busy day?",
+        "keywords": [
+          "relax",
+          "busy"
+        ]
+      },
+      {
+        "prompt": "What do you usually order at a restaurant?",
+        "keywords": [
+          "order",
+          "restaurant"
+        ]
+      },
+      {
+        "prompt": "Is there a skill you would like to learn quickly?",
+        "keywords": [
+          "skill",
+          "learn"
+        ]
+      },
+      {
+        "prompt": "What time do you usually reach your classroom or office?",
+        "keywords": [
+          "time",
+          "reach"
+        ]
+      },
+      {
+        "prompt": "Do you prefer tea or coffee, and why?",
+        "keywords": [
+          "tea",
+          "coffee"
+        ]
+      },
+      {
+        "prompt": "What is one thing you would change about your town?",
+        "keywords": [
+          "change",
+          "town"
+        ]
+      },
+      {
+        "prompt": "Who helps you most with your studies or work?",
+        "keywords": [
+          "helps",
+          "most"
+        ]
+      },
+      {
+        "prompt": "What kind of music do you listen to on the bus?",
+        "keywords": [
+          "music",
+          "bus"
+        ]
+      },
+      {
+        "prompt": "How do you keep in touch with your family?",
+        "keywords": [
+          "family",
+          "touch"
+        ]
+      },
+      {
+        "prompt": "Describe your ideal weekend in one sentence.",
+        "keywords": [
+          "weekend",
+          "ideal"
+        ]
+      },
+      {
+        "prompt": "What is one question you would ask a famous scientist?",
+        "keywords": [
+          "question",
+          "scientist"
+        ]
+      }
+    ],
+    "story-relay": [
+      {
+        "prompt": "Retell the story in your own words, including the main problem and how it was solved.",
+        "context": "Ravi had saved two hundred rupees to buy a bicycle for his delivery job. On the way to the shop, his bag tore and the money fell into a drain. An elderly vendor saw it, fished out every note and returned them. Ravi thanked him and promised to return the favour one day. Three months later, the same vendor's cart broke near Ravi's stop, and Ravi helped him repair it.",
+        "keywords": [
+          "bicycle",
+          "vendor"
+        ]
+      },
+      {
+        "prompt": "Retell the story in your own words, including the setting and the outcome.",
+        "context": "Priya was nervous about her first class presentation at a new college. She practised in front of her mirror every night. On the day, her voice shook at the start, but she looked at her notes, took a breath and spoke slowly. The class applauded, and the teacher asked her to lead the next group.",
+        "keywords": [
+          "presentation",
+          "nervous"
+        ]
+      },
+      {
+        "prompt": "Retell the story in your own words, focusing on the choices the family made.",
+        "context": "The Sharma family had to move to a new city for the father's job. The children were unhappy about leaving their school. The mother suggested that each child choose one thing to bring along and one thing to explore in the new city. Within a month, the children had joined a football team and a painting club.",
+        "keywords": [
+          "family",
+          "move"
+        ]
+      },
+      {
+        "prompt": "Retell the story in your own words, including what the customer wanted.",
+        "context": "A customer came into a small electronics shop, angry that his phone charger had stopped working after two days. The shop owner listened carefully, checked the cable, and found a loose connection. He repaired it at no charge, gave the customer a new cable as a gift, and wrote the repair date in a notebook.",
+        "keywords": [
+          "shop",
+          "charger"
+        ]
+      },
+      {
+        "prompt": "Retell the story in your own words, focusing on the surprise at the end.",
+        "context": "Meenakshi had entered a village quiz competition and expected to lose. The final round came down to one question about the state's rivers. She remembered a lesson from her grandfather's stories and answered correctly. The prize was a set of books, and she shared them with the younger students at the library.",
+        "keywords": [
+          "quiz",
+          "grandfather"
+        ]
+      },
+      {
+        "prompt": "Retell the story in your own words, including the problem and the decision.",
+        "context": "A group of four students planned a trip to the hills but only had enough money for three. Instead of leaving one friend behind, they planned a shorter day trip to a nearby lake that cost less. Everyone agreed, packed simple lunches and had a relaxed day with games and photos.",
+        "keywords": [
+          "trip",
+          "decision"
+        ]
+      },
+      {
+        "prompt": "Retell the story in your own words, focusing on how the boy changed.",
+        "context": "Arjun always avoided speaking in class because he feared making mistakes. His English teacher gave him a small role in a school play, a single line to say on stage. He practised it with his sister until it felt natural. On the night, he delivered the line clearly and felt proud for the first time.",
+        "keywords": [
+          "class",
+          "play"
+        ]
+      },
+      {
+        "prompt": "Retell the story in your own words, including who helped and how.",
+        "context": "When the power went out during a long exam practice session, the students sat in a dark room and felt stuck. A senior student turned on a small battery lamp, and another gave out extra paper. They finished the paper together, and the teacher allowed them an extra fifteen minutes.",
+        "keywords": [
+          "power",
+          "exam"
+        ]
+      },
+      {
+        "prompt": "Retell the story in your own words, including the reason for the delay.",
+        "context": "The village bus was late for the third time that week. Parents at the stop grew frustrated. A teacher asked the driver why, and learned that the bus had no fuel for the first trip. The village council arranged a fuel schedule, and the buses have been on time since.",
+        "keywords": [
+          "bus",
+          "delay"
+        ]
+      },
+      {
+        "prompt": "Retell the story in your own words, focusing on the final result.",
+        "context": "Kavita wanted to start a small business selling handmade candles. She had no savings, so she sold her old laptop and bought wax and wicks. Her first batch sold out in a week. Friends shared her page, and she now employs two women from her neighbourhood.",
+        "keywords": [
+          "business",
+          "candles"
+        ]
+      },
+      {
+        "prompt": "Retell the story in your own words, including the mistake and how it was fixed.",
+        "context": "Tanvir submitted his scholarship form with the wrong date of birth. The office rejected it and said he had to apply again. Instead of giving up, he visited the office in person, explained the mistake and showed his certificate. The clerk corrected the record the same day.",
+        "keywords": [
+          "scholarship",
+          "form"
+        ]
+      },
+      {
+        "prompt": "Retell the story in your own words, including the place and the people.",
+        "context": "A small town library was closing because it had no funds. The retired teacher who ran it asked residents for help. Children organised a book drive, a shopkeeper donated shelves, and a software engineer set up a simple online catalogue. The library reopened after two months.",
+        "keywords": [
+          "library",
+          "town"
+        ]
+      },
+      {
+        "prompt": "Retell the story in your own words, focusing on what the traveller learned.",
+        "context": "A tourist got lost in an old city and asked for directions in broken Hindi. Instead of laughing, a shopkeeper drew a small map on a paper bag and walked him to the main road. The tourist learned that a smile and a simple gesture can say a lot.",
+        "keywords": [
+          "tourist",
+          "directions"
+        ]
+      },
+      {
+        "prompt": "Retell the story in your own words, including the challenge and the solution.",
+        "context": "A farmer noticed that his tomatoes were cracking after heavy rain. A neighbour suggested covering the rows with a plastic sheet on cloudy days. The farmer tried it, the crop improved, and he began sharing the method with the other families in the village.",
+        "keywords": [
+          "farmer",
+          "tomatoes"
+        ]
+      },
+      {
+        "prompt": "Retell the story in your own words, including what the girl decided to do.",
+        "context": "Neha received a job offer in another city just before her final exams. She was worried about leaving her family and her friends. After a long talk with her parents, she accepted the offer and promised to study for the exams from her new hostel.",
+        "keywords": [
+          "offer",
+          "exams"
+        ]
+      },
+      {
+        "prompt": "Retell the story in your own words, focusing on the teamwork.",
+        "context": "The office relocated on a Friday, and the team had only one day to pack everything. Each person took responsibility for one room. By evening, every desk was set up, the printers were working and a welcome note was on the door of the new office.",
+        "keywords": [
+          "office",
+          "team"
+        ]
+      },
+      {
+        "prompt": "Retell the story in your own words, including the lesson for the young boy.",
+        "context": "Rohan broke his neighbour's window while playing cricket. He was afraid to tell his parents. Eventually he told them the truth, and his father took him to apologise. The neighbour accepted the apology and asked Rohan to help with a small garden project.",
+        "keywords": [
+          "cricket",
+          "apology"
+        ]
+      },
+      {
+        "prompt": "Retell the story in your own words, including the reason the speaker was grateful.",
+        "context": "A retired engineer volunteered to teach maths to children in a slum school. At first only three students came. He kept going, changed his methods to use games, and within a year the class had forty students, and several of them won scholarships.",
+        "keywords": [
+          "engineer",
+          "maths"
+        ]
+      },
+      {
+        "prompt": "Retell the story in your own words, focusing on the change in the town.",
+        "context": "The river in the town had become polluted with waste. A group of young women started a weekly clean-up drive. They recruited schools and shopkeepers to join. After a year, the water was clearer, and fish had returned to the shallow areas.",
+        "keywords": [
+          "river",
+          "clean-up"
+        ]
+      },
+      {
+        "prompt": "Retell the story in your own words, including the reason the friends argued.",
+        "context": "Two friends had planned a project together, but they disagreed about the topic. Instead of shouting, they wrote down the strengths of each idea. They found a plan that used both, and their project won the first prize at the science fair.",
+        "keywords": [
+          "friends",
+          "project"
+        ]
+      },
+      {
+        "prompt": "Retell the story in your own words, including how the doctor helped.",
+        "context": "An old woman came to the clinic alone and did not understand the prescription. The young doctor spoke slowly, drew a simple chart of the dosage and asked her to repeat the instructions. She left with confidence and a smile.",
+        "keywords": [
+          "doctor",
+          "prescription"
+        ]
+      },
+      {
+        "prompt": "Retell the story in your own words, focusing on the choice the athlete made.",
+        "context": "A young runner was offered a place in a state team, but her family needed her help at home. She talked to her coach, who arranged evening practice near her house. She joined the team and continued to support her family.",
+        "keywords": [
+          "runner",
+          "team"
+        ]
+      },
+      {
+        "prompt": "Retell the story in your own words, including what the boy did at the station.",
+        "context": "At a crowded railway station, a boy noticed a lost child crying near the ticket counter. He stayed with the child, found the station staff and helped them announce the child's name. The parents arrived within ten minutes, and they thanked him warmly.",
+        "keywords": [
+          "station",
+          "child"
+        ]
+      },
+      {
+        "prompt": "Retell the story in your own words, focusing on the new habit the man built.",
+        "context": "A man who had not exercised for years decided to walk for twenty minutes each morning. The first week was hard, and he almost gave up. He chose a route through a quiet park and invited a neighbour to walk with him. After six months, he felt stronger and sleeping was easier.",
+        "keywords": [
+          "walk",
+          "habit"
+        ]
+      },
+      {
+        "prompt": "Retell the story in your own words, including what the family did with the money.",
+        "context": "A family found an old envelope with a small sum of money in their grandfather's trunk. Instead of spending it, they decided to donate it to the village school library. The children chose the books together, and the librarian placed a plaque with their grandfather's name.",
+        "keywords": [
+          "family",
+          "library"
+        ]
+      },
+      {
+        "prompt": "Retell the story in your own words, focusing on the turning point.",
+        "context": "A young cook worked in a small restaurant that was about to close. He suggested a simple lunch menu for office workers nearby. The owner agreed to try it for a month. Within weeks, the lunch rush had saved the restaurant, and the cook became the head chef.",
+        "keywords": [
+          "cook",
+          "restaurant"
+        ]
+      },
+      {
+        "prompt": "Retell the story in your own words, including the reason the boy returned the money.",
+        "context": "Sunil found a wallet on the bus with a photo ID and some cash. Instead of keeping it, he took the wallet to the bus depot. The conductor called the owner, a nurse who had been searching for it since morning. She offered a reward, but Sunil asked only for a thank-you note for his school.",
+        "keywords": [
+          "wallet",
+          "returned"
+        ]
+      },
+      {
+        "prompt": "Retell the story in your own words, focusing on how the team recovered from the setback.",
+        "context": "The school robotics team's robot broke down an hour before the regional contest. The students stayed calm, split into two groups, and rebuilt the arm with spare parts. They finished with four minutes to spare and placed second.",
+        "keywords": [
+          "robotics",
+          "setback"
+        ]
+      },
+      {
+        "prompt": "Retell the story in your own words, including the offer and the decision.",
+        "context": "A company offered Divya a job in Mumbai, but her grandmother was living alone in their village. Divya asked for a three-month remote start so she could check on her grandmother each week. The company agreed, and she has been working from the village since.",
+        "keywords": [
+          "offer",
+          "grandmother"
+        ]
+      },
+      {
+        "prompt": "Retell the story in your own words, focusing on the lesson the old man shared.",
+        "context": "An old fisherman sat on the harbour wall every evening, mending nets. A young visitor asked him why he never rushed. He said that a net mended in a hurry tears in the first storm. The visitor slowed down, learned the knots, and came back the next year to help.",
+        "keywords": [
+          "fisherman",
+          "nets"
+        ]
+      }
+    ],
+    "spotlight-talk": [
+      {
+        "prompt": "Talk about a place you visited that changed how you see your country.",
+        "context": "Explain where you went, what you saw or learned there, and why it stayed with you.",
+        "keywords": [
+          "place",
+          "changed"
+        ]
+      },
+      {
+        "prompt": "Talk about a teacher who influenced you.",
+        "context": "Describe who they were, what they taught you, and how it has helped you since.",
+        "keywords": [
+          "teacher",
+          "influenced"
+        ]
+      },
+      {
+        "prompt": "Talk about a time you learned something from a mistake.",
+        "context": "Explain what happened, what you did next and what you would do differently.",
+        "keywords": [
+          "mistake",
+          "learned"
+        ]
+      },
+      {
+        "prompt": "Talk about a festival that matters to your family.",
+        "context": "Describe how your family celebrates it and what you enjoy most.",
+        "keywords": [
+          "festival",
+          "family"
+        ]
+      },
+      {
+        "prompt": "Talk about a book, film or show that made you think differently.",
+        "context": "Say what it is about, what it made you think and whether you would recommend it.",
+        "keywords": [
+          "book",
+          "think"
+        ]
+      },
+      {
+        "prompt": "Talk about a skill you would like to learn in the next year.",
+        "context": "Explain why you want it, how you will learn it and how it could help your future.",
+        "keywords": [
+          "skill",
+          "future"
+        ]
+      },
+      {
+        "prompt": "Talk about a person in your community who helps others.",
+        "context": "Describe what they do, how they started and what impact they have had.",
+        "keywords": [
+          "community",
+          "helps"
+        ]
+      },
+      {
+        "prompt": "Talk about a time you had to adapt to a big change.",
+        "context": "Describe the change, how you felt at first and what helped you adjust.",
+        "keywords": [
+          "change",
+          "adapt"
+        ]
+      },
+      {
+        "prompt": "Talk about your favourite way to spend a holiday.",
+        "context": "Explain where you go, who you go with and what makes it special.",
+        "keywords": [
+          "holiday",
+          "favourite"
+        ]
+      },
+      {
+        "prompt": "Talk about a problem in your town that needs attention.",
+        "context": "Describe the problem, its effects on people and one practical idea to solve it.",
+        "keywords": [
+          "problem",
+          "town"
+        ]
+      },
+      {
+        "prompt": "Talk about a food you associate with your childhood.",
+        "context": "Describe what it is, how it is made or served, and the memory you connect with it.",
+        "keywords": [
+          "food",
+          "childhood"
+        ]
+      },
+      {
+        "prompt": "Talk about a risk you took that paid off.",
+        "context": "Explain what the risk was, why you chose it and what you gained.",
+        "keywords": [
+          "risk",
+          "paid"
+        ]
+      },
+      {
+        "prompt": "Talk about a piece of technology that has changed daily life for families like yours.",
+        "context": "Describe the technology, its benefits and any drawbacks you have noticed.",
+        "keywords": [
+          "technology",
+          "benefits"
+        ]
+      },
+      {
+        "prompt": "Talk about a goal you set for yourself and how you are working toward it.",
+        "context": "Explain the goal, your plan and the first step you have already taken.",
+        "keywords": [
+          "goal",
+          "plan"
+        ]
+      },
+      {
+        "prompt": "Talk about a sport or game that taught you about teamwork.",
+        "context": "Describe the game, the team roles and a moment when teamwork made the difference.",
+        "keywords": [
+          "sport",
+          "teamwork"
+        ]
+      },
+      {
+        "prompt": "Talk about a job you would like to do and why it suits you.",
+        "context": "Describe the job, the skills it needs and the steps you would take to get there.",
+        "keywords": [
+          "job",
+          "skills"
+        ]
+      },
+      {
+        "prompt": "Talk about a friendship that has lasted a long time.",
+        "context": "Explain how you met, what you share and what you value most about your friend.",
+        "keywords": [
+          "friendship",
+          "value"
+        ]
+      },
+      {
+        "prompt": "Talk about a time when kindness from a stranger surprised you.",
+        "context": "Describe the situation, the stranger's action and how it affected you.",
+        "keywords": [
+          "kindness",
+          "stranger"
+        ]
+      },
+      {
+        "prompt": "Talk about a local market you enjoy and what you find there.",
+        "context": "Describe the market, the sellers, the sights and sounds, and why you go.",
+        "keywords": [
+          "market",
+          "sellers"
+        ]
+      },
+      {
+        "prompt": "Talk about an invention you think will help students in the next decade.",
+        "context": "Describe the invention, how it works and how it would help learners.",
+        "keywords": [
+          "invention",
+          "students"
+        ]
+      },
+      {
+        "prompt": "Talk about a time you disagreed with a family member and how you resolved it.",
+        "context": "Explain the disagreement, what each person felt and how you reached a solution.",
+        "keywords": [
+          "disagreed",
+          "resolved"
+        ]
+      },
+      {
+        "prompt": "Talk about the best advice you have received about money.",
+        "context": "Describe the advice, who gave it and how you have used it.",
+        "keywords": [
+          "advice",
+          "money"
+        ]
+      },
+      {
+        "prompt": "Talk about a public space you value, such as a park, library or ghat.",
+        "context": "Describe what it looks like, who uses it and why it matters to you.",
+        "keywords": [
+          "public",
+          "space"
+        ]
+      },
+      {
+        "prompt": "Talk about an experience that made you more confident.",
+        "context": "Describe what you were afraid of, what you did and how you feel now.",
+        "keywords": [
+          "confident",
+          "experience"
+        ]
+      },
+      {
+        "prompt": "Talk about a tradition in your family that you want to keep.",
+        "context": "Describe the tradition, its origin if you know it, and why you want it to continue.",
+        "keywords": [
+          "tradition",
+          "keep"
+        ]
+      },
+      {
+        "prompt": "Talk about a time you helped someone learn something new.",
+        "context": "Describe who you helped, how you explained it and what you learned from teaching.",
+        "keywords": [
+          "helped",
+          "learn"
+        ]
+      },
+      {
+        "prompt": "Talk about the most useful app or tool you use for your studies or work.",
+        "context": "Describe what it does, how you use it and one limitation you have noticed.",
+        "keywords": [
+          "app",
+          "tool"
+        ]
+      },
+      {
+        "prompt": "Talk about a place in your home that you think of as your own.",
+        "context": "Describe the place, what you do there and what makes it special for you.",
+        "keywords": [
+          "home",
+          "place"
+        ]
+      },
+      {
+        "prompt": "Talk about how you prepare for an important exam or interview.",
+        "context": "Describe your routine, the mistakes you avoid and one tip you would share.",
+        "keywords": [
+          "prepare",
+          "exam"
+        ]
+      },
+      {
+        "prompt": "Talk about a moment in your life when you felt truly proud.",
+        "context": "Describe what led to the moment, who was there and why it mattered.",
+        "keywords": [
+          "proud",
+          "moment"
+        ]
+      }
+    ],
+    "open-floor": [
+      {
+        "prompt": "Should students in India be allowed to choose their own subjects after class 10?",
+        "context": "Give your opinion, one reason and one example. A follow-up question will follow.",
+        "keywords": [
+          "subjects",
+          "opinion"
+        ]
+      },
+      {
+        "prompt": "Is it better to live in a city or in a village for young adults?",
+        "context": "Give your view and support it with one reason and one example.",
+        "keywords": [
+          "city",
+          "village"
+        ]
+      },
+      {
+        "prompt": "Do you think social media helps or harms students' learning?",
+        "context": "Give your opinion with one reason and one example.",
+        "keywords": [
+          "social media",
+          "learning"
+        ]
+      },
+      {
+        "prompt": "Should public transport be free for students?",
+        "context": "Give your view with one reason and one example.",
+        "keywords": [
+          "transport",
+          "students"
+        ]
+      },
+      {
+        "prompt": "Is it important for children to learn a second Indian language at school?",
+        "context": "State your opinion and why it matters, with an example.",
+        "keywords": [
+          "language",
+          "children"
+        ]
+      },
+      {
+        "prompt": "Should a company allow employees to work from home every day?",
+        "context": "Give your opinion and one example of a benefit or a problem.",
+        "keywords": [
+          "work from home",
+          "employees"
+        ]
+      },
+      {
+        "prompt": "Do you think online courses can replace classroom teaching?",
+        "context": "Give your view, one reason and a clear example.",
+        "keywords": [
+          "online",
+          "classroom"
+        ]
+      },
+      {
+        "prompt": "Should festivals be celebrated in a quieter, more eco-friendly way?",
+        "context": "Share your opinion and one practical example.",
+        "keywords": [
+          "festivals",
+          "eco"
+        ]
+      },
+      {
+        "prompt": "Is it better to save money or to spend it on experiences?",
+        "context": "Give your view with a reason and an example from your own life.",
+        "keywords": [
+          "save",
+          "experiences"
+        ]
+      },
+      {
+        "prompt": "Should schools teach financial literacy as a compulsory subject?",
+        "context": "Say what you think and why, with one example.",
+        "keywords": [
+          "financial",
+          "school"
+        ]
+      },
+      {
+        "prompt": "Do you think parents should choose their children's careers?",
+        "context": "Give your opinion and one reason. Consider both sides briefly.",
+        "keywords": [
+          "parents",
+          "career"
+        ]
+      },
+      {
+        "prompt": "Should smartphones be banned in classrooms?",
+        "context": "Give your view with a reason and a suggestion for a sensible rule.",
+        "keywords": [
+          "smartphones",
+          "classroom"
+        ]
+      },
+      {
+        "prompt": "Is it fair that some students get extra coaching while others cannot afford it?",
+        "context": "Share your view and one example of how schools can help.",
+        "keywords": [
+          "coaching",
+          "fair"
+        ]
+      },
+      {
+        "prompt": "Do you think English should be the main language of business in India?",
+        "context": "Give your opinion and one example of how language affects opportunity.",
+        "keywords": [
+          "english",
+          "business"
+        ]
+      },
+      {
+        "prompt": "Should young people be encouraged to start a business before they finish college?",
+        "context": "Give your view, one reason and one example.",
+        "keywords": [
+          "business",
+          "college"
+        ]
+      },
+      {
+        "prompt": "Is reading printed books still important in the digital age?",
+        "context": "State your opinion, one reason and one example.",
+        "keywords": [
+          "books",
+          "digital"
+        ]
+      },
+      {
+        "prompt": "Should cities invest more in cycling lanes than in new roads?",
+        "context": "Give your opinion and one reason, with an example.",
+        "keywords": [
+          "cycling",
+          "roads"
+        ]
+      },
+      {
+        "prompt": "Do you think sports should be a required part of the school timetable?",
+        "context": "Share your view and one reason with an example.",
+        "keywords": [
+          "sports",
+          "timetable"
+        ]
+      },
+      {
+        "prompt": "Should people be encouraged to learn to code even if they are not studying computer science?",
+        "context": "State your opinion and give one example.",
+        "keywords": [
+          "coding",
+          "learn"
+        ]
+      },
+      {
+        "prompt": "Is it better to work for a large company or a small one early in your career?",
+        "context": "Give your view with a reason and a clear example.",
+        "keywords": [
+          "company",
+          "career"
+        ]
+      },
+      {
+        "prompt": "Should governments make healthcare free for all families?",
+        "context": "Give your opinion and one reason, with an example.",
+        "keywords": [
+          "healthcare",
+          "government"
+        ]
+      },
+      {
+        "prompt": "Do you think tourism helps or harms small hill towns?",
+        "context": "Share your view and one example.",
+        "keywords": [
+          "tourism",
+          "towns"
+        ]
+      },
+      {
+        "prompt": "Should adults spend more time learning new things after they start working?",
+        "context": "Give your view and one reason, with an example.",
+        "keywords": [
+          "adults",
+          "learning"
+        ]
+      },
+      {
+        "prompt": "Do you think online shopping is good for small local shopkeepers?",
+        "context": "Give your opinion with one reason and one example.",
+        "keywords": [
+          "online",
+          "shopkeepers"
+        ]
+      },
+      {
+        "prompt": "Should students be graded only on exams, or also on projects and presentations?",
+        "context": "Share your opinion, one reason and one example.",
+        "keywords": [
+          "grades",
+          "projects"
+        ]
+      },
+      {
+        "prompt": "Is it right for schools to ban mobile phones completely?",
+        "context": "State your view and one reason, with an example.",
+        "keywords": [
+          "mobile",
+          "schools"
+        ]
+      },
+      {
+        "prompt": "Should more women be encouraged to take up engineering and science?",
+        "context": "Give your opinion and one example.",
+        "keywords": [
+          "women",
+          "engineering"
+        ]
+      },
+      {
+        "prompt": "Do you think machine translation will make learning languages less important?",
+        "context": "Give your opinion, one reason and an example.",
+        "keywords": [
+          "translation",
+          "languages"
+        ]
+      },
+      {
+        "prompt": "Should every city have a free public library open late at night?",
+        "context": "Share your view and one reason with an example.",
+        "keywords": [
+          "library",
+          "public"
+        ]
+      },
+      {
+        "prompt": "Is it better to have one close friend or many friends in a group?",
+        "context": "Give your opinion with one reason and one example.",
+        "keywords": [
+          "friend",
+          "group"
+        ]
+      },
+      {
+        "prompt": "Should governments limit the use of plastic bags in every district?",
+        "context": "State your view, one reason and one practical example.",
+        "keywords": [
+          "plastic",
+          "bags"
+        ]
+      }
+    ],
+    "hot-seat": [
+      {
+        "prompt": "Tell me about yourself and why you are applying for this role.",
+        "keywords": [
+          "yourself",
+          "role"
+        ]
+      },
+      {
+        "prompt": "Describe a time you handled a difficult customer or person.",
+        "keywords": [
+          "difficult",
+          "handled"
+        ]
+      },
+      {
+        "prompt": "What is your greatest strength, and how have you used it at work or in college?",
+        "keywords": [
+          "strength",
+          "example"
+        ]
+      },
+      {
+        "prompt": "Where do you see yourself in three years?",
+        "keywords": [
+          "three years",
+          "goals"
+        ]
+      },
+      {
+        "prompt": "Why should we choose you over other candidates?",
+        "keywords": [
+          "choose",
+          "candidates"
+        ]
+      },
+      {
+        "prompt": "Tell me about a project you are proud of.",
+        "keywords": [
+          "project",
+          "proud"
+        ]
+      },
+      {
+        "prompt": "How do you handle pressure when deadlines are close?",
+        "keywords": [
+          "pressure",
+          "deadlines"
+        ]
+      },
+      {
+        "prompt": "What would your previous teacher or manager say about you?",
+        "keywords": [
+          "teacher",
+          "manager"
+        ]
+      },
+      {
+        "prompt": "Describe a time you worked in a team that did not agree with you.",
+        "keywords": [
+          "team",
+          "agree"
+        ]
+      },
+      {
+        "prompt": "What motivates you to keep learning?",
+        "keywords": [
+          "motivates",
+          "learning"
+        ]
+      },
+      {
+        "prompt": "Why did you choose your current course or field of study?",
+        "keywords": [
+          "course",
+          "chose"
+        ]
+      },
+      {
+        "prompt": "What is a weakness you are working on, and how?",
+        "keywords": [
+          "weakness",
+          "working"
+        ]
+      },
+      {
+        "prompt": "How would you explain a complex idea to a child?",
+        "keywords": [
+          "explain",
+          "simple"
+        ]
+      },
+      {
+        "prompt": "Describe a time you took the initiative without being asked.",
+        "keywords": [
+          "initiative",
+          "asked"
+        ]
+      },
+      {
+        "prompt": "What do you know about our company, and why do you want to join?",
+        "keywords": [
+          "company",
+          "join"
+        ]
+      },
+      {
+        "prompt": "How do you manage your time when you have many tasks?",
+        "keywords": [
+          "time",
+          "tasks"
+        ]
+      },
+      {
+        "prompt": "Tell me about a time you made a mistake at work or in school.",
+        "keywords": [
+          "mistake",
+          "lesson"
+        ]
+      },
+      {
+        "prompt": "What kind of work environment helps you do your best?",
+        "keywords": [
+          "environment",
+          "best"
+        ]
+      },
+      {
+        "prompt": "How would you respond if you disagreed with your supervisor?",
+        "keywords": [
+          "disagree",
+          "supervisor"
+        ]
+      },
+      {
+        "prompt": "Describe a goal you achieved and the steps you took.",
+        "keywords": [
+          "goal",
+          "steps"
+        ]
+      },
+      {
+        "prompt": "What do you do when you do not understand a task?",
+        "keywords": [
+          "understand",
+          "task"
+        ]
+      },
+      {
+        "prompt": "Why do you think you are suited to customer-facing work?",
+        "keywords": [
+          "customer",
+          "suited"
+        ]
+      },
+      {
+        "prompt": "Tell me about a skill you learned recently and how you learned it.",
+        "keywords": [
+          "skill",
+          "learned"
+        ]
+      },
+      {
+        "prompt": "How do you stay organised when working from home?",
+        "keywords": [
+          "organised",
+          "home"
+        ]
+      },
+      {
+        "prompt": "What is the most important lesson you have learned from a job or internship?",
+        "keywords": [
+          "lesson",
+          "internship"
+        ]
+      },
+      {
+        "prompt": "How would you handle a situation where a colleague is not pulling their weight?",
+        "keywords": [
+          "colleague",
+          "weight"
+        ]
+      },
+      {
+        "prompt": "Why are you interested in a career in English teaching or communication?",
+        "keywords": [
+          "career",
+          "communication"
+        ]
+      },
+      {
+        "prompt": "Describe how you make decisions when information is incomplete.",
+        "keywords": [
+          "decisions",
+          "incomplete"
+        ]
+      },
+      {
+        "prompt": "What would you do in your first 30 days in this role?",
+        "keywords": [
+          "first",
+          "30 days"
+        ]
+      },
+      {
+        "prompt": "Do you have any questions for us about the role or the team?",
+        "keywords": [
+          "questions",
+          "team"
+        ]
+      },
+      {
+        "prompt": "What does success look like for you in a job?",
+        "keywords": [
+          "success",
+          "job"
+        ]
+      }
+    ]
+  }
+}

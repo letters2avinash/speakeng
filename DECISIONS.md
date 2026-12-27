@@ -28,3 +28,64 @@ Each entry: what was decided, why, and what would change the decision. Newest ph
 
 ### D-006 Security headers
 - **Decision:** Strict-Transport-Security, nosniff, Referrer-Policy, frame and permissions headers set in `next.config.mjs`. Microphone is allowed for the same origin only (speaking lab).
+
+## Phase 1: database, RLS, seed data
+
+### D-007 Supabase project: not yet linked
+- **Decision:** Migrations are written in `supabase/migrations/` and tested locally. They have not been applied to any remote project.
+- **Why:** The connected Supabase account holds two unrelated active projects ("All Things Verbal" and "varc-fun-faculty-hub"). Applying TalkEng schema there would mix data. Creating a new project needs an organisation choice and may carry a cost, so that is the user's call.
+- **Revisit when:** The user chooses a project (new or existing) to deploy to.
+
+### D-008 Local test engine: PGlite (Postgres 17 in Node)
+- **Decision:** RLS, triggers, RPC functions and seeds are tested in-process with `@electric-sql/pglite`. `tests/db/shim.sql` stands in for the Supabase-managed `auth` and `storage` schemas and the roles.
+- **Why:** Policies are the access layer. They have to be exercised, not just read. PGlite needs no daemon, so tests run in CI and on any laptop.
+- **Limit:** Supabase-specific behaviour (Realtime publication, storage API routing, PostgREST column handling) is not covered. Those need a smoke test against a real project.
+
+### D-009 Answer keys never reach learners
+- **Decision:** Quiz and exercise answers live in `quiz_answer_keys` and `exercise_keys`, which have staff-only RLS. Learners grade through `submit_quiz()` and `grade_exercise()`.
+- **Why:** A row-level policy cannot hide one column. A separate table is the only reliable way to keep answers out of a normal `select`.
+
+### D-010 Sequential unlock is enforced in the database
+- **Decision:** Lesson completion goes through `complete_lesson()`. It checks the unlock chain (module order, then lesson order) and any passed quiz. Learners have no direct insert on `lesson_progress`.
+- **Why:** A client-side lock can be bypassed with one request.
+
+### D-011 Minors: safer defaults, enforced in the database
+- **Decision:**
+  - Age band is self-declared at sign-up. Under-13 is refused by `handle_new_user()` (DPDP requires verifiable parental consent for under-18s, and TalkEng does not serve under-13s).
+  - Accounts aged 13–17 start with `consent_status = 'pending'`, a `private` profile and a guardian record.
+  - Until consent is verified, a minor cannot post, message or upload social media.
+  - Minors' posts are forced to friends-only. Minors message friends only. Minors cannot change `visibility` to public.
+  - On leaderboards, minors appear as "Young learner" instead of their name.
+- **Why:** These are the defaults the brief asks for. Putting them in triggers and RLS means a modified client cannot bypass them.
+- **Open for legal review:** The consent mechanism (email link to the guardian) and whether a 13–17 band should have a separate, narrower feature set.
+
+### D-012 Protection triggers and `current_user`
+- **Decision:** Privileged profile and moderation columns are guarded by `BEFORE UPDATE` triggers that run as the invoking role. They skip the check only when `current_user = 'postgres'`, which is the owner role used by security-definer functions.
+- **Why:** Security-definer triggers always see the owner as `current_user`, so the guard must not be declared `SECURITY DEFINER`. This is a pattern that depends on Supabase's owner-role naming. Tests cover both paths.
+
+### D-013 Speaking task types are original
+- **Decision:** Eight task types with invented names: Echo Chamber, Clear Voice Reading, Scene Sketch, Quick Quips, Story Relay, Spotlight Talk, Open Floor, Hot Seat. Each has 30 or more questions written for TalkEng, set in Indian student and worker life. A test checks that no third-party test names appear.
+- **Why:** The brief rules out third-party test names, question types and questions.
+- **Note:** Echo Chamber prompts are spoken by the browser's built-in speech synthesis (no paid TTS). Scene Sketch scenes are text descriptions, not pictures, for now.
+
+### D-014 Leaderboards exclude mock scores
+- **Decision:** `question_leaderboard()` and `overall_leaderboard()` only count scores with `is_mock = false`. Overall needs at least three questions in the window.
+- **Why:** Demo scores must never rank real learners. The windows are all-time, 30 days and 7 days (weekly).
+
+### D-015 Dates and streaks use India time
+- **Decision:** `daily_practice` and streaks use the Asia/Kolkata calendar day.
+- **Why:** A learner in Bengaluru at 00:30 must not lose a streak because UTC is still yesterday.
+
+### D-016 Bookings are created only after payment
+- **Decision:** Learners have no insert policy on `bookings`. The server creates a booking after a verified payment.
+- **Why:** A booking without payment would consume a seat. Seat rules (12 for group, 3 for personalised, solo must be alone) are enforced by `check_booking()`.
+
+### D-017 Social writes are throttled and filtered in the database
+- **Decision:** Posts are limited to 10 per hour, comments to 60 per hour and messages to 120 per hour. Blocked terms are either rejected (`reject`) or hidden with an automatic report (`hide`). Learners cannot unhide their own content.
+- **Why:** Spam and abuse controls must hold even when the app is bypassed.
+- **Limit:** The term list is a starting point, not a moderation system. It needs native-language review.
+
+### D-018 Audio format for scoring (planned, implemented in Phase 4)
+- **Decision:** Recordings are converted in the browser to 16 kHz mono 16-bit WAV, capped at 4 MB (`speaking-audio` bucket and `speaking_attempts.bytes` check).
+- **Why:** Pronunciation engines need PCM at 16 kHz or higher. Sibilants (s, sh, z) lose detail below 16 kHz, so 8 kHz would hurt exactly the errors we need to detect. At 16 kHz, one minute is about 1.9 MB. Task maximums keep most answers under 1 MB.
+- **Revisit when:** A compressed format (Opus in Ogg) is supported by the chosen engine, which would cut uploads by about 8x.

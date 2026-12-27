@@ -1,0 +1,179 @@
+{
+  "courses": [
+    {
+      "slug": "grammar-tenses-essentials",
+      "title": "Tenses that matter for speaking",
+      "description": "Present, past and future forms that come up in everyday talk, interviews and class.",
+      "category": "grammar",
+      "level": "beginner",
+      "accessTier": "free",
+      "modules": [
+        {
+          "title": "Present and past",
+          "lessons": [
+            {
+              "slug": "present-simple",
+              "title": "Present simple for routines",
+              "youtubeVideoId": null,
+              "body": "Use the present simple for habits and facts. Add -s or -es for he, she and it. Example: She goes to college by bus every day.",
+              "durationSeconds": 240,
+              "quiz": {
+                "passMarkPct": 67,
+                "questions": [
+                  { "prompt": "She ___ to school every morning.", "options": ["go", "goes", "going"], "correctIndex": 1 },
+                  { "prompt": "They ___ tea after lunch.", "options": ["drinks", "drink", "drinking"], "correctIndex": 1 },
+                  { "prompt": "My father ___ at a bank.", "options": ["work", "works", "working"], "correctIndex": 1 }
+                ]
+              },
+              "exercises": [
+                { "kind": "mcq", "prompt": "I ___ English every evening.", "options": ["study", "studies"], "answer": 0, "explanation": "With I, use the base form." },
+                { "kind": "mcq", "prompt": "The train ___ at six.", "options": ["leave", "leaves"], "answer": 1, "explanation": "With it or a singular subject, add -s." }
+              ]
+            },
+            {
+              "slug": "past-simple",
+              "title": "Past simple for finished events",
+              "youtubeVideoId": null,
+              "body": "Use the past simple for finished actions at a known time. Regular verbs take -ed. Many common verbs are irregular: went, saw, bought.",
+              "durationSeconds": 260,
+              "quiz": {
+                "passMarkPct": 67,
+                "questions": [
+                  { "prompt": "Yesterday I ___ a new book.", "options": ["buy", "bought", "buying"], "correctIndex": 1 },
+                  { "prompt": "We ___ the exam last Monday.", "options": ["finished", "finish", "finishes"], "correctIndex": 0 },
+                  { "prompt": "She ___ to Chennai in 2019.", "options": ["moves", "moved", "moving"], "correctIndex": 1 }
+                ]
+              },
+              "exercises": [
+                { "kind": "mcq", "prompt": "They ___ the bus yesterday.", "options": ["missed", "miss"], "answer": 0, "explanation": "Yesterday signals the past simple." },
+                { "kind": "mcq", "prompt": "I ___ my keys at the station.", "options": ["lost", "losed"], "answer": 0, "explanation": "Lose is irregular: lost." }
+              ]
+            },
+            {
+              "slug": "future-plans",
+              "title": "Talking about plans with will and going to",
+              "youtubeVideoId": null,
+              "body": "Use going to for plans already decided. Use will for quick decisions and promises. Example: I am going to apply for the scholarship. I will call you tonight.",
+              "durationSeconds": 230,
+              "quiz": {
+                "passMarkPct": 67,
+                "questions": [
+                  { "prompt": "I think it ___ rain later.", "options": ["will", "am going to", "go"], "correctIndex": 0 },
+                  { "prompt": "We ___ visit our cousins next month. The tickets are booked.", "options": ["will", "are going to", "go"], "correctIndex": 1 },
+                  { "prompt": "Wait, I ___ help you with that bag.", "options": ["will", "am going to", "helped"], "correctIndex": 0 }
+                ]
+              },
+              "exercises": [
+                { "kind": "mcq", "prompt": "She ___ start her course on Monday. It is already paid.", "options": ["will", "is going to"], "answer": 1, "explanation": "A decided plan uses going to." },
+                { "kind": "mcq", "prompt": "The phone is ringing. I ___ answer it.", "options": ["will", "am going to"], "answer": 0, "explanation": "An instant decision uses will." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "vocabulary-everyday-words",
+      "title": "Everyday vocabulary that sounds natural",
+      "description": "Common words and phrases for work, study, travel and family life, with examples you can say aloud.",
+      "category": "vocabulary",
+      "level": "beginner",
+      "accessTier": "free",
+      "modules": [
+        {
+          "title": "Study and work",
+          "lessons": [
+            {
+              "slug": "study-words",
+              "title": "Words for school and college",
+              "youtubeVideoId": null,
+              "body": "Useful words: assignment, deadline, attendance, semester, revise. Say each word in a full sentence: I have an assignment due on Friday.",
+              "durationSeconds": 210,
+              "quiz": {
+                "passMarkPct": 67,
+                "questions": [
+                  { "prompt": "Another word for going over notes before an exam is ___.", "options": ["revise", "resign", "receive"], "correctIndex": 0 },
+                  { "prompt": "The date by which work must be submitted is the ___.", "options": ["deadline", "headline", "timeline"], "correctIndex": 0 },
+                  { "prompt": "A record of who came to class is called ___.", "options": ["attendance", "attention", "attempt"], "correctIndex": 0 }
+                ]
+              },
+              "exercises": [
+                { "kind": "mcq", "prompt": "I have to ___ for the test tomorrow.", "options": ["revise", "resign"], "answer": 0, "explanation": "Revise means review what you have learned." },
+                { "kind": "mcq", "prompt": "The ___ for the project is next Friday.", "options": ["deadline", "dinner"], "answer": 0, "explanation": "A deadline is the last date to finish." }
+              ]
+            },
+            {
+              "slug": "work-words",
+              "title": "Words for the workplace",
+              "youtubeVideoId": null,
+              "body": "Useful words: colleague, shift, salary, promotion, appraisal. Example: My colleague got a promotion after the appraisal.",
+              "durationSeconds": 220,
+              "quiz": {
+                "passMarkPct": 67,
+                "questions": [
+                  { "prompt": "A person you work with is a ___.", "options": ["colleague", "customer", "candidate"], "correctIndex": 0 },
+                  { "prompt": "A raise in position is a ___.", "options": ["promotion", "promise", "prize"], "correctIndex": 0 },
+                  { "prompt": "The money you earn each month is your ___.", "options": ["salary", "shelter", "supply"], "correctIndex": 0 }
+                ]
+              },
+              "exercises": [
+                { "kind": "mcq", "prompt": "The night ___ starts at ten.", "options": ["shift", "shelf"], "answer": 0, "explanation": "A shift is a period of work." }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "sentence-structures-clear",
+      "title": "Sentence structures for clear answers",
+      "description": "Build sentences that answer, explain and connect ideas. Useful for speaking tasks and interviews.",
+      "category": "sentence_structure",
+      "level": "intermediate",
+      "accessTier": "plus",
+      "modules": [
+        {
+          "title": "Building blocks",
+          "lessons": [
+            {
+              "slug": "answer-first",
+              "title": "Answer first, then reason",
+              "youtubeVideoId": null,
+              "body": "Start with your answer, then give one reason. Pattern: I think X, because Y. Example: I think online classes help, because I can replay the lecture.",
+              "durationSeconds": 250,
+              "quiz": {
+                "passMarkPct": 67,
+                "questions": [
+                  { "prompt": "Which pattern gives the answer first?", "options": ["Because it is cheap, I bought it.", "I bought it, because it is cheap."], "correctIndex": 1 },
+                  { "prompt": "Which sentence gives a reason?", "options": ["I like tea.", "I like tea, because it is warm."], "correctIndex": 1 },
+                  { "prompt": "Choose the best linking word for a reason.", "options": ["because", "although", "unless"], "correctIndex": 0 }
+                ]
+              },
+              "exercises": [
+                { "kind": "mcq", "prompt": "I prefer the morning ___ it is quiet.", "options": ["because", "although"], "answer": 0, "explanation": "Because gives the reason." }
+              ]
+            },
+            {
+              "slug": "linking-ideas",
+              "title": "Linking ideas with however and although",
+              "youtubeVideoId": null,
+              "body": "Use however to contrast ideas in a new sentence. Use although inside one sentence. Example: The course is long. However, it is very practical. Although it is long, it is very practical.",
+              "durationSeconds": 240,
+              "quiz": {
+                "passMarkPct": 67,
+                "questions": [
+                  { "prompt": "The journey was long. ___, we enjoyed it.", "options": ["However", "Although", "Unless"], "correctIndex": 0 },
+                  { "prompt": "___ it was raining, we went out.", "options": ["However", "Although", "Because"], "correctIndex": 1 },
+                  { "prompt": "Choose the contrast link inside one sentence.", "options": ["although", "therefore", "first"], "correctIndex": 0 }
+                ]
+              },
+              "exercises": [
+                { "kind": "mcq", "prompt": "___ the test was hard, I passed.", "options": ["Although", "Unless"], "answer": 0, "explanation": "Although shows contrast within one sentence." }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
