@@ -10,7 +10,7 @@ let db: PGlite;
 
 beforeAll(async () => {
   db = await freshDb();
-  for (const f of ["001_speaking.sql", "002_courses.sql"]) {
+  for (const f of ["001_speaking.sql", "002_courses.sql", "003_safety_terms.sql", "004_pricing.sql"]) {
     await db.exec(readFileSync(path.join(ROOT, "supabase/seed", f), "utf8"));
   }
   await signUp(db, ids.adult, { name: "Learner" });
@@ -74,6 +74,33 @@ describe("course content", () => {
 
   it("answer keys from the seed are not visible to learners", async () => {
     const r = await asUser(db, ids.adult, () => db.query(`select 1 from public.quiz_answer_keys`));
+    expect(r.rows).toHaveLength(0);
+  });
+});
+
+describe("pricing and invoice numbering", () => {
+  it("seeds two active plans and three session seat prices", async () => {
+    const p = await db.query<{ n: number }>(`select count(*)::int as n from public.plans where is_active`);
+    const s2 = await db.query<{ n: number }>(`select count(*)::int as n from public.session_prices where is_active`);
+    expect(p.rows[0].n).toBe(2);
+    expect(s2.rows[0].n).toBe(3);
+  });
+  it("plan prices are in paise and GST-inclusive, and the programme costs more than one month", async () => {
+    const r = await db.query<{ id: string; amount_paise: number }>(`select id, amount_paise from public.plans`);
+    const byId = Object.fromEntries(r.rows.map((x) => [x.id, x.amount_paise]));
+    expect(byId.plus_monthly).toBe(19900);
+    expect(byId.programme_12w).toBeGreaterThan(byId.plus_monthly!);
+  });
+  it("the invoice sequence hands out increasing numbers to the service role", async () => {
+    await db.exec(`set role service_role`);
+    const a = await db.query<{ n: string }>(`select public.nextval_invoice_seq() as n`);
+    const b = await db.query<{ n: string }>(`select public.nextval_invoice_seq() as n`);
+    await db.exec(`reset role`);
+    expect(Number(b.rows[0].n)).toBeGreaterThan(Number(a.rows[0].n));
+  });
+  it("learners cannot read other people's orders", async () => {
+    await db.exec(`insert into public.orders (user_id, kind, item_id, subtotal_paise, total_paise) values ('${ids.adult}', 'plan', 'plus_monthly', 19900, 19900)`);
+    const r = await asUser(db, ids.adult2 === ids.adult ? ids.admin : ids.adult2, () => db.query(`select id from public.orders`));
     expect(r.rows).toHaveLength(0);
   });
 });

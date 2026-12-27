@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getCourseBySlug, courseView } from "@/lib/lms/queries";
 import { createServerSupabase, createServiceSupabase } from "@/lib/supabase/server";
+import { entitlementFrom, courseOpen } from "@/lib/billing/entitlements";
 import { ExerciseCard } from "@/components/lms/exercise-card";
 import { QuizPlayer } from "@/components/lms/quiz-player";
 import { CompleteButton } from "@/components/lms/complete-button";
@@ -20,6 +21,11 @@ export default async function LessonPage({ params }: { params: Promise<{ course:
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) redirect(`/auth/sign-in?next=${coursePath}/${lessonSlug}`);
   if (!unlocked.has(lesson.id)) redirect(coursePath);
+  const { data: subs } = await supabase.from("subscriptions").select("plan_id, status, current_period_end, plans(access_tier)").eq("user_id", auth.user.id);
+  const tier = entitlementFrom(
+    (subs ?? []).map((x) => ({ plan_id: x.plan_id as string, status: x.status as string, current_period_end: x.current_period_end as string, access_tier: ((x.plans as unknown as { access_tier: "plus" | "programme" } | null)?.access_tier ?? "plus") })),
+  ).tier;
+  if (!courseOpen(course.access_tier as "free" | "plus" | "programme", tier)) redirect(`/pricing?course=${course.slug}`);
 
   const { data: exercises } = await supabase.from("exercises").select("id, kind, prompt, options, explanation, sort_order").eq("lesson_id", lesson.id).order("sort_order");
   const { data: quiz } = await supabase.from("quizzes").select("id, pass_mark_pct").eq("lesson_id", lesson.id).maybeSingle();

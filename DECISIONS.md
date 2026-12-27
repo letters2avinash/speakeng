@@ -283,3 +283,44 @@ Each entry: what was decided, why, and what would change the decision. Newest ph
 
 ### D-057 No advertising or behavioural tracking
 - **Decision:** The site has no ad pixels and no third-party analytics. Error reporting (Sentry) is planned for Phase 11 and will not collect personal data beyond what is needed to debug.
+
+## Phase 9: payments (Cashfree sandbox), pricing, GST invoices
+
+### D-058 GST on inclusive prices
+- **Decision:** Every price is GST-inclusive at 18% (`GST_RATE_PERCENT`). Taxable value is `round(total / 1.18)`, and the tax is the rest. Same state code as the supplier gives CGST and SGST (each half, the odd paisa to SGST). A different state gives IGST. Money is integer paise throughout.
+- **Why:** Learners see one price with no surprise tax. The split is computed from the supplier and place-of-supply state codes that the invoice records.
+- **Needs confirmation by a chartered accountant:** the SAC code (`SAC_CODE`, placeholder `999293`), the rate for this kind of online coaching, the supplier state code (`SUPPLIER_STATE_CODE`, must be set before any invoice is issued), and whether any exemption applies to the programme.
+
+### D-059 Pricing (INR, GST-inclusive)
+- **Decision:**
+
+  | Item | Price | Why |
+  |---|---|---|
+  | Free | ₹0 | Free courses, 15 speaking attempts a day, community, webinars. Enough to build a habit and to see the value. |
+  | TalkEng Plus (monthly) | ₹199 / month | Under the price of a meal out, so students and job seekers can pay from their own money. Lets Plus carry 60 attempts a day for a cost ceiling of roughly ₹54 a day in AI calls at the highest usage (see D-031). |
+  | 12-week programme | ₹1,499 one time | Works out to about ₹125 a month, a visible saving over Plus. Gives 84 days of Plus, which is the period the progress guarantee measures. |
+  | Group session seat | ₹299 per learner | Up to 12 learners, so the coach earns ₹3,588 a session at full capacity. |
+  | Personalised seat (shared) | ₹699 per learner | Up to 3 learners, so ₹2,097 at full capacity. |
+  | Personalised session (solo) | ₹1,199 | Higher fee for the whole slot, as the brief asks. |
+
+- **Storage:** Prices live in `plans` and `session_prices` (seed `004_pricing.sql`). Admins change them without a deploy. An order always uses the price at purchase time, stored on the order.
+- **Revisit when:** Real conversion and cost data are in. Pricing is a business decision for the owner.
+
+### D-060 Cashfree: sandbox only, with a hard guard
+- **Decision:** `CASHFREE_ENV` defaults to `sandbox`. Production is refused unless `ALLOW_LIVE_PAYMENTS=true` as well. Keys are dummy until test keys are issued. Orders are created with a server-side price. The browser never sends an amount. Order status is confirmed with Cashfree's API before any order is marked paid.
+- **Webhook:** The signature is `base64(HMAC-SHA256(timestamp + rawBody, secret))`, checked in constant time. Timestamps more than 5 minutes away are rejected. Each event is stored once (unique key). Fulfilment is idempotent.
+- **Amount check:** The amount Cashfree reports must match the order total to the paisa, or the order is not fulfilled.
+- **Limit:** The webhook signing secret is taken from `CASHFREE_WEBHOOK_SECRET`, or falls back to the secret key. Confirm the exact method against Cashfree's current webhook documentation when test keys arrive. The tests cover the scheme as described, not a live Cashfree signature.
+
+### D-061 Fulfilment and refunds
+- **Decision:** A verified payment creates a subscription (plan) or a booking (session), then an invoice. A session whose seat has filled, or whose slot has closed, while the learner was paying is not booked. It is marked `failed` with `refund_required`, and an audit entry is written. Refunds are manual for now.
+- **Why:** The payment provider takes the money. The app cannot automatically refund inside this phase without a tested refund flow. Flagging it is safer than a silent failure.
+- **Needs input:** A refund process owned by the team, and a test of Cashfree's refund API.
+
+### D-062 Entitlements and invoices
+- **Decision:** Access is computed from active subscriptions (`entitlementFrom()`). Free: 15 speaking attempts a day, no strict mode, free courses only. Plus and programme: 60 attempts a day, strict mode, all courses. Invoices are numbered `TE/<FY>/<6 digits>` from a database sequence (`nextval_invoice_seq`, service role only) and shown at `/invoices/[id]`.
+- **Why:** Entitlements in one function keep the limits in sync across speaking, lessons and the billing page. The financial year follows the Indian April to March cycle.
+
+### D-063 Coupons
+- **Decision:** Percentage or flat discounts. Checked for active status, validity window, usage cap, and item scope. A flat discount cannot exceed the subtotal. Codes are upper-cased and stored in upper case. Coupons are not readable by learners, so codes cannot be listed.
+- **Why:** Public code lists invite abuse.

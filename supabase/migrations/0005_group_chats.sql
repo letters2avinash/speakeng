@@ -34,3 +34,11 @@ end $$;
 
 revoke all on function public.create_group(text, uuid[]) from public;
 grant execute on function public.create_group(text, uuid[]) to authenticated;
+
+-- Invoice numbers come from a sequence that is safe under concurrency. Service role only.
+create or replace function public.nextval_invoice_seq()
+returns bigint language sql security definer set search_path = public as $$
+  select nextval('public.invoice_number_seq');
+$$;
+revoke all on function public.nextval_invoice_seq() from public;
+grant execute on function public.nextval_invoice_seq() to service_role;

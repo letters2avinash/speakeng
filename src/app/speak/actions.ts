@@ -3,7 +3,8 @@
 import { redirect } from "next/navigation";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { getCurrentProfile } from "@/lib/auth/session";
-import { istDayStartIso, withinDailyLimit } from "@/lib/billing/limits";
+import { istDayStartIso } from "@/lib/billing/limits";
+import { entitlementFrom } from "@/lib/billing/entitlements";
 import { scoreAttempt } from "@/lib/speech/pipeline";
 import type { ScoringMode } from "@/lib/speech/types";
 import { MAX_UPLOAD_BYTES } from "@/lib/audio/wav";
@@ -38,13 +39,23 @@ export async function submitAttemptAction(input: {
   if (input.mode === "strict" && !flag("SPEECH_STRICT_MODE_ENABLED", true)) return { ok: false, error: "Strict mode is not available right now." };
 
   const supabase = await createServerSupabase();
+  const { data: subs } = await supabase.from("subscriptions").select("plan_id, status, current_period_end, plans(access_tier)").eq("user_id", me.id);
+  const ent = entitlementFrom(
+    (subs ?? []).map((s) => ({
+      plan_id: s.plan_id as string,
+      status: s.status as string,
+      current_period_end: s.current_period_end as string,
+      access_tier: ((s.plans as unknown as { access_tier: "plus" | "programme" } | null)?.access_tier ?? "plus"),
+    })),
+  );
+  if (input.mode === "strict" && !ent.limits.strictMode) return { ok: false, error: "Strict mode is part of TalkEng Plus." };
   const { count } = await supabase
     .from("speaking_attempts")
     .select("id", { count: "exact", head: true })
     .eq("user_id", me.id)
     .gte("created_at", istDayStartIso());
-  if (!withinDailyLimit(count ?? 0)) {
-    return { ok: false, error: "You have used today's free practice. Come back tomorrow, or upgrade for more practice." };
+  if ((count ?? 0) >= ent.limits.dailySpeakingAttempts) {
+    return { ok: false, error: ent.tier === "free" ? "You have used today's free practice. Come back tomorrow, or upgrade for more practice." : "You have used today's practice. Come back tomorrow." };
   }
 
   const { data: question } = await supabase
