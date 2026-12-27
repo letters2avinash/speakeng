@@ -197,3 +197,25 @@ Each entry: what was decided, why, and what would change the decision. Newest ph
 
 ### D-038 Dates on the dashboard
 - **Decision:** Streaks, weeks and practice days use India time. Session times show in IST (`Asia/Kolkata`).
+
+## Phase 6: live sessions
+
+### D-039 Webinars and bookable sessions are different things
+- **Decision:** Webinars are free, in English, with one communication skill each, led by one team member. Registration is a simple row (`webinar_registrations`). Group sessions (up to 12) and personalised sessions (up to 3) are paid, booked per seat. A paid booking is created only by the server after payment (D-016).
+- **Why:** The brief separates free webinars from paid sessions. Keeping them apart in the schema avoids paid seats appearing in free listings.
+
+### D-040 Minors and live sessions
+- **Decision:** A minor can register for a webinar only after guardian consent is verified. This is enforced in the `webinar_registrations` insert policy and again in the server action.
+- **Why:** Live sessions include a visible video call and chat. They are not in the minor's pre-consent feature set (D-011).
+
+### D-041 Times and the team calendar
+- **Decision:** Every time on the site is India Standard Time (`Asia/Kolkata`), with the zone shown. The team calendar takes wall-clock IST input and converts to UTC on save. Slots must be published at least 60 minutes ahead. Durations are 30 to 120 minutes. Capacity is fixed at 12 (group) or 3 (personalised).
+- **Why:** The audience is in India. Converting once at the input point avoids daylight-saving and offset mistakes that hit users in other zones.
+
+### D-042 Reminders
+- **Decision:** `/api/cron/reminders` runs under `CRON_SECRET` and writes an in-app notification for each registrant of a webinar starting within an hour. The `reminder_sent_at` column stops repeats. Web Push is added with notifications in Phase 7.
+- **Needs input:** A Vercel Cron schedule (added with deployment), and the `CRON_SECRET` value.
+
+### D-043 Recordings
+- **Decision:** Recordings are links (`recording_url`), usually hosted on Google Drive or YouTube (unlisted). The site does not host video.
+- **Why:** Video hosting costs and bandwidth on cheap plans are a poor fit for this product.

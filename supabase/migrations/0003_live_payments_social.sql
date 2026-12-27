@@ -588,8 +588,14 @@ alter table public.assistant_messages enable row level security;
 create policy webinars_read on public.webinars for select to anon, authenticated using (is_published or public.is_team());
 create policy webinars_admin on public.webinars for all to authenticated using (public.is_admin()) with check (public.is_admin());
 create policy webinar_reg_own on public.webinar_registrations for select to authenticated using (user_id = auth.uid() or public.is_staff());
+-- Minors register only after guardian consent is verified (D-011).
 create policy webinar_reg_insert on public.webinar_registrations for insert to authenticated
-  with check (user_id = auth.uid() and exists (select 1 from public.webinars w where w.id = webinar_id and w.is_published));
+  with check (
+    user_id = auth.uid()
+    and exists (select 1 from public.webinars w where w.id = webinar_id and w.is_published)
+    and (not public.is_minor(auth.uid()) or exists (
+      select 1 from public.profiles p where p.id = auth.uid() and p.consent_status = 'verified'))
+  );
 create policy webinar_reg_delete on public.webinar_registrations for delete to authenticated using (user_id = auth.uid());
 
 -- Slots: anyone can see open slots. Team members publish their own. Bookings are created server-side.
