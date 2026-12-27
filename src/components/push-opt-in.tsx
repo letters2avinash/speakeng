@@ -44,7 +44,7 @@ export function PushOptIn() {
         {state === "on" ? "Reminders are on" : "Turn on reminders"}
       </button>
       {state === "denied" && <p className="mt-2 text-xs text-ink-500">Notifications are blocked. You can allow them in your browser settings.</p>}
-      {state === "unsupported" && <p className="mt-2 text-xs text-ink-500">Your browser does not support reminders. On iPhone, add TalkEng to your Home Screen first.</p>}
+      {state === "unsupported" && <p className="mt-2 text-xs text-ink-500">Your browser does not support reminders. On iPhone, add SpeakEng to your Home Screen first.</p>}
       {state === "error" && <p className="mt-2 text-xs text-danger-600">We could not turn reminders on. Try again.</p>}
     </div>
   );

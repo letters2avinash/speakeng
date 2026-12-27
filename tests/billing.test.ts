@@ -31,9 +31,9 @@ describe("GST on inclusive prices", () => {
 
 describe("invoice numbers", () => {
   it("use the Indian financial year (April to March)", () => {
-    expect(invoiceNumber(1, new Date("2026-05-01T00:00:00Z"))).toBe("TE/2026-27/000001");
-    expect(invoiceNumber(42, new Date("2027-02-10T00:00:00Z"))).toBe("TE/2026-27/000042");
-    expect(invoiceNumber(7, new Date("2027-04-01T00:00:00Z"))).toBe("TE/2027-28/000007");
+    expect(invoiceNumber(1, new Date("2026-05-01T00:00:00Z"))).toBe("SE/2026-27/000001");
+    expect(invoiceNumber(42, new Date("2027-02-10T00:00:00Z"))).toBe("SE/2026-27/000042");
+    expect(invoiceNumber(7, new Date("2027-04-01T00:00:00Z"))).toBe("SE/2027-28/000007");
   });
   it("rejects a sequence below one", () => {
     expect(() => invoiceNumber(0, new Date())).toThrow(RangeError);

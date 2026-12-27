@@ -45,7 +45,7 @@ export default async function NotificationsPage() {
             const actor = (n.profiles as unknown as { display_name: string } | null)?.display_name;
             return (
               <li key={n.id} className={`rounded-xl border p-4 text-sm ${n.read_at ? "border-ink-200" : "border-brand-500 bg-brand-50"}`}>
-                <span className="font-semibold">{actor ?? (n.payload as { title?: string })?.title ?? "TalkEng"}</span>{" "}
+                <span className="font-semibold">{actor ?? (n.payload as { title?: string })?.title ?? "SpeakEng"}</span>{" "}
                 {LABEL[n.kind] ?? n.kind}
                 <span className="mt-1 block text-xs text-ink-500">{new Date(n.created_at).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" })}</span>
               </li>

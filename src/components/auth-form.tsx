@@ -46,7 +46,7 @@ export function AuthForm({ mode, next, guardianNotice }: { mode: "sign-in" | "si
             </span>
             {state?.fieldErrors?.age && <span className="text-xs text-danger-600">{state.fieldErrors.age}</span>}
           </label>
-          {underAge && <p className="text-sm text-danger-600">TalkEng is for learners aged 13 and above.</p>}
+          {underAge && <p className="text-sm text-danger-600">SpeakEng is for learners aged 13 and above.</p>}
           {isMinor && (
             <Field label="Parent or guardian email" name="guardianEmail" type="email" error={state?.fieldErrors?.guardianEmail} />
           )}

@@ -21,12 +21,12 @@ export function splitInclusiveGst(totalPaise: number, supplierStateCode: string,
   return { taxablePaise: taxable, cgstPaise: 0, sgstPaise: 0, igstPaise: tax, totalPaise, rate };
 }
 
-/** Invoice number in the form TE/2026-27/000123 (Indian financial year, April to March). */
+/** Invoice number in the form SE/2026-27/000123 (Indian financial year, April to March). */
 export function invoiceNumber(seq: number, date: Date): string {
   if (!Number.isInteger(seq) || seq < 1) throw new RangeError("sequence starts at 1");
   const y = date.getUTCMonth() >= 3 ? date.getUTCFullYear() : date.getUTCFullYear() - 1;
   const fy = `${y}-${String((y + 1) % 100).padStart(2, "0")}`;
-  return `TE/${fy}/${String(seq).padStart(6, "0")}`;
+  return `SE/${fy}/${String(seq).padStart(6, "0")}`;
 }
 
 /** Indian state and union territory codes used on GST invoices (subset for the sign-up form). */

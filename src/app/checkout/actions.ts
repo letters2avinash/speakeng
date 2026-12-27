@@ -106,7 +106,7 @@ export async function createOrderAction(_prev: CheckoutState, formData: FormData
     .single();
   if (error || !order) return { ok: false, message: "We could not start your order. Please try again." };
 
-  const cfOrderId = `TE_${order.id.replace(/-/g, "").slice(0, 24)}`;
+  const cfOrderId = `SE_${order.id.replace(/-/g, "").slice(0, 24)}`;
   try {
     const session = await createCashfreeOrder({
       orderId: cfOrderId,
@@ -116,7 +116,7 @@ export async function createOrderAction(_prev: CheckoutState, formData: FormData
       customerName: v.customerName,
       returnUrl: `${siteUrl()}/checkout/status?order=${order.id}`,
       notifyUrl: `${siteUrl()}/api/webhooks/cashfree`,
-      note: v.kind === "plan" ? `TalkEng ${v.itemId}` : `TalkEng session seat`,
+      note: v.kind === "plan" ? `SpeakEng ${v.itemId}` : `SpeakEng session seat`,
     });
     await admin.from("orders").update({ cashfree_order_id: cfOrderId, cashfree_session_id: session.paymentSessionId }).eq("id", order.id);
     return { ok: true, orderId: order.id as string, paymentSessionId: session.paymentSessionId, mode: cashfreeBase().includes("sandbox") ? "sandbox" : "production" };

@@ -1,7 +1,7 @@
-# TalkEng
+# SpeakEng
 
 Spoken English for Indian learners: grammar, vocabulary and sentence-structure courses, a speaking lab with AI feedback, live sessions, and a community.
-**TalkEng is a product of Preptician Edutech LLP.**
+**SpeakEng is a product of Preptician Edutech LLP.**
 
 - Contact: +91 75959 77955 (phone and WhatsApp Business) · avinash@preptician.pro
 - Domain: speakeng.fun (connected at deployment, see below)
@@ -68,7 +68,7 @@ All settings are in `.env.example`, with comments. Key switches:
 |---|---|
 | `NEXT_PUBLIC_SITE_URL` | Base URL for links and emails. Set to `https://speakeng.fun` once the domain is live. |
 | `SPEECH_PRONUNCIATION_PROVIDER`, `SPEECH_JUDGE_PROVIDER` | `mock` or `azure` / `gemini`. A real provider needs its key, or it falls back to mock (flagged on screen). |
-| `SPEECH_STRICT_MODE_ENABLED` | Turns strict scoring on for TalkEng Plus learners. |
+| `SPEECH_STRICT_MODE_ENABLED` | Turns strict scoring on for SpeakEng Plus learners. |
 | `CASHFREE_ENV` | `sandbox` (default). `production` is refused unless `ALLOW_LIVE_PAYMENTS=true`. |
 | `CASHFREE_WEBHOOK_SECRET` | Verifies webhooks. Falls back to the secret key. Confirm against Cashfree's documentation. |
 | `SUPPLIER_STATE_CODE`, `SAC_CODE` | Required before any invoice is issued. See D-058. |

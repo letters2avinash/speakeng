@@ -5,7 +5,7 @@ export const metadata = { title: "Refund policy" };
 
 export default function RefundPage() {
   return (
-    <article className="prose-talkeng mx-auto max-w-3xl space-y-4 px-4 py-10 leading-relaxed text-ink-800">
+    <article className="prose-speakeng mx-auto max-w-3xl space-y-4 px-4 py-10 leading-relaxed text-ink-800">
       <DraftBanner />
       <h1 className="text-3xl font-bold">Refund policy</h1>
       <p>This policy covers {BRAND.name} plans, the 12-week programme and paid live sessions.</p>

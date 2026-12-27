@@ -552,7 +552,7 @@ begin
   end if;
   select code into v_code from public.certificates where user_id = auth.uid() and course_id = p_course;
   if v_code is null then
-    v_code := 'TE-' || upper(substr(md5(random()::text || clock_timestamp()::text), 1, 10));
+    v_code := 'SE-' || upper(substr(md5(random()::text || clock_timestamp()::text), 1, 10));
     insert into public.certificates (user_id, course_id, code) values (auth.uid(), p_course, v_code);
   end if;
   return json_build_object('code', v_code);

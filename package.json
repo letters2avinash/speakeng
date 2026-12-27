@@ -1,8 +1,8 @@
 {
-  "name": "talkeng",
+  "name": "speakeng",
   "version": "0.1.0",
   "private": true,
-  "description": "TalkEng - spoken English learning platform (a product of Preptician Edutech LLP)",
+  "description": "SpeakEng - spoken English learning platform (a product of Preptician Edutech LLP)",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

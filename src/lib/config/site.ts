@@ -4,11 +4,11 @@
  */
 
 export const BRAND = {
-  name: "TalkEng",
+  name: "SpeakEng",
   parentCompany: "Preptician Edutech LLP",
   tagline: "Speak English with confidence.",
-  footerLine: "TalkEng is a product of Preptician Edutech LLP",
-  logoPath: "/brand/logo.png", // TalkEng logo (supplied by the owner)
+  footerLine: "SpeakEng is a product of Preptician Edutech LLP",
+  logoPath: "/brand/logo.png", // SpeakEng logo (supplied by the owner)
   themeColor: "#4F46E5",
   backgroundColor: "#0B1020",
 } as const;

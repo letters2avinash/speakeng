@@ -41,7 +41,7 @@ export default async function InvoicePage({ params }: { params: Promise<{ id: st
         <thead><tr className="text-left text-ink-500"><th className="py-2">Description</th><th>SAC</th><th className="text-right">Taxable</th></tr></thead>
         <tbody>
           <tr className="border-t border-ink-100">
-            <td className="py-2">{(inv.orders as unknown as { kind: string; item_id: string } | null)?.kind === "plan" ? "TalkEng subscription or programme" : "Live session seat"}</td>
+            <td className="py-2">{(inv.orders as unknown as { kind: string; item_id: string } | null)?.kind === "plan" ? "SpeakEng subscription or programme" : "Live session seat"}</td>
             <td>{inv.sac_code}</td>
             <td className="text-right tabular-nums">{formatInr(inv.taxable_paise)}</td>
           </tr>

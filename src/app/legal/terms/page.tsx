@@ -5,7 +5,7 @@ export const metadata = { title: "Terms" };
 
 export default function TermsPage() {
   return (
-    <article className="prose-talkeng mx-auto max-w-3xl space-y-4 px-4 py-10 leading-relaxed text-ink-800">
+    <article className="prose-speakeng mx-auto max-w-3xl space-y-4 px-4 py-10 leading-relaxed text-ink-800">
       <DraftBanner />
       <h1 className="text-3xl font-bold">Terms of use</h1>
       <p>These terms apply when you use {BRAND.name}, provided by {BRAND.parentCompany}.</p>

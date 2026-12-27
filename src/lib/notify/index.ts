@@ -28,7 +28,7 @@ export async function notify(userId: string, kind: NotificationKind, payload: Re
   if (!pushConfigured()) return;
   webpush.setVapidDetails(process.env.VAPID_SUBJECT!, process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!, process.env.VAPID_PRIVATE_KEY!);
   const { data: subs } = await admin.from("push_subscriptions").select("id, endpoint, p256dh, auth_key").eq("user_id", userId);
-  const body = JSON.stringify({ title: `TalkEng: ${TITLES[kind]}`, body: String(payload.preview ?? ""), url: String(payload.url ?? "/") });
+  const body = JSON.stringify({ title: `SpeakEng: ${TITLES[kind]}`, body: String(payload.preview ?? ""), url: String(payload.url ?? "/") });
   for (const s of subs ?? []) {
     try {
       await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth_key } }, body, { TTL: 3600 });

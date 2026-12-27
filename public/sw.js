@@ -1,7 +1,7 @@
-/* TalkEng service worker: offline shell, cached static assets, push notifications.
+/* SpeakEng service worker: offline shell, cached static assets, push notifications.
  * Network-first for pages and API so content stays fresh; cache-first for hashed assets.
  * Audio and media are never cached here (privacy and size). Bump CACHE when shell files change. */
-const CACHE = "talkeng-shell-v1";
+const CACHE = "speakeng-shell-v1";
 const SHELL = ["/", "/brand/logo.svg", "/manifest.webmanifest", "/offline"];
 
 self.addEventListener("install", (event) => {
@@ -40,7 +40,7 @@ self.addEventListener("fetch", (event) => {
 });
 
 self.addEventListener("push", (event) => {
-  let data = { title: "TalkEng", body: "You have a new update.", url: "/" };
+  let data = { title: "SpeakEng", body: "You have a new update.", url: "/" };
   try { data = { ...data, ...event.data.json() }; } catch (_) { /* plain text or empty push */ }
   event.waitUntil(
     self.registration.showNotification(data.title, {

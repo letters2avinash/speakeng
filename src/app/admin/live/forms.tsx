@@ -15,7 +15,7 @@ export function TeamForm() {
       start(async () => setR(await saveTeamMemberAction(String(f.get("handle")), String(f.get("title")), String(f.get("skills")), f.get("active") === "on")));
     }}>
       <h3 className="font-semibold md:col-span-2">Add or update a team member</h3>
-      <label className="text-sm">Handle (their TalkEng handle)<input name="handle" required className={field} /></label>
+      <label className="text-sm">Handle (their SpeakEng handle)<input name="handle" required className={field} /></label>
       <label className="text-sm">Title<input name="title" defaultValue="Speaking coach" className={field} /></label>
       <label className="text-sm md:col-span-2">Skills (comma separated)<input name="skills" placeholder="Confidence, Interviews" className={field} /></label>
       <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="active" defaultChecked /> Active</label>

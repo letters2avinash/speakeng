@@ -83,7 +83,7 @@ export function PostCard({ post, viewerId }: { post: PostView; viewerId: string 
           {liked ? "♥" : "♡"} {likes}
         </button>
         <span className="text-ink-500">{comments.length} comments</span>
-        <ShareButtons postId={post.id} url={postUrl} text={post.body || `${post.authorName} on TalkEng`} />
+        <ShareButtons postId={post.id} url={postUrl} text={post.body || `${post.authorName} on SpeakEng`} />
       </footer>
 
       <section className="mt-4 space-y-3 border-t border-ink-100 pt-4" aria-label="Comments">

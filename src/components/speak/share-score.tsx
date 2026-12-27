@@ -40,7 +40,7 @@ export function ShareScore({ attemptId, overall }: { attemptId: string; overall:
       >
         Get score card image
       </button>
-      {cardUrl && <a href={cardUrl} download="talkeng-score-card.png" className="underline">Download card (PNG)</a>}
+      {cardUrl && <a href={cardUrl} download="speakeng-score-card.png" className="underline">Download card (PNG)</a>}
       {msg && <span role="status" className="text-ink-700">{msg}</span>}
     </div>
   );

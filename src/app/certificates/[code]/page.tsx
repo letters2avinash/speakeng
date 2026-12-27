@@ -5,7 +5,7 @@ import { BRAND } from "@/lib/config/site";
 /** Public verification page for a certificate code. Shows only the learner's first name and course. */
 export default async function CertificatePage({ params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;
-  if (!/^TE-[A-Z0-9]{10}$/.test(code)) notFound();
+  if (!/^SE-[A-Z0-9]{10}$/.test(code)) notFound();
   // Service role: the public verify page needs the learner's display name, which anonymous RLS hides.
   const supabase = createServiceSupabase();
   const { data } = await supabase

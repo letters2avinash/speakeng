@@ -31,7 +31,7 @@ export default async function LivePage() {
       <h2 className="mt-10 text-xl font-semibold">Webinars</h2>
       <ul className="mt-4 grid gap-4 md:grid-cols-2">
         {upcoming.map((w) => {
-          const presenter = (w.team_members as unknown as { profiles: { display_name: string } } | null)?.profiles?.display_name ?? "TalkEng team";
+          const presenter = (w.team_members as unknown as { profiles: { display_name: string } } | null)?.profiles?.display_name ?? "SpeakEng team";
           return (
             <li key={w.id} className="rounded-2xl border border-ink-200 p-5">
               <p className="text-xs font-semibold uppercase tracking-wide text-brand-600">{w.communication_skill}</p>
@@ -64,7 +64,7 @@ export default async function LivePage() {
           const seats = s.kind === "group" ? "group" : "personal_shared";
           const price = seatPricePaise(priceRows, s.kind as "group" | "personal", seats);
           const solo = s.kind === "personal" ? seatPricePaise(priceRows, "personal", "personal_solo") : null;
-          const coach = (s.team_members as unknown as { profiles: { display_name: string } } | null)?.profiles?.display_name ?? "TalkEng team";
+          const coach = (s.team_members as unknown as { profiles: { display_name: string } } | null)?.profiles?.display_name ?? "SpeakEng team";
           return (
             <li key={s.id} className="rounded-2xl border border-ink-200 p-5">
               <p className="text-xs font-semibold uppercase tracking-wide text-brand-600">{s.kind === "group" ? "Group" : "Personalised"} · {s.skill}</p>

@@ -43,7 +43,7 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", padding: 80, background: "#0B1020", color: "white", fontFamily: "sans-serif" }}>
-        <div style={{ fontSize: 34, color: "#A5B4FC" }}>TalkEng · Speaking Score</div>
+        <div style={{ fontSize: 34, color: "#A5B4FC" }}>SpeakEng · Speaking Score</div>
         <div style={{ display: "flex", alignItems: "flex-end", marginTop: 40 }}>
           <div style={{ fontSize: 240, fontWeight: 700, lineHeight: 1 }}>{score.overall}</div>
           <div style={{ fontSize: 48, marginLeft: 24, marginBottom: 40, color: "#CBD5E1" }}>/ 100</div>

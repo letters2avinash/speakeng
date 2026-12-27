@@ -199,7 +199,7 @@ describe("sequential unlock and quiz gating", () => {
     });
     await db.exec(`insert into public.lesson_progress (user_id, lesson_id) values ('${ids.adult3}', '30000000-0000-4000-8000-000000000002')`);
     const cert = await asUser(db, ids.adult3, () => db.query<{ c: { code: string } }>(`select public.issue_certificate('${course}') as c`));
-    expect(cert.rows[0].c.code).toMatch(/^TE-[A-Z0-9]{10}$/);
+    expect(cert.rows[0].c.code).toMatch(/^SE-[A-Z0-9]{10}$/);
   });
 });
 

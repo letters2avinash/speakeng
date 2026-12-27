@@ -6,7 +6,7 @@ export const metadata = { title: "Grievance officer" };
 export default function GrievancePage() {
   const name = process.env.GRIEVANCE_OFFICER_NAME || "[Grievance officer name to be confirmed]";
   return (
-    <article className="prose-talkeng mx-auto max-w-3xl space-y-4 px-4 py-10 leading-relaxed text-ink-800">
+    <article className="prose-speakeng mx-auto max-w-3xl space-y-4 px-4 py-10 leading-relaxed text-ink-800">
       <DraftBanner />
       <h1 className="text-3xl font-bold">Grievance officer</h1>
       <p>If you have a concern about your personal data, or about content or conduct on {BRAND.name}, contact our grievance officer.</p>

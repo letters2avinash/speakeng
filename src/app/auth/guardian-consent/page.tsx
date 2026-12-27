@@ -29,7 +29,7 @@ export default async function GuardianConsentPage({ searchParams }: { searchPara
     <section className="mx-auto max-w-md px-4 py-16">
       <h1 className="text-2xl font-semibold">Confirm guardian consent</h1>
       <p className="mt-3 text-ink-700">
-        A learner aged 13 to 17 has asked to join TalkEng. By confirming, you agree that they may use the learning and speaking
+        A learner aged 13 to 17 has asked to join SpeakEng. By confirming, you agree that they may use the learning and speaking
         features, and that their profile stays private, their posts go to friends only, and no tracking or targeted ads are used.
       </p>
       {failed && (

@@ -1,4 +1,4 @@
-# TalkEng: decision log
+# SpeakEng: decision log
 
 Each entry: what was decided, why, and what would change the decision. Newest phases at the bottom.
 
@@ -18,7 +18,7 @@ Each entry: what was decided, why, and what would change the decision. Newest ph
 - **Why:** The Preptician logo file was not supplied. Swapping the file and re-running the script updates the icons.
 
 ### D-004 i18n: dictionaries, not a routing library
-- **Decision:** UI strings live in `messages/<locale>.json`. The active locale is stored in a cookie (`talkeng_locale`). Lookup is requested locale, then English, then the key.
+- **Decision:** UI strings live in `messages/<locale>.json`. The active locale is stored in a cookie (`speakeng_locale`). Lookup is requested locale, then English, then the key.
 - **Why:** Vernacular content is one extra language on top of English, not a full site per language. A cookie avoids locale-prefixed URLs, which are awkward for a PWA. Missing keys never show blank labels.
 - **Status:** English is complete. Hindi is partial. The other 10 vernacular languages fall back to English until reviewed by native speakers. They are flagged `translated: false` and marked with `*` in the switcher.
 
@@ -33,7 +33,7 @@ Each entry: what was decided, why, and what would change the decision. Newest ph
 
 ### D-007 Supabase project: not yet linked
 - **Decision:** Migrations are written in `supabase/migrations/` and tested locally. They have not been applied to any remote project.
-- **Why:** The connected Supabase account holds two unrelated active projects ("All Things Verbal" and "varc-fun-faculty-hub"). Applying TalkEng schema there would mix data. Creating a new project needs an organisation choice and may carry a cost, so that is the user's call.
+- **Why:** The connected Supabase account holds two unrelated active projects ("All Things Verbal" and "varc-fun-faculty-hub"). Applying SpeakEng schema there would mix data. Creating a new project needs an organisation choice and may carry a cost, so that is the user's call.
 - **Revisit when:** The user chooses a project (new or existing) to deploy to.
 
 ### D-008 Local test engine: PGlite (Postgres 17 in Node)
@@ -51,7 +51,7 @@ Each entry: what was decided, why, and what would change the decision. Newest ph
 
 ### D-011 Minors: safer defaults, enforced in the database
 - **Decision:**
-  - Age band is self-declared at sign-up. Under-13 is refused by `handle_new_user()` (DPDP requires verifiable parental consent for under-18s, and TalkEng does not serve under-13s).
+  - Age band is self-declared at sign-up. Under-13 is refused by `handle_new_user()` (DPDP requires verifiable parental consent for under-18s, and SpeakEng does not serve under-13s).
   - Accounts aged 13–17 start with `consent_status = 'pending'`, a `private` profile and a guardian record.
   - Until consent is verified, a minor cannot post, message or upload social media.
   - Minors' posts are forced to friends-only. Minors message friends only. Minors cannot change `visibility` to public.
@@ -64,7 +64,7 @@ Each entry: what was decided, why, and what would change the decision. Newest ph
 - **Why:** Security-definer triggers always see the owner as `current_user`, so the guard must not be declared `SECURITY DEFINER`. This is a pattern that depends on Supabase's owner-role naming. Tests cover both paths.
 
 ### D-013 Speaking task types are original
-- **Decision:** Eight task types with invented names: Echo Chamber, Clear Voice Reading, Scene Sketch, Quick Quips, Story Relay, Spotlight Talk, Open Floor, Hot Seat. Each has 30 or more questions written for TalkEng, set in Indian student and worker life. A test checks that no third-party test names appear.
+- **Decision:** Eight task types with invented names: Echo Chamber, Clear Voice Reading, Scene Sketch, Quick Quips, Story Relay, Spotlight Talk, Open Floor, Hot Seat. Each has 30 or more questions written for SpeakEng, set in Indian student and worker life. A test checks that no third-party test names appear.
 - **Why:** The brief rules out third-party test names, question types and questions.
 - **Note:** Echo Chamber prompts are spoken by the browser's built-in speech synthesis (no paid TTS). Scene Sketch scenes are text descriptions, not pictures, for now.
 
@@ -297,7 +297,7 @@ Each entry: what was decided, why, and what would change the decision. Newest ph
   | Item | Price | Why |
   |---|---|---|
   | Free | ₹0 | Free courses, 5 speaking attempts a day, community, webinars. Enough to build a habit and to see the value. |
-  | TalkEng Plus (monthly) | ₹199 / month | Under the price of a meal out, so students and job seekers can pay from their own money. Caps are 20 attempts a day and 150 in any rolling 30 days. At 150 a month the speech and AI cost is about ₹135 (at about ₹0.9 an attempt, D-031), which leaves a thin margin. Heavy users are the point to watch. |
+  | SpeakEng Plus (monthly) | ₹199 / month | Under the price of a meal out, so students and job seekers can pay from their own money. Caps are 20 attempts a day and 150 in any rolling 30 days. At 150 a month the speech and AI cost is about ₹135 (at about ₹0.9 an attempt, D-031), which leaves a thin margin. Heavy users are the point to watch. |
   | 12-week programme | ₹1,499 one time | Works out to about ₹125 a month, a visible saving over Plus. Gives 84 days of Plus, which is the period the progress guarantee measures. |
   | Group session seat | ₹299 per learner | Up to 12 learners, so the coach earns ₹3,588 a session at full capacity. |
   | Personalised seat (shared) | ₹699 per learner | Up to 3 learners, so ₹2,097 at full capacity. |
@@ -318,7 +318,7 @@ Each entry: what was decided, why, and what would change the decision. Newest ph
 - **Needs input:** A refund process owned by the team, and a test of Cashfree's refund API.
 
 ### D-062 Entitlements and invoices
-- **Decision:** Access is computed from active subscriptions (`entitlementFrom()`). Free: 5 speaking attempts a day, no strict mode, free courses only. Plus and programme: 20 attempts a day and 150 in any rolling 30 days, strict mode, all courses. Invoices are numbered `TE/<FY>/<6 digits>` from a database sequence (`nextval_invoice_seq`, service role only) and shown at `/invoices/[id]`.
+- **Decision:** Access is computed from active subscriptions (`entitlementFrom()`). Free: 5 speaking attempts a day, no strict mode, free courses only. Plus and programme: 20 attempts a day and 150 in any rolling 30 days, strict mode, all courses. Invoices are numbered `SE/<FY>/<6 digits>` from a database sequence (`nextval_invoice_seq`, service role only) and shown at `/invoices/[id]`.
 - **Why:** Entitlements in one function keep the limits in sync across speaking, lessons and the billing page. The financial year follows the Indian April to March cycle.
 
 ### D-063 Coupons
@@ -383,3 +383,8 @@ Each entry: what was decided, why, and what would change the decision. Newest ph
 ### D-076 Logo is the owner's supplied artwork
 - **Decision:** `public/brand/logo.png` (512 px) replaces the placeholder SVG. PWA icons (192, 512 and maskable 512) are generated from it. The placeholder SVG and its render script are removed.
 - **Note:** The supplied artwork has a white background. The icons use a white background too, so the maskable icon has a safe margin.
+
+### D-077 Product renamed to SpeakEng
+- **Decision:** The product name is SpeakEng and the website is speakeng.fun. The code, UI strings, docs and emails use these names. The short code prefix moved from TE to SE for certificate codes (`SE-`), invoice numbers (`SE/<FY>/...`) and payment order IDs (`SE_...`). The cookie is now `speakeng_locale`.
+- **Why:** The owner asked for SpeakEng everywhere.
+- **Not renamed:** The Vercel project and GitHub repository names still say `talkeng`. Changing them is a separate step.

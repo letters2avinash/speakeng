@@ -1,7 +1,7 @@
 -- 0002: speaking lab, scoring records, daily practice, progress guarantee, leaderboards.
 -- Scoring runs on the server (service role). Learners can read only their own attempts and scores.
 
--- Original task types. Names are invented for TalkEng and are not the names of any external test.
+-- Original task types. Names are invented for SpeakEng and are not the names of any external test.
 create table public.speaking_task_types (
   id uuid primary key default gen_random_uuid(),
   slug text unique not null check (slug ~ '^[a-z0-9-]+$'),

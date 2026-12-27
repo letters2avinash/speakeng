@@ -25,7 +25,7 @@ export default function ErrorPage({ error, reset }: { error: Error & { digest?: 
         <>
           <h1 className="text-2xl font-semibold">This page is not ready yet</h1>
           <p className="mt-3 text-ink-700">
-            TalkEng&apos;s database is not connected to this deployment yet, so lessons, scores, sign-in and community cannot load.
+            SpeakEng&apos;s database is not connected to this deployment yet, so lessons, scores, sign-in and community cannot load.
             The team is connecting it. Public pages still work.
           </p>
         </>

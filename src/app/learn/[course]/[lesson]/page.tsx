@@ -60,7 +60,7 @@ export default async function LessonPage({ params }: { params: Promise<{ course:
         </div>
       )}
 
-      <div className="prose-talkeng mt-6 whitespace-pre-line text-lg leading-relaxed text-ink-800">{lesson.body_md}</div>
+      <div className="prose-speakeng mt-6 whitespace-pre-line text-lg leading-relaxed text-ink-800">{lesson.body_md}</div>
 
       {notesUrl && (
         <p className="mt-6">

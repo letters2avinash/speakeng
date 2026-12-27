@@ -9,7 +9,7 @@ type BeforeInstallPromptEvent = Event & {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 };
 
-const DISMISS_KEY = "talkeng_install_dismissed";
+const DISMISS_KEY = "speakeng_install_dismissed";
 
 /** "Install app" banner. Shown only when the browser offers installation and the user has not dismissed it. */
 export function InstallPrompt() {

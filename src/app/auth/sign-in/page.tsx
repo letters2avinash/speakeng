@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { AuthForm } from "@/components/auth-form";
 
-export const metadata = { title: "Sign in", description: "Sign in to TalkEng or create a free account to practise English speaking, grammar and vocabulary." };
+export const metadata = { title: "Sign in", description: "Sign in to SpeakEng or create a free account to practise English speaking, grammar and vocabulary." };
 
 export default async function SignInPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const sp = await searchParams;

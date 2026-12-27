@@ -21,7 +21,7 @@ export const LOCALES = [
 
 export type LocaleCode = (typeof LOCALES)[number]["code"];
 export const DEFAULT_LOCALE: LocaleCode = "en";
-export const LOCALE_COOKIE = "talkeng_locale";
+export const LOCALE_COOKIE = "speakeng_locale";
 
 export function isLocaleCode(value: string | undefined | null): value is LocaleCode {
   return !!value && LOCALES.some((l) => l.code === value);

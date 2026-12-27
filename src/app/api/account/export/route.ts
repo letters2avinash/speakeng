@@ -21,7 +21,7 @@ export async function GET() {
   const myAttemptIds = new Set((attempts.data ?? []).map((a) => a.id));
   const payload = {
     exported_at: new Date().toISOString(),
-    note: "Your TalkEng data. Speaking recordings are not included here; ask us if you want them.",
+    note: "Your SpeakEng data. Speaking recordings are not included here; ask us if you want them.",
     profile: profile.data,
     speaking_attempts: attempts.data ?? [],
     speaking_scores: (scores.data ?? []).filter((s) => myAttemptIds.has(s.attempt_id)),
@@ -35,7 +35,7 @@ export async function GET() {
   return new NextResponse(JSON.stringify(payload, null, 2), {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
-      "Content-Disposition": `attachment; filename="talkeng-data-${uid.slice(0, 8)}.json"`,
+      "Content-Disposition": `attachment; filename="speakeng-data-${uid.slice(0, 8)}.json"`,
       "Cache-Control": "no-store",
     },
   });

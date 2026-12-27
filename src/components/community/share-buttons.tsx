@@ -21,7 +21,7 @@ export function ShareButtons({ postId, url, text }: { postId: string; url: strin
         onClick={async () => {
           if (navigator.share) {
             try {
-              await navigator.share({ title: "TalkEng", text, url: absolute });
+              await navigator.share({ title: "SpeakEng", text, url: absolute });
               void recordShareAction(postId, "native");
             } catch {
               /* cancelled */

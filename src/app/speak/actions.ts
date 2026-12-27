@@ -48,7 +48,7 @@ export async function submitAttemptAction(input: {
       access_tier: ((s.plans as unknown as { access_tier: "plus" | "programme" } | null)?.access_tier ?? "plus"),
     })),
   );
-  if (input.mode === "strict" && !ent.limits.strictMode) return { ok: false, error: "Strict mode is part of TalkEng Plus." };
+  if (input.mode === "strict" && !ent.limits.strictMode) return { ok: false, error: "Strict mode is part of SpeakEng Plus." };
   const { count } = await supabase
     .from("speaking_attempts")
     .select("id", { count: "exact", head: true })
