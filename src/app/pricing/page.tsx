@@ -20,7 +20,7 @@ export default async function PricingPage() {
           <p className="mt-2 text-3xl font-bold">{formatInr(0)}</p>
           <ul className="mt-4 list-disc space-y-1 pl-5 text-sm">
             <li>Free courses and lessons</li>
-            <li>15 speaking attempts a day</li>
+            <li>5 speaking attempts a day</li>
             <li>Community, webinars and leaderboards</li>
           </ul>
           <Link href="/auth/sign-in?mode=sign-up" className="mt-6 inline-flex min-h-11 items-center rounded-lg border border-ink-950 px-4 font-semibold">Start free</Link>

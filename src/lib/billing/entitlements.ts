@@ -3,10 +3,14 @@
 export type SubRow = { plan_id: string; status: string; current_period_end: string; access_tier: "plus" | "programme" };
 export type Tier = "free" | "plus" | "programme";
 
+/**
+ * Caps protect margin: each scored answer costs about one US cent (D-031), so a learner who maxes out must stay near the price.
+ * monthlySpeakingAttempts is a rolling 30-day ceiling. Null means no monthly ceiling.
+ */
 export const LIMITS = {
-  free: { dailySpeakingAttempts: 15, strictMode: false, allCourses: false },
-  plus: { dailySpeakingAttempts: 60, strictMode: true, allCourses: true },
-  programme: { dailySpeakingAttempts: 60, strictMode: true, allCourses: true },
+  free: { dailySpeakingAttempts: 5, monthlySpeakingAttempts: null, strictMode: false, allCourses: false },
+  plus: { dailySpeakingAttempts: 20, monthlySpeakingAttempts: 150, strictMode: true, allCourses: true },
+  programme: { dailySpeakingAttempts: 20, monthlySpeakingAttempts: 150, strictMode: true, allCourses: true },
 } as const;
 
 export function entitlementFrom(subs: SubRow[], now: Date = new Date()) {

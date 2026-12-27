@@ -1,5 +1,5 @@
-/** Free-tier limits. Plans in the database can raise them (see plans and entitlements). */
-export const FREE_DAILY_SPEAKING_ATTEMPTS = 15;
+/** Free-tier daily cap. Limits by tier live in entitlements.ts (LIMITS). See DECISIONS.md D-034 and D-059. */
+export const FREE_DAILY_SPEAKING_ATTEMPTS = 5;
 
 /** Start of the current India calendar day, as an ISO timestamp in UTC. */
 export function istDayStartIso(now: Date = new Date()): string {

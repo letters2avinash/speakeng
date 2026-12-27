@@ -147,8 +147,8 @@ describe("daily limits use India time", () => {
     expect(istDayStartIso(new Date("2026-03-10T19:00:00Z"))).toBe("2026-03-10T18:30:00.000Z");
   });
   it("allows attempts below the limit only", () => {
-    expect(withinDailyLimit(14)).toBe(true);
-    expect(withinDailyLimit(15)).toBe(false);
+    expect(withinDailyLimit(4)).toBe(true);
+    expect(withinDailyLimit(5)).toBe(false);
   });
 });
 

@@ -175,7 +175,7 @@ Each entry: what was decided, why, and what would change the decision. Newest ph
 - **Limit:** Serverless time limits. A scored attempt makes two or three provider calls and can take 10 to 20 seconds. Long answers may need a queue. Noted for the deploy phase.
 
 ### D-034 Daily free-tier cap
-- **Decision:** Free learners get 15 scored attempts per India calendar day (`FREE_DAILY_SPEAKING_ATTEMPTS`). The cap is checked against attempts in the learner's own data (RLS). Plans can raise it (Phase 9).
+- **Decision:** Free learners get 5 scored attempts per India calendar day (`FREE_DAILY_SPEAKING_ATTEMPTS`), lowered from 15 in Phase 9 (D-059) because each attempt costs real money. The cap is checked against attempts in the learner's own data (RLS). Plans can raise it (Phase 9).
 - **Why:** Engine calls cost money. Without a cap, a free account can spend without limit.
 
 ### D-035 Model answers and listening
@@ -296,8 +296,8 @@ Each entry: what was decided, why, and what would change the decision. Newest ph
 
   | Item | Price | Why |
   |---|---|---|
-  | Free | ₹0 | Free courses, 15 speaking attempts a day, community, webinars. Enough to build a habit and to see the value. |
-  | TalkEng Plus (monthly) | ₹199 / month | Under the price of a meal out, so students and job seekers can pay from their own money. Lets Plus carry 60 attempts a day for a cost ceiling of roughly ₹54 a day in AI calls at the highest usage (see D-031). |
+  | Free | ₹0 | Free courses, 5 speaking attempts a day, community, webinars. Enough to build a habit and to see the value. |
+  | TalkEng Plus (monthly) | ₹199 / month | Under the price of a meal out, so students and job seekers can pay from their own money. Caps are 20 attempts a day and 150 in any rolling 30 days. At 150 a month the speech and AI cost is about ₹135 (at about ₹0.9 an attempt, D-031), which leaves a thin margin. Heavy users are the point to watch. |
   | 12-week programme | ₹1,499 one time | Works out to about ₹125 a month, a visible saving over Plus. Gives 84 days of Plus, which is the period the progress guarantee measures. |
   | Group session seat | ₹299 per learner | Up to 12 learners, so the coach earns ₹3,588 a session at full capacity. |
   | Personalised seat (shared) | ₹699 per learner | Up to 3 learners, so ₹2,097 at full capacity. |
@@ -318,9 +318,14 @@ Each entry: what was decided, why, and what would change the decision. Newest ph
 - **Needs input:** A refund process owned by the team, and a test of Cashfree's refund API.
 
 ### D-062 Entitlements and invoices
-- **Decision:** Access is computed from active subscriptions (`entitlementFrom()`). Free: 15 speaking attempts a day, no strict mode, free courses only. Plus and programme: 60 attempts a day, strict mode, all courses. Invoices are numbered `TE/<FY>/<6 digits>` from a database sequence (`nextval_invoice_seq`, service role only) and shown at `/invoices/[id]`.
+- **Decision:** Access is computed from active subscriptions (`entitlementFrom()`). Free: 5 speaking attempts a day, no strict mode, free courses only. Plus and programme: 20 attempts a day and 150 in any rolling 30 days, strict mode, all courses. Invoices are numbered `TE/<FY>/<6 digits>` from a database sequence (`nextval_invoice_seq`, service role only) and shown at `/invoices/[id]`.
 - **Why:** Entitlements in one function keep the limits in sync across speaking, lessons and the billing page. The financial year follows the Indian April to March cycle.
 
 ### D-063 Coupons
 - **Decision:** Percentage or flat discounts. Checked for active status, validity window, usage cap, and item scope. A flat discount cannot exceed the subtotal. Codes are upper-cased and stored in upper case. Coupons are not readable by learners, so codes cannot be listed.
 - **Why:** Public code lists invite abuse.
+
+### D-064 Usage caps were corrected in Phase 9
+- **What changed:** The first draft set Plus at 60 attempts a day and free at 15. At about one US cent per scored answer, a Plus learner at that cap could cost about ₹55 a day against a ₹199 monthly price. That is a loss. Free at 15 a day was also an open-ended cost for unpaid accounts.
+- **Now:** Free 5 a day. Plus and programme 20 a day, and 150 in any rolling 30 days (enforced in `speak/actions.ts`).
+- **Still open:** The margin on Plus is thin at the monthly ceiling. Real cost data from the first month should decide the ceiling and the price.

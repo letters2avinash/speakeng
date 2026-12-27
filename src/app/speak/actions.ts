@@ -57,6 +57,16 @@ export async function submitAttemptAction(input: {
   if ((count ?? 0) >= ent.limits.dailySpeakingAttempts) {
     return { ok: false, error: ent.tier === "free" ? "You have used today's free practice. Come back tomorrow, or upgrade for more practice." : "You have used today's practice. Come back tomorrow." };
   }
+  if (ent.limits.monthlySpeakingAttempts !== null) {
+    const { count: monthCount } = await supabase
+      .from("speaking_attempts")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", me.id)
+      .gte("created_at", new Date(Date.now() - 30 * 86400000).toISOString());
+    if ((monthCount ?? 0) >= ent.limits.monthlySpeakingAttempts) {
+      return { ok: false, error: "You have reached this month's practice limit. It resets on a rolling 30-day basis." };
+    }
+  }
 
   const { data: question } = await supabase
     .from("speaking_questions")

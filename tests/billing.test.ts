@@ -76,6 +76,8 @@ describe("entitlements", () => {
   it("a learner with no subscription is on the free tier", () => {
     expect(entitlementFrom([], NOW).tier).toBe("free");
     expect(entitlementFrom([], NOW).limits.dailySpeakingAttempts).toBe(LIMITS.free.dailySpeakingAttempts);
+    expect(LIMITS.free.dailySpeakingAttempts).toBe(5);
+    expect(LIMITS.plus.monthlySpeakingAttempts).toBe(150);
   });
   it("an active plus subscription unlocks plus limits", () => {
     const r = entitlementFrom([{ plan_id: "plus_monthly", status: "active", current_period_end: "2026-07-01T00:00:00Z", access_tier: "plus" }], NOW);
