@@ -89,7 +89,7 @@ All settings are in `.env.example`, with comments. Key switches:
 1. Import the GitHub repository `letters2avinash/speakeng`.
 2. Framework preset: Next.js. Build command: default. Node 22.
 3. Environment variables: every key in `.env.example`. Use production values only where approved. Keep `CASHFREE_ENV=sandbox`.
-4. Deploy. The cron job in `vercel.json` runs hourly. **Vercel's Hobby plan only runs cron jobs once a day**, so change the schedule to `0 3 * * *` on Hobby and accept that reminders are sent daily.
+4. Deploy. The cron job in `vercel.json` runs once a day (`0 3 * * *`). **Vercel's Hobby plan allows only daily cron.** On Pro, change it to hourly (`0 * * * *`) for one-hour webinar reminders.
 5. Add the domain `speakeng.pro` (and `www.speakeng.pro`) under Settings → Domains. Vercel shows the DNS values to use.
 
 ### 3. DNS at Hostinger (speakeng.pro)

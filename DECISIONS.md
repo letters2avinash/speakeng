@@ -368,7 +368,8 @@ Each entry: what was decided, why, and what would change the decision. Newest ph
 - **Decision:** Source maps are not uploaded. Stack traces are readable from the server build but less clear in Sentry. Fix at deployment.
 
 ### D-073 Cron
-- **Decision:** `vercel.json` schedules `/api/cron/reminders` hourly. Hobby plans run cron once a day. The README tells the owner how to change it.
+- **Decision:** `vercel.json` schedules `/api/cron/reminders` once a day (03:00 UTC). The first deployment failed on the Hobby plan, which allows only daily cron. Hourly reminders need the Pro plan. The README covers the change.
+- **Effect:** Webinar reminders go out a day ahead and not an hour before, until the owner upgrades or moves reminders to a different scheduler.
 
 ### D-074 Deployment status
 - **Not done here:** Vercel deployment. The sandbox has no Vercel token or CLI, and the network does not allow Vercel's API. The Supabase connection is available, but both existing projects belong to other work and were left untouched (D-007).
