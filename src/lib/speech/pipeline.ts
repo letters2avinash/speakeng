@@ -4,7 +4,7 @@ import { parseWav, MAX_UPLOAD_BYTES } from "@/lib/audio/wav";
 import { buildFeedback, pronunciationCostMicroUsd } from "./scoring";
 import { mockPronunciation, mockJudge } from "./mock";
 import { azurePronunciation, azureTranscribe } from "./azure";
-import { geminiJudge, judgePrompt } from "./gemini";
+import { geminiJudge, judgePrompt, geminiPronunciation } from "./gemini";
 import type { ScoringMode, PronunciationResult, JudgeResult } from "./types";
 
 /** Tasks where the learner reads known text. Every other task is unscripted. */
@@ -17,9 +17,11 @@ export type ScoreOutcome =
 /** Chooses providers from env. Missing keys fall back to mock, and the result says so (is_mock). */
 export function providerChoice(env: Record<string, string | undefined> = process.env) {
   const wantAzure = (env.SPEECH_PRONUNCIATION_PROVIDER ?? "mock") === "azure";
+  const wantGeminiPron = (env.SPEECH_PRONUNCIATION_PROVIDER ?? "mock") === "gemini";
   const wantGemini = (env.SPEECH_JUDGE_PROVIDER ?? "mock") === "gemini";
+  const pronunciation = wantAzure && env.AZURE_SPEECH_KEY ? ("azure" as const) : wantGeminiPron && env.GEMINI_API_KEY ? ("gemini" as const) : ("mock" as const);
   return {
-    pronunciation: wantAzure && env.AZURE_SPEECH_KEY ? ("azure" as const) : ("mock" as const),
+    pronunciation,
     judge: wantGemini && env.GEMINI_API_KEY ? ("gemini" as const) : ("mock" as const),
   };
 }
@@ -70,10 +72,16 @@ export async function scoreAttempt(attemptId: string, mode: ScoringMode): Promis
       : choice.pronunciation === "azure"
         ? await azureTranscribe(wav, { key: process.env.AZURE_SPEECH_KEY!, region })
         : "mock transcript";
-    pron =
-      choice.pronunciation === "azure"
-        ? await azurePronunciation(wav, referenceText, { key: process.env.AZURE_SPEECH_KEY!, region })
-        : mockPronunciation(wav, referenceText);
+    if (choice.pronunciation === "azure") {
+      pron = await azurePronunciation(wav, referenceText, { key: process.env.AZURE_SPEECH_KEY!, region });
+    } else if (choice.pronunciation === "gemini") {
+      pron = await geminiPronunciation(wav, "audio/wav", scripted ? referenceText : null, seconds, {
+        key: process.env.GEMINI_API_KEY!,
+        model: process.env.GEMINI_JUDGE_MODEL ?? "gemini-2.5-flash",
+      });
+    } else {
+      pron = mockPronunciation(wav, referenceText);
+    }
     judge =
       choice.judge === "gemini"
         ? await geminiJudge(
@@ -97,7 +105,7 @@ export async function scoreAttempt(attemptId: string, mode: ScoringMode): Promis
 
   const feedback = buildFeedback(pron, judge, mode);
   const isMock = pron.isMock || judge.isMock;
-  const cost = (pron.isMock ? 0 : pronunciationCostMicroUsd(seconds)) + judge.costMicroUsd;
+  const cost = (pron.isMock ? 0 : pron.engine.startsWith("azure") ? pronunciationCostMicroUsd(seconds) : 0) + judge.costMicroUsd;
 
   const { error: insErr } = await admin.from("speaking_scores").insert({
     attempt_id: attemptId,

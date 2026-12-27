@@ -1,5 +1,5 @@
 import "server-only";
-import type { JudgeResult } from "./types";
+import type { JudgeResult, PronunciationResult } from "./types";
 import { judgeCostMicroUsd } from "./scoring";
 
 /**
@@ -92,4 +92,87 @@ export async function geminiJudge(
     body.usageMetadata?.candidatesTokenCount ?? 450,
   );
   return { ...parsed, engine: `gemini:${opts.model}`, isMock: false, costMicroUsd: cost };
+}
+
+const PRON_SCHEMA = {
+  type: "OBJECT",
+  properties: {
+    accuracy: { type: "INTEGER" },
+    prosody: { type: "INTEGER" },
+    completeness: { type: "INTEGER" },
+    issues: {
+      type: "ARRAY",
+      items: {
+        type: "OBJECT",
+        properties: {
+          word: { type: "STRING" },
+          target: { type: "STRING", enum: ["v", "w", "z", "dʒ", "j", "s", "ʃ", "ɪ", "iː", "ʊ", "uː", "æ", "ɑː", "ə-epenthesis", "stress", "other"] },
+          heard: { type: "STRING" },
+          accuracy: { type: "INTEGER" },
+          kind: { type: "STRING", enum: ["substitution", "omission", "insertion", "stress"] },
+        },
+        required: ["word", "target", "accuracy", "kind"],
+      },
+    },
+  },
+  required: ["accuracy", "prosody", "completeness", "issues"],
+};
+
+/**
+ * Pronunciation step using Gemini. Less precise than Azure's phoneme scores, but one key and much cheaper.
+ * Scripted tasks pass the expected text. Unscripted tasks pass null and the judge notes the words it hears.
+ */
+export function pronunciationPrompt(referenceText: string | null): string {
+  return [
+    `You check how clearly a learner's English is spoken. Judge sounds only. Do NOT judge accent.`,
+    referenceText
+      ? `The learner was asked to say: """${referenceText}""". Compare what you hear with this text.`
+      : `The learner answered freely. Listen to the words they say and judge only the sounds.`,
+    `Flag ONLY problems that hurt understanding: v vs w, z vs j (dʒ), s vs sh (ʃ), short vs long vowels (ɪ/iː, ʊ/uː, æ/ɑː), and an extra vowel added inside a consonant cluster (e.g. "iskool" for "school", target "ə-epenthesis").`,
+    `Also flag wrong word stress as kind "stress", and use target "other" for any other sound error you want to record (never flag ordinary accent features).`,
+    `Give: accuracy (0-100, how clear the sounds are), prosody (0-100, natural rhythm and intonation), completeness (0-100, share of the expected words actually said; use 100 if no expected text).`,
+    `For each issue give the word, the target sound, what you heard if you can tell, an accuracy 0-100 for that sound, and the kind.`,
+    `Return only the JSON object described by the schema.`,
+  ].join("\n");
+}
+
+export async function geminiPronunciation(
+  audio: Uint8Array,
+  mimeType: string,
+  referenceText: string | null,
+  durationSeconds: number,
+  opts: { key: string; model: string; fetchImpl?: typeof fetch },
+): Promise<PronunciationResult> {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(opts.model)}:generateContent`;
+  const doFetch = opts.fetchImpl ?? fetch;
+  const res = await doFetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-goog-api-key": opts.key },
+    body: JSON.stringify({
+      contents: [{ role: "user", parts: [{ inline_data: { mime_type: mimeType, data: Buffer.from(audio).toString("base64") } }, { text: pronunciationPrompt(referenceText) }] }],
+      generationConfig: { responseMimeType: "application/json", responseSchema: PRON_SCHEMA, temperature: 0.1 },
+    }),
+  });
+  if (!res.ok) throw new Error(`gemini_http_${res.status}`);
+  const body = (await res.json()) as { candidates?: Array<{ content?: { parts?: Array<{ text?: string }> } }> };
+  const text = body.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "";
+  const parsed = JSON.parse(text) as {
+    accuracy: number; prosody: number; completeness: number;
+    issues: Array<{ word: string; target: string; heard?: string; accuracy: number; kind: "substitution" | "omission" | "insertion" | "stress" }>;
+  };
+  void durationSeconds;
+  return {
+    engine: `gemini-pronunciation:${opts.model}`,
+    accuracy: Math.round(parsed.accuracy),
+    prosody: Math.round(parsed.prosody),
+    completeness: Math.round(parsed.completeness),
+    issues: parsed.issues.map((i) => ({
+      word: i.word,
+      target: i.target === "ə-epenthesis" || i.target === "stress" || i.target === "other" ? (i.target === "other" ? "accent" : i.target) : i.target,
+      heard: i.heard ?? null,
+      accuracy: Math.round(i.accuracy),
+      kind: i.kind,
+    })),
+    isMock: false,
+  };
 }

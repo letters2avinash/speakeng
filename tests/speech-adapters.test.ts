@@ -111,3 +111,41 @@ describe("gemini judge adapter", () => {
     expect(judgePrompt({ name: "x", instructions: "y" }, "q", "standard")).toMatch(/Standard mode/);
   });
 });
+
+import { geminiPronunciation } from "@/lib/speech/gemini";
+
+describe("gemini pronunciation adapter", () => {
+  const pronJson = {
+    accuracy: 78, prosody: 70, completeness: 90,
+    issues: [
+      { word: "very", target: "v", heard: "w", accuracy: 35, kind: "substitution" },
+      { word: "school", target: "ə-epenthesis", accuracy: 40, kind: "insertion" },
+      { word: "photo", target: "other", accuracy: 55, kind: "substitution" },
+    ],
+  };
+  const body = { candidates: [{ content: { parts: [{ text: JSON.stringify(pronJson) }] } }] };
+
+  it("maps the judged sounds onto the same issue shape as Azure", async () => {
+    const r = await geminiPronunciation(wav, "audio/wav", "very school photo", 3, { key: "k", model: "gemini-2.5-flash", fetchImpl: fakeFetch(body) });
+    expect(r).toMatchObject({ engine: "gemini-pronunciation:gemini-2.5-flash", accuracy: 78, prosody: 70, completeness: 90, isMock: false });
+    expect(r.issues.map((i) => `${i.kind}:${i.target}`)).toEqual(["substitution:v", "insertion:ə-epenthesis", "substitution:accent"]);
+  });
+
+  it("fails on HTTP errors so no fake score is shown", async () => {
+    await expect(geminiPronunciation(wav, "audio/wav", null, 3, { key: "k", model: "m", fetchImpl: fakeFetch({}, 500) })).rejects.toThrow("gemini_http_500");
+  });
+
+  it("with no reference text the prompt asks for judging sounds only", async () => {
+    const { pronunciationPrompt } = await import("@/lib/speech/gemini");
+    expect(pronunciationPrompt(null)).toMatch(/answered freely/);
+    expect(pronunciationPrompt("I am")).toMatch(/I am/);
+  });
+});
+
+import { providerChoice } from "@/lib/speech/pipeline";
+describe("gemini pronunciation is selectable", () => {
+  it("uses gemini for pronunciation when the switch and key are set", () => {
+    expect(providerChoice({ SPEECH_PRONUNCIATION_PROVIDER: "gemini", GEMINI_API_KEY: "g" }).pronunciation).toBe("gemini");
+    expect(providerChoice({ SPEECH_PRONUNCIATION_PROVIDER: "gemini" }).pronunciation).toBe("mock");
+  });
+});
