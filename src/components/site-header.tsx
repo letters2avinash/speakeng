@@ -2,6 +2,9 @@ import Link from "next/link";
 import { BRAND } from "@/lib/config/site";
 import { translate } from "@/lib/i18n";
 import type { LocaleCode } from "@/lib/i18n/locales";
+import { supabaseConfigured } from "@/lib/env";
+import { createServerSupabase } from "@/lib/supabase/server";
+import { signOutAction } from "@/app/auth/actions";
 import { BrandMark } from "./brand-mark";
 import { LanguageSwitcher } from "./language-switcher";
 
@@ -14,8 +17,22 @@ const NAV = [
   { href: "/pricing", key: "nav.pricing" },
 ] as const;
 
-export function SiteHeader({ locale }: { locale: LocaleCode }) {
+/** Signed-in user shown in the header: Google avatar (or initial), a Dashboard link and Sign out. */
+async function currentUser() {
+  if (!supabaseConfigured()) return null;
+  const supabase = await createServerSupabase();
+  const { data } = await supabase.auth.getUser();
+  if (!data.user) return null;
+  const meta = data.user.user_metadata as { avatar_url?: string; picture?: string; full_name?: string; name?: string };
+  return {
+    avatar: meta.avatar_url ?? meta.picture ?? null,
+    initial: (meta.full_name ?? meta.name ?? data.user.email ?? "L").trim().charAt(0).toUpperCase(),
+  };
+}
+
+export async function SiteHeader({ locale }: { locale: LocaleCode }) {
   const t = (k: string) => translate(locale, k);
+  const user = await currentUser();
   return (
     <header className="sticky top-0 z-40 border-b border-ink-200 bg-white/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
@@ -32,12 +49,28 @@ export function SiteHeader({ locale }: { locale: LocaleCode }) {
         </nav>
         <div className="ml-auto flex items-center gap-3">
           <LanguageSwitcher current={locale} label={t("nav.language")} />
-          <Link
-            href="/auth/sign-in"
-            className="rounded-lg bg-ink-950 px-3 py-2 text-sm font-semibold text-white hover:bg-ink-700"
-          >
-            {t("nav.signIn")}
-          </Link>
+          {user ? (
+            <div className="flex items-center gap-2">
+              <Link href="/dashboard" aria-label={t("nav.dashboard")} className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-brand-100 font-semibold text-brand-600">
+                {user.avatar ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={user.avatar} alt="" width={40} height={40} className="h-full w-full object-cover" referrerPolicy="no-referrer" />
+                ) : (
+                  user.initial
+                )}
+              </Link>
+              <form action={signOutAction}>
+                <button type="submit" className="min-h-10 rounded-lg border border-ink-200 px-3 text-sm text-ink-700 hover:border-ink-500">{t("nav.signOut")}</button>
+              </form>
+            </div>
+          ) : (
+            <Link
+              href="/auth/sign-in"
+              className="rounded-lg bg-ink-950 px-3 py-2 text-sm font-semibold text-white hover:bg-ink-700"
+            >
+              {t("nav.signIn")}
+            </Link>
+          )}
         </div>
       </div>
       <nav aria-label="Main mobile" className="flex gap-4 overflow-x-auto border-t border-ink-100 px-4 py-2 text-sm text-ink-700 md:hidden">
