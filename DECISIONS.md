@@ -181,3 +181,19 @@ Each entry: what was decided, why, and what would change the decision. Newest ph
 ### D-035 Model answers and listening
 - **Decision:** Listening prompts and model answers are read by the device's speech synthesis (free, offline on most phones). Model answers come from the judge. Mock mode returns a placeholder labelled as demo.
 - **Why:** Human-recorded model answers are a content cost. A pre-recorded answer per question can replace this later without changing the UI.
+
+## Phase 5: leaderboards, dashboard, progress guarantee
+
+### D-036 Progress guarantee rule
+- **Decision:** Eligible when the learner practised on at least 5 distinct India-calendar days in each of the last 4 weeks, has at least 3 real (non-mock) scored answers in both the first and the latest week, and the latest week's average is less than 2 points above the first week's average. An eligible learner can file one pending claim at a time. An admin approves or rejects it (Phase 10).
+- **Why:** The brief asks for "no rise in Speaking Score", which needs a definition. Averages over whole weeks avoid one lucky answer deciding the outcome. Requiring real scores stops demo data from creating claims.
+- **Risk:** Learners can practise many short answers to meet the day count. That is intended (daily habit is the point). The claim still needs admin approval.
+- **Revisit when:** Real score data shows the 2-point threshold is too tight or too loose.
+
+### D-037 Leaderboards
+- **Decision:** Per-question boards rank each learner's best score, ties broken by fewer attempts. Overall boards average each learner's best score per question, and need 3 questions in the window. Windows are all-time, 30 days and 7 days. Both are database functions (D-014). Minors appear as "Young learner" (D-011).
+- **Why:** "Best score" rewards effort on one question. The overall average needs several questions so it cannot be gamed by one lucky answer.
+- **Limit:** The overall board is computed on each request. At large volumes it needs a materialised view refreshed on a schedule. That is not needed yet.
+
+### D-038 Dates on the dashboard
+- **Decision:** Streaks, weeks and practice days use India time. Session times show in IST (`Asia/Kolkata`).
