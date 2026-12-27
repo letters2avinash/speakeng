@@ -6,6 +6,7 @@ import { recordingToWav, preferredRecordingMime } from "@/lib/audio/client";
 import { submitAttemptAction, type SubmitResult } from "@/app/speak/actions";
 import { FeedbackCard, type FeedbackView } from "./feedback-card";
 import { speakText } from "./speak-utils";
+import { ShareScore } from "./share-score";
 
 export type TaskView = { slug: string; name: string; instructions: string; prepSeconds: number; maxSeconds: number; isListening: boolean };
 export type QuestionView = { id: string; prompt: string; context: string };
@@ -217,6 +218,7 @@ export function Recorder({ task, questions, strictEnabled, userId, previewMock }
       {phase === "result" && result && (
         <div className="space-y-6">
           <FeedbackCard result={result.feedback as FeedbackView} isMock={result.isMock} />
+          {!result.isMock && <ShareScore attemptId={result.attemptId} overall={result.overall} />}
           <button type="button" onClick={next} className="min-h-12 rounded-xl bg-ink-950 px-6 font-semibold text-white">Next question</button>
         </div>
       )}

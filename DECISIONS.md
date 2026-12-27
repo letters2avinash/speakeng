@@ -219,3 +219,40 @@ Each entry: what was decided, why, and what would change the decision. Newest ph
 ### D-043 Recordings
 - **Decision:** Recordings are links (`recording_url`), usually hosted on Google Drive or YouTube (unlisted). The site does not host video.
 - **Why:** Video hosting costs and bandwidth on cheap plans are a poor fit for this product.
+
+## Phase 7: community, messaging, notifications, sharing, AI helper
+
+### D-044 Social writes obey the same rules everywhere
+- **Decision:** Posts, comments, messages and reports go through the same checks: the minor rules (D-011), blocks, the automatic content filter, and rate limits (D-017). These run in the database, so the app and any other client get the same result.
+- **Why:** Checks in the UI alone are easy to bypass.
+
+### D-045 Feed visibility
+- **Decision:** Posts are visible to others when public, not hidden, not deleted, not blocked either way, and the author's profile is public. Friends-only posts go to friends. Minors' posts are always friends-only.
+- **Limit:** There is no "followers" feed yet. Following is stored and shown as a count only.
+
+### D-046 Messaging
+- **Decision:** DMs open through `open_dm()`. Group chats open through `create_group()`, which checks every pair (up to 12 people). Messages stream through Supabase Realtime, and RLS applies to each event. The client sends through the normal insert path, so the database trigger checks membership and rules.
+- **Why:** The brief asks for DMs and group chats. The pairwise check is the only way to stop a minor from being added to a group with a stranger.
+
+### D-047 Notifications and Web Push
+- **Decision:** In-app notifications are always written. Web Push goes to each subscription when VAPID keys are set. Push is requested only after the learner taps a button (never on page load). Subscriptions that return 404 or 410 are deleted.
+- **Needs input:** VAPID keys (`NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`).
+- **Limit:** iOS sends web push only to web apps added to the Home Screen. The UI says so.
+
+### D-048 Score cards are generated on demand
+- **Decision:** A score card is a row in `score_cards` that points at a scored attempt. The PNG (1080 × 1080) is drawn by `next/og` at request time. No image is stored. The image is visible to the owner, or to anyone who can see a post that carries the card.
+- **Why:** Stored images would need storage, cleanup and a privacy review. Generating from the score keeps the card in sync with the data.
+- **Instagram:** Instagram has no web share intent. The UI downloads the card and asks the learner to post it in the app.
+
+### D-049 Share links
+- **Decision:** WhatsApp, Facebook, LinkedIn and X use their public share URLs. The device share sheet is used where available. Each share is recorded in `post_shares`.
+- **Why:** These need no API keys or app registration.
+
+### D-050 AI English helper
+- **Decision:** `/api/assistant` calls the Anthropic Messages API (default model `claude-haiku-5-5`, set by env). It has a 30-message daily cap per learner, a 500-character input cap and short replies. It is limited to English help and asks the model never to collect personal data. The conversation is stored per learner (`assistant_messages`).
+- **Why:** Haiku is the cheapest current Claude model with enough quality for short English help. A reply costs well under a tenth of a rupee at these caps. The system prompt is a first safeguard and is not a substitute for moderation. Crisis wording is handled in the prompt.
+- **Needs input:** `ANTHROPIC_API_KEY`. Without one the page says the helper is not available.
+
+### D-051 Reporting and blocking
+- **Decision:** Reports can be filed on posts, comments, profiles and messages (reasons: harassment, sexual content, spam, hate, self-harm, scam, privacy, other). Blocking removes friendship and follows, and stops messages and profile views in both directions.
+- **Review:** Staff review the queue in the admin panel (Phase 10).
