@@ -35,8 +35,12 @@ export async function getCurrentProfile(): Promise<CurrentProfile | null> {
 /** For pages that need a signed-in learner. Sends guests to sign-in, keeping the return path. */
 export async function requireProfile(returnTo = "/dashboard"): Promise<CurrentProfile> {
   const profile = await getCurrentProfile();
-  if (!profile) redirect(`/auth/sign-in?next=${encodeURIComponent(returnTo)}`);
-  return profile;
+  if (profile) return profile;
+  // Signed in but no profile yet (social sign-in): finish onboarding first.
+  const supabase = await createServerSupabase();
+  const { data: auth } = await supabase.auth.getUser();
+  if (auth.user) redirect("/onboarding");
+  redirect(`/auth/sign-in?next=${encodeURIComponent(returnTo)}`);
 }
 
 export async function requireRole(roles: CurrentProfile["role"][], returnTo = "/"): Promise<CurrentProfile> {

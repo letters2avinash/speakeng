@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { AuthForm } from "@/components/auth-form";
+import { GoogleButton } from "@/components/auth/google-button";
 
 export const metadata = { title: "Sign in", description: "Sign in to SpeakEng or create a free account to practise English speaking, grammar and vocabulary." };
 
@@ -19,6 +20,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
       </div>
       {sp.registered && <p role="status" className="mb-4 rounded-lg bg-success-100 p-3 text-sm">Account created. Check your email to confirm it.</p>}
       <AuthForm mode={mode} next={next} guardianNotice={sp.guardian === "1"} />
+      <div className="mt-6"><GoogleButton next={next} /></div>
     </section>
   );
 }
