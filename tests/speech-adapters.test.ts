@@ -149,3 +149,13 @@ describe("gemini pronunciation is selectable", () => {
     expect(providerChoice({ SPEECH_PRONUNCIATION_PROVIDER: "gemini" }).pronunciation).toBe("mock");
   });
 });
+
+import { toGeminiContents } from "@/lib/assistant/format";
+describe("assistant chat format for Gemini", () => {
+  it("renames assistant turns to model turns and keeps order", () => {
+    expect(toGeminiContents([{ role: "user", content: "hi" }, { role: "assistant", content: "hello" }])).toEqual([
+      { role: "user", parts: [{ text: "hi" }] },
+      { role: "model", parts: [{ text: "hello" }] },
+    ]);
+  });
+});
