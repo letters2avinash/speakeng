@@ -329,3 +329,22 @@ Each entry: what was decided, why, and what would change the decision. Newest ph
 - **What changed:** The first draft set Plus at 60 attempts a day and free at 15. At about one US cent per scored answer, a Plus learner at that cap could cost about ₹55 a day against a ₹199 monthly price. That is a loss. Free at 15 a day was also an open-ended cost for unpaid accounts.
 - **Now:** Free 5 a day. Plus and programme 20 a day, and 150 in any rolling 30 days (enforced in `speak/actions.ts`).
 - **Still open:** The margin on Plus is thin at the monthly ceiling. Real cost data from the first month should decide the ceiling and the price.
+
+## Phase 10: admin panel
+
+### D-065 One guard, one audit trail
+- **Decision:** Every admin screen and every admin server action checks the role (`requireArea`) and writes an `audit_log` row. Admin reads use the service role after the check, because the admin screens need cross-learner views that RLS would hide. Areas: analytics, users, content, live and team, payments, guarantee (admins only); scoring review and moderation (admins and moderators).
+- **Why:** A single place to check permissions is easier to audit than checks scattered across pages. The permission table is tested.
+- **Risk:** A bug in an admin action runs with full database rights. Each action therefore re-checks the role, and the reads are limited to what the screen needs.
+
+### D-066 Free months through guarantee approval
+- **Decision:** Approving a claim creates a 30-day Plus subscription with no order and no payment. The audit log records who approved it.
+- **Why:** Matches the brief. Without an order there is no invoice, which is right for a gift. Finance should still be told about these in the monthly reconciliation.
+
+### D-067 Prices are changed in the admin panel
+- **Decision:** Plan and session prices are edited in rupees and stored in paise. Changing a price affects new orders only. Existing orders keep the price they were created with.
+- **Why:** Price changes must not change what a learner already agreed to pay.
+
+### D-068 Refunds stay manual
+- **Decision:** When a paid booking cannot be fulfilled (the seat filled or the slot closed during payment), the order is marked `failed` with `refund_required`. The payments page shows these as a banner. Refunds are made by hand in Cashfree.
+- **Why:** See D-061. An automated refund flow needs its own test pass against the live refund API.
