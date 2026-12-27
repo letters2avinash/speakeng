@@ -89,3 +89,27 @@ Each entry: what was decided, why, and what would change the decision. Newest ph
 - **Decision:** Recordings are converted in the browser to 16 kHz mono 16-bit WAV, capped at 4 MB (`speaking-audio` bucket and `speaking_attempts.bytes` check).
 - **Why:** Pronunciation engines need PCM at 16 kHz or higher. Sibilants (s, sh, z) lose detail below 16 kHz, so 8 kHz would hurt exactly the errors we need to detect. At 16 kHz, one minute is about 1.9 MB. Task maximums keep most answers under 1 MB.
 - **Revisit when:** A compressed format (Opus in Ogg) is supported by the chosen engine, which would cut uploads by about 8x.
+
+## Phase 2: auth, age gate, guardian consent, profiles
+
+### D-019 Auth: email and password, email confirmation
+- **Decision:** Supabase Auth with email and password. Confirmation links go to `/auth/callback`. Phone OTP is not included.
+- **Why:** Email is free and needs no SMS provider. Phone OTP needs an SMS vendor and DLT template registration in India (TRAI). That is a separate decision for the owner.
+- **Revisit when:** The owner picks an SMS provider and has DLT approval.
+
+### D-020 Age is self-declared, and the limit is stated
+- **Decision:** The age band is taken at sign-up and stored on the profile. The database refuses any band other than `13_17` or `18_plus`. A learner who lies about their age is not caught by this check.
+- **Why:** Real age checks (document or face-based) are disproportionate for this product and need vendors and consent of their own. The guardian consent gate covers the main risk: a minor who says they are 18 still needs guardian email confirmation only if they declared 13–17. Honest limit recorded here, not hidden.
+- **Open for legal review:** Whether self-declaration plus audit logs is enough under DPDP, or whether a stronger check is needed for the paid features.
+
+### D-021 Guardian consent flow
+- **Decision:** On sign-up for 13–17, a random token is generated server-side, stored as a SHA-256 hash, and emailed in a link valid for 7 days. Confirmation is a button on `/auth/guardian-consent` (POST), not a GET. Email link scanners cannot confirm consent by pre-fetching. Consent is recorded in `guardian_consents` and `audit_log`.
+- **Why:** The brief requires verifiable parental consent. A link plus an explicit confirmation step is the proportionate version for now.
+- **Needs input:** An email provider (`EMAIL_PROVIDER=resend` plus `RESEND_API_KEY`). Without one the account is created, but the guardian is not emailed, and the page tells the learner to contact the team.
+
+### D-022 Account deletion
+- **Decision:** Deleting an account soft-deletes the profile, anonymises it, blanks posts and messages, and deletes the login. An audit row is written.
+- **Why:** This meets the erasure right in DPDP 2023. Soft delete keeps referential integrity for leaderboards and payments records, which India's tax law requires keeping (GST invoices).
+
+### D-023 Route protection
+- **Decision:** Middleware refreshes the session cookie on every request. Routes under `/dashboard`, `/account`, `/admin`, `/speak/history`, `/community/new` and `/checkout` redirect guests to sign-in with a `next` path. Pages still check roles, because middleware is not a security boundary on its own.

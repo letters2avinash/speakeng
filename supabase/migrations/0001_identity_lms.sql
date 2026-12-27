@@ -75,7 +75,7 @@ create index guardian_consents_child_idx on public.guardian_consents(child_id);
 create or replace function public.protect_profile_columns()
 returns trigger language plpgsql  as $$
 begin
-  if not public.is_admin(auth.uid()) and current_user <> 'postgres' then
+  if not public.is_admin(auth.uid()) and current_user not in ('postgres', 'service_role') then
     new.role := old.role;
     new.is_minor := old.is_minor;
     new.age_band := old.age_band;

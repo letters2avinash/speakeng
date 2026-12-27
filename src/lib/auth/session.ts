@@ -1,0 +1,46 @@
+import "server-only";
+import { redirect } from "next/navigation";
+import { createServerSupabase } from "@/lib/supabase/server";
+import { supabaseConfigured } from "@/lib/env";
+
+export type CurrentProfile = {
+  id: string;
+  display_name: string;
+  handle: string | null;
+  bio: string | null;
+  role: "learner" | "team" | "moderator" | "admin";
+  age_band: "13_17" | "18_plus";
+  is_minor: boolean;
+  consent_status: "not_required" | "pending" | "verified" | "revoked";
+  visibility: "public" | "private";
+  preferred_vernacular: string | null;
+  ui_locale: string;
+  streak_days: number;
+};
+
+/** The signed-in profile, or null. Never throws for guests. */
+export async function getCurrentProfile(): Promise<CurrentProfile | null> {
+  if (!supabaseConfigured()) return null;
+  const supabase = await createServerSupabase();
+  const { data: auth } = await supabase.auth.getUser();
+  if (!auth.user) return null;
+  const { data } = await supabase
+    .from("profiles")
+    .select("id, display_name, handle, bio, role, age_band, is_minor, consent_status, visibility, preferred_vernacular, ui_locale, streak_days")
+    .eq("id", auth.user.id)
+    .maybeSingle();
+  return (data as CurrentProfile | null) ?? null;
+}
+
+/** For pages that need a signed-in learner. Sends guests to sign-in, keeping the return path. */
+export async function requireProfile(returnTo = "/dashboard"): Promise<CurrentProfile> {
+  const profile = await getCurrentProfile();
+  if (!profile) redirect(`/auth/sign-in?next=${encodeURIComponent(returnTo)}`);
+  return profile;
+}
+
+export async function requireRole(roles: CurrentProfile["role"][], returnTo = "/"): Promise<CurrentProfile> {
+  const profile = await requireProfile(returnTo);
+  if (!roles.includes(profile.role)) redirect(returnTo);
+  return profile;
+}

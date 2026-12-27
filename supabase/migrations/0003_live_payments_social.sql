@@ -311,7 +311,7 @@ $$;
 create or replace function public.protect_moderation_fields()
 returns trigger language plpgsql  as $$
 begin
-  if not public.is_staff(auth.uid()) and current_user <> 'postgres' then
+  if not public.is_staff(auth.uid()) and current_user not in ('postgres', 'service_role') then
     new.hidden := old.hidden;
     if to_jsonb(new) ? 'hidden_reason' then
       new.hidden_reason := old.hidden_reason;

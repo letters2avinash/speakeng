@@ -218,3 +218,11 @@ describe("admin-only areas", () => {
     });
   });
 });
+
+describe("service role may complete guardian consent", () => {
+  it("the server-side consent update is allowed and the minor becomes verified", async () => {
+    await db.exec(`set role service_role; update public.profiles set consent_status = 'verified' where id = '${ids.minor}'; reset role;`);
+    const { rows } = await db.query<{ consent_status: string }>(`select consent_status from public.profiles where id = '${ids.minor}'`);
+    expect(rows[0].consent_status).toBe("verified");
+  });
+});
