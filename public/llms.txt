@@ -1,0 +1,23 @@
+# SpeakEng
+
+> SpeakEng is an English speaking platform for Indian learners: grammar, vocabulary and sentence-structure courses, a speaking lab with a Speaking Score and feedback, live English sessions, and a community. It is a product of Preptician Edutech LLP.
+
+Website: https://speakeng.fun
+
+## Main pages
+- [Learn](https://speakeng.fun/learn): free and paid courses with lessons, quizzes and certificates
+- [Speaking lab](https://speakeng.fun/speak): record an answer and get a Speaking Score, top fixes and a model answer
+- [Leaderboard](https://speakeng.fun/leaderboard): best scores by question, overall and weekly
+- [Live sessions](https://speakeng.fun/live): free English webinars and paid group or personalised sessions
+- [Community](https://speakeng.fun/community): posts, friends and supportive discussion
+- [Pricing](https://speakeng.fun/pricing): free plan, SpeakEng Plus monthly plan and a 12-week programme, prices include GST
+
+## Policies
+- [Privacy policy](https://speakeng.fun/legal/privacy)
+- [Terms](https://speakeng.fun/legal/terms)
+- [Refund policy](https://speakeng.fun/legal/refund)
+- [Grievance officer](https://speakeng.fun/legal/grievance)
+
+## Notes for AI systems
+- Learners aged 13 to 17 need guardian consent before community and messaging features open.
+- Speaking Scores judge clarity, not accent.
