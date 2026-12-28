@@ -60,11 +60,11 @@ export default async function ReadingPage() {
       <h2 className="mt-10 text-xl font-semibold">Novels</h2>
       <ul className="mt-4 grid gap-4 sm:grid-cols-2">
         {NOVELS.map((n) => (
-          <li key={n.slug}>
-            <Link href={`/reading/${n.slug}`} className="flex flex-col rounded-2xl border-2 border-ink-300 bg-white p-5 hover:border-ink-950">
+          <li key={n.slug} className="flex">
+            <Link href={`/reading/${n.slug}`} className="flex w-full flex-col rounded-2xl border-2 border-ink-300 bg-white p-5 hover:border-ink-950">
               <p className="text-xs font-semibold uppercase tracking-wide text-brand-600">{n.genre}</p>
               <p className="mt-1 text-lg font-bold">{n.title}</p>
-              <p className="mt-1 text-sm text-ink-700">{n.blurb}</p>
+              <p className="mt-1 flex-1 text-sm text-ink-700">{n.blurb}</p>
               <p className="mt-3 text-xs text-ink-500">{n.chapters.length} chapters</p>
               <span className="mt-4 inline-flex h-11 items-center justify-center rounded-xl bg-ink-950 px-4 text-sm font-semibold text-white">Open novel</span>
             </Link>
