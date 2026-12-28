@@ -7,6 +7,7 @@ import { createServerSupabase } from "@/lib/supabase/server";
 import { signOutAction } from "@/app/auth/actions";
 import { BrandMark } from "./brand-mark";
 import { LanguageSwitcher } from "./language-switcher";
+import { SpeakMenu } from "./speak/speak-menu";
 
 const NAV = [
   { href: "/learn", key: "nav.learn" },
@@ -46,21 +47,7 @@ export async function SiteHeader({ locale }: { locale: LocaleCode }) {
   const t = (k: string) => translate(locale, k);
   const user = await currentUser();
   const topics = await speakTopics();
-  const speakMenu = (
-    <details className="group relative">
-      <summary className="cursor-pointer list-none hover:text-ink-950 [&::-webkit-details-marker]:hidden">
-        {t("nav.speak")} <span aria-hidden="true" className="text-xs">▾</span>
-      </summary>
-      <div className="absolute left-0 top-full z-50 mt-3 w-56 rounded-xl border border-ink-200 bg-white p-2 shadow-lg">
-        <Link href="/speak" className="block rounded-lg px-3 py-2 font-bold text-ink-950 hover:bg-ink-50">All topics</Link>
-        {topics.map((tp) => (
-          <Link key={tp.slug} href={`/speak/${tp.slug}`} className="block rounded-lg px-3 py-2 font-bold text-ink-800 hover:bg-ink-50">
-            {tp.name}
-          </Link>
-        ))}
-      </div>
-    </details>
-  );
+  const speakMenu = <SpeakMenu label={t("nav.speak")} topics={topics} />;
   return (
     <header className="sticky top-0 z-40 border-b border-ink-200 bg-white/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
