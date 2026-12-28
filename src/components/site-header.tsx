@@ -13,6 +13,7 @@ import { SpeakMenu } from "./speak/speak-menu";
 const NAV = [
   { href: "/learn", key: "nav.learn" },
   { href: "/speak", key: "nav.speak" },
+  { href: "/reading", key: "nav.reading" },
   { href: "/leaderboard", key: "nav.leaderboard" },
   { href: "/live", key: "nav.live" },
   { href: "/community", key: "nav.community" },

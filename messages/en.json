@@ -100,5 +100,6 @@
   "push.title": "Get reminders",
   "push.body": "Get a daily practice reminder and session alerts.",
   "push.button": "Turn on reminders",
-  "error.generic": "Something went wrong. Please try again."
+  "error.generic": "Something went wrong. Please try again.",
+  "nav.reading": "Reading"
 }
