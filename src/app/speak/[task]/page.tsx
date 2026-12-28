@@ -33,7 +33,7 @@ export default async function SpeakTaskPage({ params, searchParams }: { params: 
   const choice = providerChoice();
   const demo = choice.pronunciation === "mock" || choice.judge === "mock";
   return (
-    <section className="mx-auto grid max-w-6xl gap-6 px-4 py-8 lg:grid-cols-[280px_1fr]">
+    <section className="mx-auto grid max-w-6xl gap-6 px-4 py-8 lg:grid-cols-[280px_minmax(0,1fr)]">
       <aside aria-label="Questions" className="rounded-2xl border border-ink-200 p-3 lg:max-h-[80vh] lg:overflow-y-auto">
         <p className="mb-1 px-1 text-xs text-ink-500">Speaking lab · {task.name}</p>
         <p className="mb-2 px-1 text-xs text-ink-500">{list.length} questions</p>
@@ -52,7 +52,7 @@ export default async function SpeakTaskPage({ params, searchParams }: { params: 
         </ol>
       </aside>
 
-      <div>
+      <div className="min-w-0">
         <header className="rounded-2xl bg-ink-50 p-5">
           <p className="text-xs font-semibold uppercase tracking-wide text-brand-600">Speaking lab</p>
           <h1 className="mt-1 text-2xl font-bold">{task.name}</h1>
