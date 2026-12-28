@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 export type MenuItem = { href: string; label: string };
 
@@ -39,7 +40,7 @@ export function SiteMenu({ items, topics, speakHref, topicsLabel }: { items: Men
         </svg>
       </button>
 
-      {open && (
+      {open && typeof document !== "undefined" && createPortal(
         <div className="fixed inset-0 z-50 bg-ink-950/40" onClick={() => setOpen(false)} aria-hidden="true">
           <aside
             role="dialog"
@@ -68,7 +69,8 @@ export function SiteMenu({ items, topics, speakHref, topicsLabel }: { items: Men
               </div>
             )}
           </aside>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );
