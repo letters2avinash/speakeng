@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { getCurrentProfile } from "@/lib/auth/session";
 
-/** Saves where the learner stopped (the page mark) in a novel. */
+/** Saves where the learner stopped (the page mark): the distance the text has travelled, in pixels. */
 export async function saveMarkAction(novelSlug: string, chapterNo: number, scrollPx: number) {
   const me = await getCurrentProfile();
   if (!me) return;
