@@ -21,6 +21,7 @@ export const NOVELS: Novel[] = [
           "Arun folded the paper carefully and put it in his coat pocket. That night, for the first time in years, he did not sleep well.",
           "The sea kept moving, and so did his thoughts. Someone had written this letter with care. Someone had also waited a long time for an answer.",
           "At dawn he walked to the village with the bottle in his hand, ready to ask the first person he met whether they knew the name Meera Halder.",
+          "Before he left the house, Arun stopped at the window and looked out at the water. The waves were calm now, as if the storm of the night before had never happened. He thought about the lamp, the tower and the years he had spent alone, and wondered how many other messages the sea had carried to the shore without anyone reading them.",
         ],
       },
       {
@@ -34,6 +35,7 @@ export const NOVELS: Novel[] = [
           "Arun realised the letter was not a love letter at all. It was an apology, written by someone who had been waiting for a chance to say sorry.",
           "Lalita took the letter from him and read the signature again. Her hand trembled. The letter R, she whispered, stood for Ramesh, her uncle.",
           "They agreed to visit the old house at the edge of the cliffs the next morning. Neither of them slept much that night.",
+          "Lalita walked with him to the edge of the village. Along the way they passed the school, the temple and the small shop where fishermen bought bread and tea before sunrise. Everyone they met greeted them politely, but nobody asked about the bottle in Arun's hand. In a village this small, silence was its own kind of answer, and both of them understood that the past was not yet ready to be spoken aloud.",
         ],
       },
       {
@@ -47,6 +49,7 @@ export const NOVELS: Novel[] = [
           "Together they cleaned the lens, trimmed the wick, and filled the lamp with oil. When the sun set, the light swept across the water for the first time in two decades.",
           "Far out at sea, a small boat turned towards the shore, guided home by a lamp that had been waiting to be lit again.",
           "Meera's letter was finally answered. The bottle, the letter and the light were a promise kept at last.",
+          "The journey back to the lighthouse took most of the afternoon. Arun carried the second letter inside his jacket, close to his heart, and he kept checking that it was still there. Each time the wind blew hard across the rocks, he thought of Ramesh, who had carried a secret for twenty years and had never found the courage to speak it.",
         ],
       },
     ],
@@ -68,6 +71,7 @@ export const NOVELS: Novel[] = [
           "Priya wrote the numbers in her notebook. Her hands were cold, but her mind was sharp. She had heard many strange things in her career, but never a voice that seemed to know her name.",
           "When the signal faded, the room felt suddenly too quiet. She heard the waves outside, steady and patient, as if they were listening too.",
           "She decided to go to the beach at dawn, with a torch, a notebook and a healthy dose of doubt.",
+          "Priya spent the rest of the day with the radio equipment. She tested every cable, every switch and every battery. The device on her desk remained silent, but its tiny light kept blinking, slowly and steadily, like a heartbeat. She began to think that the voice was not a ghost or a mistake, but a patient friend that had been waiting for someone to listen.",
         ],
       },
       {
@@ -81,6 +85,7 @@ export const NOVELS: Novel[] = [
           "She pressed the button, and the calm voice returned. It explained that the satellite had not failed at all. It had been listening to the coast all along, collecting messages from people who never got a reply.",
           "Priya looked out at the sea. The horizon was empty, yet she felt that something out there was watching the shore.",
           "She tucked the device under her arm and walked back towards the station, already planning the questions she would ask.",
+          "That evening the village lights came on one by one, and the fishing boats returned with their nets full of silver fish. Priya stood on the harbour wall and watched the families gather on the sand. For the first time in years, the coast felt connected, as if the sea itself had decided to speak to everyone at once.",
         ],
       },
       {
@@ -94,6 +99,7 @@ export const NOVELS: Novel[] = [
           "At noon, she gathered the fishermen, the teachers and the council members in the community hall. She placed the device on the table and pressed the button.",
           "The calm voice spoke, and for the first time that day, the room was silent. Everyone listened, and then, slowly, they began to nod.",
           "The next season, the village built its first shelter on the cliff, and Priya kept the receiver switched on every night, just in case the voice returned.",
+          "Later, Priya wrote down everything she remembered in a fresh notebook. She drew the footprints, the post and the box, and she copied each word of the messages in neat capital letters. Her handwriting was careful and calm, the same way the calm voice had spoken to her. She knew this record would matter one day, long after the storms had passed.",
         ],
       },
     ],

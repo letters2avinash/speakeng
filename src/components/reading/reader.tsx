@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { completeChapterAction, saveMarkAction } from "@/app/reading/actions";
+import { completeChapterAction, completeNewsAction, saveMarkAction } from "@/app/reading/actions";
 import { DEFAULT_WPM, WPM_STEP, WPM_MAX, WPM_MIN, clampWpm, pxPerSecond } from "@/lib/reading/scroll";
 
 /** One size for every button on the reader, so the bottom bar is even. */
@@ -25,6 +25,7 @@ export function Reader({
   prev,
   next,
   novelHref,
+  newsId,
 }: {
   novelSlug: string;
   chapterNo: number;
@@ -34,6 +35,8 @@ export function Reader({
   prev: Nav;
   next: Nav;
   novelHref: string;
+  /** Set for a news story or editorial: no page mark, and the read is recorded as news. */
+  newsId?: string;
 }) {
   const [wpm, setWpm] = useState(DEFAULT_WPM);
   const [running, setRunning] = useState(false);
@@ -80,17 +83,19 @@ export function Reader({
         doneRef.current = true;
         setRunning(false);
         setDone(true);
-        void completeChapterAction(novelSlug, chapterNo, words, wpm);
+        if (newsId) void completeNewsAction(newsId, words, wpm);
+        else void completeChapterAction(novelSlug, chapterNo, words, wpm);
         return;
       }
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [running, wpm, novelSlug, chapterNo, words]);
+  }, [running, wpm, novelSlug, chapterNo, words, newsId]);
 
   // Save the page mark every 5 seconds and when the learner leaves.
   useEffect(() => {
+    if (newsId) return;
     const save = () => void saveMarkAction(novelSlug, chapterNo, travelRef.current);
     const id = setInterval(save, 5000);
     window.addEventListener("pagehide", save);
@@ -99,7 +104,7 @@ export function Reader({
       window.removeEventListener("pagehide", save);
       save();
     };
-  }, [novelSlug, chapterNo]);
+  }, [novelSlug, chapterNo, newsId]);
 
   return (
     <div className="flex flex-col gap-3">

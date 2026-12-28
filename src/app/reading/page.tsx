@@ -2,12 +2,23 @@ import Link from "next/link";
 import { requireProfile } from "@/lib/auth/session";
 import { NOVELS } from "@/content/reading/novels";
 import { readingStats } from "./actions";
+import { createServerSupabase } from "@/lib/supabase/server";
 
 export const metadata = { title: "Reading" };
 
 export default async function ReadingPage() {
   const me = await requireProfile("/reading");
   const stats = await readingStats(me.id);
+  const supabase = await createServerSupabase();
+  const { data: latest } = await supabase.from("news_items").select("day").order("day", { ascending: false }).limit(1).maybeSingle();
+  const { data: items } = latest
+    ? await supabase.from("news_items").select("id, kind, title, words, source_name").eq("day", latest.day).order("kind").order("slug")
+    : { data: [] };
+  const groups = [
+    { kind: "national", label: "National news" },
+    { kind: "international", label: "International news" },
+    { kind: "editorial", label: "Editorials (AI-written)" },
+  ];
   return (
     <section className="mx-auto max-w-5xl px-4 py-10">
       <h1 className="text-3xl font-bold">Reading</h1>
@@ -20,6 +31,31 @@ export default async function ReadingPage() {
         <Stat label="Words read" value={stats.words.toLocaleString("en-IN")} />
         <Stat label="Average speed" value={`${stats.avgWpm} wpm`} />
       </div>
+
+      <h2 className="mt-10 text-xl font-semibold">Today&apos;s news and editorials</h2>
+      {(items ?? []).length === 0 ? (
+        <p className="mt-3 text-sm text-ink-700">Today&apos;s stories are not ready yet. They are prepared each morning.</p>
+      ) : (
+        groups.map((g) => {
+          const list = (items ?? []).filter((i) => i.kind === g.kind);
+          if (list.length === 0) return null;
+          return (
+            <div key={g.kind} className="mt-5">
+              <p className="text-sm font-bold text-ink-700">{g.label}</p>
+              <ul className="mt-2 grid gap-2 sm:grid-cols-2">
+                {list.map((i) => (
+                  <li key={i.id}>
+                    <Link href={`/reading/news/${i.id}`} className="flex h-auto min-h-12 items-center justify-between gap-3 rounded-xl border-2 border-ink-300 bg-white px-4 py-2 text-sm font-semibold hover:border-ink-950">
+                      <span className="line-clamp-2">{i.title}</span>
+                      <span className="shrink-0 text-xs text-ink-500">{i.words} words</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })
+      )}
 
       <h2 className="mt-10 text-xl font-semibold">Novels</h2>
       <ul className="mt-4 grid gap-4 sm:grid-cols-2">

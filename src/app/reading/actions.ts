@@ -55,3 +55,15 @@ export async function readingStats(userId: string): Promise<ReadingStats> {
     avgWpm,
   };
 }
+
+/** Records a finished news story or editorial for the stats. */
+export async function completeNewsAction(itemId: string, words: number, wpm: number) {
+  const me = await getCurrentProfile();
+  if (!me) return;
+  const supabase = await createServerSupabase();
+  await supabase.from("reading_completions").upsert(
+    { user_id: me.id, kind: "news", item_key: itemId, words, wpm },
+    { onConflict: "user_id,kind,item_key", ignoreDuplicates: true },
+  );
+  revalidatePath("/reading");
+}
