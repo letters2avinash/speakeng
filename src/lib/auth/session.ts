@@ -11,6 +11,7 @@ export type CurrentProfile = {
   role: "learner" | "team" | "moderator" | "admin";
   age_band: "13_17" | "18_plus";
   is_minor: boolean;
+  speaking_public: boolean;
   consent_status: "not_required" | "pending" | "verified" | "revoked";
   visibility: "public" | "private";
   preferred_vernacular: string | null;
@@ -26,7 +27,7 @@ export async function getCurrentProfile(): Promise<CurrentProfile | null> {
   if (!auth.user) return null;
   const { data } = await supabase
     .from("profiles")
-    .select("id, display_name, handle, bio, role, age_band, is_minor, consent_status, visibility, preferred_vernacular, ui_locale, streak_days")
+    .select("id, display_name, handle, bio, role, age_band, is_minor, speaking_public, consent_status, visibility, preferred_vernacular, ui_locale, streak_days")
     .eq("id", auth.user.id)
     .maybeSingle();
   return (data as CurrentProfile | null) ?? null;

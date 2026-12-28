@@ -7,6 +7,7 @@ export const metadata = { title: "Notifications" };
 
 const LABEL: Record<string, string> = {
   friend_request: "sent you a friend request",
+  connect_report: "sent you a connect report with their speaking scores",
   friend_accepted: "accepted your friend request",
   new_message: "sent you a message",
   post_reply: "replied to your post",

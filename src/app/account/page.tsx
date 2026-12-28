@@ -3,6 +3,7 @@ import { AccountForm } from "./account-form";
 import { minorFeatureSet } from "@/lib/safety/age";
 import { deleteAccountAction } from "./actions";
 import { LOCALES } from "@/lib/i18n/locales";
+import { SpeakingHistory } from "./speaking-history";
 
 export const metadata = { title: "Your account" };
 
@@ -39,6 +40,7 @@ export default async function AccountPage() {
           languages={LOCALES.filter((l) => l.code !== "en").map((l) => ({ code: l.code, label: `${l.label} (${l.native})` }))}
         />
       </div>
+      <SpeakingHistory userId={me.id} isMinor={me.is_minor} isPublic={me.speaking_public} />
       <section className="mt-12 border-t border-ink-200 pt-8">
         <h2 className="font-semibold">Your data</h2>
         <p className="mt-2 text-sm text-ink-700">Download a copy of your profile, scores, progress, posts and messages as a file.</p>
