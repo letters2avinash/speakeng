@@ -156,7 +156,7 @@ export function Recorder({ task, questions, strictEnabled, userId, previewMock, 
             <button type="button" onClick={() => speakText(q.prompt)} className="min-h-12 rounded-xl border border-ink-950 px-5 font-semibold">
               Play the sentence
             </button>
-            <p className="mt-2 text-xs text-ink-500">The sentence is read by your device voice. Replay as often as you like.</p>
+            <p className="mt-2 text-xs text-ink-500">The sentence is read aloud by our voice. Replay as often as you like.</p>
           </div>
         ) : showPrompt ? (
           <p className="mt-4 text-xl leading-relaxed md:text-2xl">{q.prompt}</p>

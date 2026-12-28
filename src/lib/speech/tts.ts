@@ -40,7 +40,7 @@ export async function synthesizeSpeech(text: string): Promise<Buffer> {
         speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE } } },
       },
     }),
-    signal: AbortSignal.timeout(20_000),
+    signal: AbortSignal.timeout(12_000),
   });
   if (!res.ok) throw new Error(`TTS_HTTP_${res.status}`);
   const json = (await res.json()) as {

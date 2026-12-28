@@ -21,7 +21,8 @@ export async function GET(req: NextRequest) {
       },
     });
   } catch (err) {
-    console.error("tts failed", err instanceof Error ? err.message : err);
-    return NextResponse.json({ error: "TTS_UNAVAILABLE" }, { status: 503 });
+    const detail = err instanceof Error ? err.message : String(err);
+    console.error("tts failed", detail);
+    return NextResponse.json({ error: "TTS_UNAVAILABLE", detail }, { status: 503 });
   }
 }
