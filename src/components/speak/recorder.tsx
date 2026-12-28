@@ -6,6 +6,7 @@ import { recordingToWav, preferredRecordingMime } from "@/lib/audio/client";
 import { submitAttemptAction, type SubmitResult } from "@/app/speak/actions";
 import { FeedbackCard, type FeedbackView } from "./feedback-card";
 import { speakText } from "./speak-utils";
+import { ScenePhoto } from "./scene-photo";
 import { ShareScore } from "./share-score";
 
 export type TaskView = { slug: string; name: string; instructions: string; prepSeconds: number; maxSeconds: number; isListening: boolean };
@@ -159,7 +160,12 @@ export function Recorder({ task, questions, strictEnabled, userId, previewMock, 
             <p className="mt-2 text-xs text-ink-500">The sentence is read aloud by our voice. Replay as often as you like.</p>
           </div>
         ) : showPrompt ? (
-          <p className="mt-4 text-xl leading-relaxed md:text-2xl">{q.prompt}</p>
+          <>
+            {task.slug === "scene-sketch" && (
+              <div className="mt-4"><ScenePhoto text={q.prompt} /></div>
+            )}
+            <p className="mt-4 text-xl leading-relaxed md:text-2xl">{q.prompt}</p>
+          </>
         ) : null}
         {q.context && (task.slug !== "story-relay" || phase !== "recording") && showPrompt && (
           <p className="mt-3 text-ink-700">{q.context}</p>
