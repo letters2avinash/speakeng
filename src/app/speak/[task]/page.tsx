@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { createServerSupabase } from "@/lib/supabase/server";
-import { getCurrentProfile } from "@/lib/auth/session";
+import { requireProfile } from "@/lib/auth/session";
 import { flag } from "@/lib/env";
 import { providerChoice } from "@/lib/speech/pipeline";
 import { Recorder } from "@/components/speak/recorder";
@@ -10,8 +10,8 @@ import { SharedAnswers } from "@/components/speak/shared-answers";
 export default async function SpeakTaskPage({ params, searchParams }: { params: Promise<{ task: string }>; searchParams: Promise<{ q?: string }> }) {
   const { task: slug } = await params;
   const { q } = await searchParams;
-  const me = await getCurrentProfile();
-  if (!me) redirect(`/auth/sign-in?next=/speak/${slug}`);
+  // Guests go to sign-in; signed-in users without a profile finish onboarding first.
+  const me = await requireProfile(`/speak/${slug}`);
 
   const supabase = await createServerSupabase();
   const { data: task } = await supabase

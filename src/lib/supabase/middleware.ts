@@ -18,6 +18,8 @@ export async function refreshSession(request: NextRequest) {
       },
     },
   });
-  const { data } = await supabase.auth.getUser();
-  return { response, userId: data.user?.id ?? null };
+  // Reads the session from the cookie (no extra call to the login server on every request).
+  // Each protected page still verifies the user when it loads data.
+  const { data } = await supabase.auth.getSession();
+  return { response, userId: data.session?.user?.id ?? null };
 }

@@ -19,17 +19,23 @@ export type CurrentProfile = {
   streak_days: number;
 };
 
-/** The signed-in profile, or null. Never throws for guests. */
+/**
+ * The signed-in profile, or null. Never throws for guests.
+ * One database call: the database checks the login token itself (row security), so a forged
+ * or expired token returns no row. This avoids a separate round trip to the login server.
+ */
 export async function getCurrentProfile(): Promise<CurrentProfile | null> {
   if (!supabaseConfigured()) return null;
   const supabase = await createServerSupabase();
-  const { data: auth } = await supabase.auth.getUser();
-  if (!auth.user) return null;
-  const { data } = await supabase
+  const { data: sess } = await supabase.auth.getSession();
+  const uid = sess.session?.user?.id;
+  if (!uid) return null;
+  const { data, error } = await supabase
     .from("profiles")
     .select("id, display_name, handle, bio, role, age_band, is_minor, speaking_public, consent_status, visibility, preferred_vernacular, ui_locale, streak_days")
-    .eq("id", auth.user.id)
+    .eq("id", uid)
     .maybeSingle();
+  if (error) return null;
   return (data as CurrentProfile | null) ?? null;
 }
 
