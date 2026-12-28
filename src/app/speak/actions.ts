@@ -17,7 +17,7 @@ export type SubmitResult =
 const ERROR_TEXT: Record<string, string> = {
   BAD_AUDIO: "We could not read that recording. Please record again.",
   AUDIO_MISSING: "The upload did not arrive. Check your connection and try again.",
-  ENGINE_UNAVAILABLE: "Scoring is busy right now. Your recording was saved. Try again in a minute.",
+  ENGINE_UNAVAILABLE: "Our scoring is taking a short break. Your recording is safe. Please try again in a minute.",
   NOT_FOUND: "This question is no longer available.",
 };
 

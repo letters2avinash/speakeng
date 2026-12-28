@@ -99,8 +99,9 @@ export async function scoreAttempt(attemptId: string, mode: ScoringMode): Promis
             durationSeconds: seconds,
           });
   } catch (e) {
-    console.error("speech engine failed", { attemptId, message: (e as Error).message });
-    return fail(admin, attemptId, "ENGINE_UNAVAILABLE");
+    const detail = (e as Error).message ?? "unknown";
+    console.error("speech engine failed", { attemptId, message: detail });
+    return fail(admin, attemptId, "ENGINE_UNAVAILABLE", detail);
   }
 
   const feedback = buildFeedback(pron, judge, mode);
@@ -131,13 +132,15 @@ export async function scoreAttempt(attemptId: string, mode: ScoringMode): Promis
     is_mock: isMock,
     cost_micro_usd: cost,
   });
-  if (insErr) return fail(admin, attemptId, "ENGINE_UNAVAILABLE");
+  if (insErr) return fail(admin, attemptId, "ENGINE_UNAVAILABLE", `insert: ${insErr.message}`);
 
   await admin.from("speaking_attempts").update({ status: "scored", scored_at: new Date().toISOString() }).eq("id", attemptId);
   return { ok: true, attemptId, overall: feedback.overall, band: feedback.band, isMock, feedback };
 }
 
-async function fail(admin: ReturnType<typeof createServiceSupabase>, attemptId: string, code: "BAD_AUDIO" | "AUDIO_MISSING" | "ENGINE_UNAVAILABLE") {
-  await admin.from("speaking_attempts").update({ status: "failed", error_code: code }).eq("id", attemptId);
+async function fail(admin: ReturnType<typeof createServiceSupabase>, attemptId: string, code: "BAD_AUDIO" | "AUDIO_MISSING" | "ENGINE_UNAVAILABLE", detail?: string) {
+  // The detail keeps the real cause (for example an HTTP status) so failures can be diagnosed from the database.
+  const stored = detail ? `${code}: ${detail}`.slice(0, 200) : code;
+  await admin.from("speaking_attempts").update({ status: "failed", error_code: stored }).eq("id", attemptId);
   return { ok: false as const, attemptId, code };
 }
