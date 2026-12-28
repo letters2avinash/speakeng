@@ -21,15 +21,12 @@ export default async function SpeakTaskPage({ params, searchParams }: { params: 
     .maybeSingle();
   if (!task) notFound();
 
-  const [{ data: questions }, { data: allTasks }] = await Promise.all([
-    supabase
-      .from("speaking_questions")
-      .select("id, prompt_text, context_text")
-      .eq("task_type_id", task.id)
-      .eq("is_active", true)
-      .order("sort_order"),
-    supabase.from("speaking_task_types").select("slug, name").eq("is_active", true).order("sort_order"),
-  ]);
+  const { data: questions } = await supabase
+    .from("speaking_questions")
+    .select("id, prompt_text, context_text")
+    .eq("task_type_id", task.id)
+    .eq("is_active", true)
+    .order("sort_order");
   const list = (questions ?? []).map((x) => ({ id: x.id, prompt: x.prompt_text.replace(/^Repeat:\s*/, ""), context: x.context_text ?? "" }));
   const activeId = list.find((x) => x.id === q)?.id ?? list[0]?.id;
 
@@ -38,13 +35,7 @@ export default async function SpeakTaskPage({ params, searchParams }: { params: 
   return (
     <section className="mx-auto grid max-w-6xl gap-6 px-4 py-8 lg:grid-cols-[280px_1fr]">
       <aside aria-label="Questions" className="rounded-2xl border border-ink-200 p-3 lg:max-h-[80vh] lg:overflow-y-auto">
-        <nav aria-label="Task types" className="mb-3 flex flex-wrap gap-2 text-xs">
-          {(allTasks ?? []).map((t) => (
-            <Link key={t.slug} href={`/speak/${t.slug}`} className={`inline-flex min-h-9 items-center rounded-full border px-3 py-1.5 text-sm font-bold ${t.slug === task.slug ? "border-ink-950 bg-ink-950 text-white" : "border-ink-200 bg-white text-ink-800 hover:border-ink-400"}`}>
-              {t.name}
-            </Link>
-          ))}
-        </nav>
+        <p className="mb-1 px-1 text-xs text-ink-500">Speaking lab · {task.name}</p>
         <p className="mb-2 px-1 text-xs text-ink-500">{list.length} questions</p>
         <ol className="space-y-1">
           {list.map((item, i) => (
