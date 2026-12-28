@@ -134,6 +134,7 @@ export function buildFeedback(pron: PronunciationResult, judge: JudgeResult, mod
   const sub = composeSubScores(pron, judge, mode);
   const overall = overallScore(sub);
   return {
+    words: pron.words ?? null,
     overall,
     band: bandFor(overall),
     sub,

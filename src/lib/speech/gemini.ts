@@ -100,6 +100,17 @@ const PRON_SCHEMA = {
     accuracy: { type: "INTEGER" },
     prosody: { type: "INTEGER" },
     completeness: { type: "INTEGER" },
+    words: {
+      type: "ARRAY",
+      items: {
+        type: "OBJECT",
+        properties: {
+          word: { type: "STRING" },
+          status: { type: "STRING", enum: ["good", "average", "bad", "omitted", "wrong_order"] },
+        },
+        required: ["word", "status"],
+      },
+    },
     issues: {
       type: "ARRAY",
       items: {
@@ -115,7 +126,7 @@ const PRON_SCHEMA = {
       },
     },
   },
-  required: ["accuracy", "prosody", "completeness", "issues"],
+  required: ["accuracy", "prosody", "completeness", "words", "issues"],
 };
 
 /**
@@ -132,6 +143,7 @@ export function pronunciationPrompt(referenceText: string | null): string {
     `Also flag wrong word stress as kind "stress", and use target "other" for any other sound error you want to record (never flag ordinary accent features).`,
     `Give: accuracy (0-100, how clear the sounds are), prosody (0-100, natural rhythm and intonation), completeness (0-100, share of the expected words actually said; use 100 if no expected text).`,
     `For each issue give the word, the target sound, what you heard if you can tell, an accuracy 0-100 for that sound, and the kind.`,
+    `Also give "words": every word of the expected text in order (or every word you hear if there is no expected text), each with a status: good (clear), average (understandable but not clean), bad (hard to understand or mispronounced), omitted (expected but not said), wrong_order (said out of place).`,
     `Return only the JSON object described by the schema.`,
   ].join("\n");
 }
@@ -158,6 +170,7 @@ export async function geminiPronunciation(
   const text = body.candidates?.[0]?.content?.parts?.map((p) => p.text ?? "").join("") ?? "";
   const parsed = JSON.parse(text) as {
     accuracy: number; prosody: number; completeness: number;
+    words?: Array<{ word: string; status: "good" | "average" | "bad" | "omitted" | "wrong_order" }>;
     issues: Array<{ word: string; target: string; heard?: string; accuracy: number; kind: "substitution" | "omission" | "insertion" | "stress" }>;
   };
   void durationSeconds;
@@ -173,6 +186,7 @@ export async function geminiPronunciation(
       accuracy: Math.round(i.accuracy),
       kind: i.kind,
     })),
+    words: (parsed.words ?? []).map((w) => ({ word: String(w.word), status: w.status })),
     isMock: false,
   };
 }

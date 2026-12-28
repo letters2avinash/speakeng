@@ -127,6 +127,7 @@ export async function scoreAttempt(attemptId: string, mode: ScoringMode): Promis
       band: feedback.band,
       mode,
       fixes: feedback.fixes,
+      words: feedback.words ?? null,
       modelAnswer: feedback.modelAnswer,
       counts: { fillers: judge.fillers, pauses: judge.pauses, restarts: judge.restarts },
       issues: pron.issues.slice(0, 20),

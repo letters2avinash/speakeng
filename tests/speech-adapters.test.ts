@@ -159,3 +159,16 @@ describe("assistant chat format for Gemini", () => {
     ]);
   });
 });
+
+describe("per-word statuses", () => {
+  it("gemini pronunciation returns each word with its status", async () => {
+    const body = { candidates: [{ content: { parts: [{ text: JSON.stringify({ accuracy: 80, prosody: 70, completeness: 100, words: [{ word: "very", status: "bad" }, { word: "school", status: "good" }], issues: [] }) }] } }] };
+    const r = await geminiPronunciation(wav, "audio/wav", "very school", 2, { key: "k", model: "m", fetchImpl: fakeFetch(body) });
+    expect(r.words).toEqual([{ word: "very", status: "bad" }, { word: "school", status: "good" }]);
+  });
+  it("mock pronunciation gives one status per reference word", () => {
+    const r = mockPronunciation(wav, "I am going home");
+    expect(r.words?.map((w) => w.word)).toEqual(["I", "am", "going", "home"]);
+    expect(r.words?.every((w) => ["good", "average", "bad", "omitted"].includes(w.status))).toBe(true);
+  });
+});

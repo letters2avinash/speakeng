@@ -3,6 +3,7 @@
 import { speakText } from "./speak-utils";
 
 type Fix = { spot: string; issue: string; tip: string; severity: string };
+type WordView = { word: string; status: "good" | "average" | "bad" | "omitted" | "wrong_order" };
 export type FeedbackView = {
   overall: number;
   band: string;
@@ -10,7 +11,36 @@ export type FeedbackView = {
   fixes: Fix[];
   modelAnswer: string;
   mode: string;
+  words?: WordView[] | null;
 };
+
+const WORD_STYLE: Record<WordView["status"], string> = {
+  good: "text-success-600",
+  average: "text-accent-500",
+  bad: "text-danger-600",
+  omitted: "text-danger-600 line-through",
+  wrong_order: "text-danger-600 underline decoration-wavy",
+};
+
+/** Word-by-word transcript: green good, amber average, red bad, struck-through omitted. */
+function WordTranscript({ words }: { words: WordView[] }) {
+  return (
+    <div className="mt-8">
+      <h3 className="font-semibold">How each word landed</h3>
+      <p className="mt-2 flex flex-wrap gap-3 text-xs text-ink-700">
+        <span className="text-success-600">● good</span>
+        <span className="text-accent-500">● average</span>
+        <span className="text-danger-600">● hard to understand</span>
+        <span className="text-danger-600 line-through">omitted</span>
+      </p>
+      <p className="mt-3 text-lg leading-loose">
+        {words.map((w, i) => (
+          <span key={i} className={`mr-2 ${WORD_STYLE[w.status]}`} title={w.status.replace("_", " ")}>{w.word}</span>
+        ))}
+      </p>
+    </div>
+  );
+}
 
 const SUB_LABELS: Array<[keyof FeedbackView["sub"], string]> = [
   ["clarity", "Clarity"],
@@ -81,6 +111,7 @@ export function FeedbackCard({ result, isMock }: { result: FeedbackView; isMock:
       <div className="mt-8">
         <h3 className="font-semibold">Model answer</h3>
         <p className="mt-2 whitespace-pre-line text-ink-800">{result.modelAnswer}</p>
+        {result.words && result.words.length > 0 && <WordTranscript words={result.words} />}
         <button type="button" onClick={() => speakText(result.modelAnswer)} className="mt-3 min-h-11 rounded-lg border border-ink-950 px-4 text-sm font-semibold">
           Listen to model answer
         </button>

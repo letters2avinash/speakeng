@@ -14,8 +14,13 @@ export type PhonemeIssue = {
   kind: "substitution" | "omission" | "insertion" | "stress";
 };
 
+export type WordStatus = "good" | "average" | "bad" | "omitted" | "wrong_order";
+export type WordResult = { word: string; status: WordStatus };
+
 export type PronunciationResult = {
   engine: string;
+  /** Per-word status for the coloured transcript. Optional: engines that cannot provide it leave it out. */
+  words?: WordResult[];
   /** Overall 0-100 accuracy from the engine (phoneme-weighted). */
   accuracy: number;
   /** 0-100 prosody (intonation and rhythm) from the engine. */
@@ -63,6 +68,7 @@ export type SubScores = {
 };
 
 export type ScoredFeedback = {
+  words?: WordResult[] | null;
   overall: number;
   band: "developing" | "competent" | "proficient" | "advanced";
   sub: SubScores;

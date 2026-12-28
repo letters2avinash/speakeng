@@ -34,7 +34,13 @@ export function mockPronunciation(audio: Uint8Array, referenceText: string): Pro
     const word = words[Math.floor(r() * Math.max(1, words.length))] ?? "";
     issues.push({ word, target: pick.target, heard: pick.heard, kind: pick.kind, accuracy: 30 + Math.floor(r() * 30) });
   }
+  const wordResults = words.map((w, i) => {
+    const roll = r();
+    const status = roll < 0.7 ? "good" : roll < 0.88 ? "average" : roll < 0.96 ? "bad" : "omitted";
+    return { word: w, status: (i === 0 ? "good" : status) as "good" | "average" | "bad" | "omitted" };
+  });
   return {
+    words: wordResults,
     engine: "mock-pronunciation",
     accuracy: 72 + Math.floor(r() * 23),
     prosody: 65 + Math.floor(r() * 27),

@@ -47,7 +47,12 @@ export async function azurePronunciation(
   if (!best?.PronunciationAssessment) throw new Error("azure_no_result");
 
   const issues: PhonemeIssue[] = [];
+  const words: Array<{ word: string; status: "good" | "average" | "bad" | "omitted" | "wrong_order" }> = [];
   for (const w of best.Words ?? []) {
+    const wordAcc = w.PronunciationAssessment?.AccuracyScore ?? 100;
+    const wordErr = w.PronunciationAssessment?.ErrorType ?? w.ErrorType ?? "None";
+    const status = wordErr === "Omission" ? "omitted" : wordErr === "Mispronunciation" ? (wordAcc < 60 ? "bad" : "average") : wordAcc >= 85 ? "good" : wordAcc >= 60 ? "average" : "bad";
+    words.push({ word: w.Word, status });
     const word = w.Word;
     const errorType = w.PronunciationAssessment?.ErrorType ?? w.ErrorType ?? "None";
     if (errorType === "Omission") issues.push({ word, target: word, heard: null, accuracy: 0, kind: "omission" });
@@ -66,6 +71,7 @@ export async function azurePronunciation(
   }
   const pa = best.PronunciationAssessment;
   return {
+    words,
     engine: "azure-pronunciation",
     accuracy: Math.round(pa.AccuracyScore ?? 0),
     prosody: Math.round(pa.ProsodyScore ?? 0),

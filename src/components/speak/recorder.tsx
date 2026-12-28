@@ -14,8 +14,11 @@ export type QuestionView = { id: string; prompt: string; context: string };
 type Phase = "ready" | "prep" | "recording" | "review" | "submitting" | "result";
 
 /** Records one answer, converts it to WAV in the browser, uploads it, and shows the score. */
-export function Recorder({ task, questions, strictEnabled, userId, previewMock }: { task: TaskView; questions: QuestionView[]; strictEnabled: boolean; userId: string; previewMock: boolean }) {
-  const [index, setIndex] = useState(() => Math.floor(Math.random() * questions.length));
+export function Recorder({ task, questions, strictEnabled, userId, previewMock, initialQuestionId }: { task: TaskView; questions: QuestionView[]; strictEnabled: boolean; userId: string; previewMock: boolean; initialQuestionId?: string }) {
+  const [index, setIndex] = useState(() => {
+    const picked = initialQuestionId ? questions.findIndex((q) => q.id === initialQuestionId) : -1;
+    return picked >= 0 ? picked : Math.floor(Math.random() * questions.length);
+  });
   const [phase, setPhase] = useState<Phase>("ready");
   const [seconds, setSeconds] = useState(0);
   const [mode, setMode] = useState<"standard" | "strict">("standard");
