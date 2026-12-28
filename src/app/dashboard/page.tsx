@@ -5,6 +5,7 @@ import { istDay, evaluateGuarantee, type ScoredPoint } from "@/lib/progress/guar
 import { courseProgress } from "@/lib/lms/progress";
 import { Sparkline } from "@/components/dashboard/sparkline";
 import { GuaranteeButton } from "./guarantee-button";
+import { levelFor, xpForScores, XP_PER_LEVEL } from "@/lib/gamify/xp";
 
 export const metadata = { title: "Dashboard" };
 
@@ -62,6 +63,22 @@ export default async function DashboardPage() {
         <Stat label="Best Speaking Score" value={bestScore === null ? "–" : String(bestScore)} />
         <Stat label="Answers scored (60 days)" value={String(real.length)} />
       </div>
+      {(() => {
+        const xp = xpForScores((attempts ?? []).map((a) => (a.speaking_scores as unknown as { overall: number } | null)?.overall ?? 0));
+        const lv = levelFor(xp);
+        return (
+          <div className="mt-4 rounded-2xl bg-brand-50 p-5">
+            <div className="flex items-center justify-between text-sm font-bold text-brand-700">
+              <span>Level {lv.level}</span>
+              <span>{lv.into} / {XP_PER_LEVEL} XP</span>
+            </div>
+            <div className="mt-2 h-3 overflow-hidden rounded-full bg-white" role="progressbar" aria-valuemin={0} aria-valuemax={XP_PER_LEVEL} aria-valuenow={lv.into}>
+              <div className="h-full rounded-full bg-brand-600 transition-all" style={{ width: `${Math.round(lv.progress * 100)}%` }} />
+            </div>
+            <p className="mt-2 text-xs text-brand-700">You have {xp} XP in total. Each scored answer earns a tenth of its score.</p>
+          </div>
+        );
+      })()}
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
         <article className="rounded-2xl border border-ink-200 p-5">
