@@ -29,7 +29,8 @@ export async function requestGuaranteeAction(): Promise<GuaranteeRequest> {
 
   const scored: ScoredPoint[] = (attempts ?? [])
     .flatMap((a) => {
-      const s = (a.speaking_scores as unknown as Array<{ overall: number; is_mock: boolean }> | null) ?? [];
+      const raw = a.speaking_scores as unknown as { overall: number; is_mock: boolean } | Array<{ overall: number; is_mock: boolean }> | null;
+      const s = Array.isArray(raw) ? raw : raw ? [raw] : [];
       return s.filter((x) => !x.is_mock).map((x) => ({ day: istDay(a.created_at as string), overall: x.overall }));
     });
 

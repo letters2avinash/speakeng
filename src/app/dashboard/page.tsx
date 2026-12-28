@@ -25,7 +25,9 @@ export default async function DashboardPage() {
   ]);
 
   const scoredRows = (attempts ?? []).flatMap((a) => {
-    const s = (a.speaking_scores as unknown as Array<{ overall: number; is_mock: boolean }> | null) ?? [];
+    // One score per answer: PostgREST returns an object, but accept a list too.
+    const raw = a.speaking_scores as unknown as { overall: number; is_mock: boolean } | Array<{ overall: number; is_mock: boolean }> | null;
+    const s = Array.isArray(raw) ? raw : raw ? [raw] : [];
     return s.map((x) => ({ day: istDay(a.created_at as string), overall: x.overall, mock: x.is_mock }));
   });
   const real = scoredRows.filter((r) => !r.mock);
