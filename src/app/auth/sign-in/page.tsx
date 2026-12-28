@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { getCurrentProfile } from "@/lib/auth/session";
 import { AuthForm } from "@/components/auth-form";
 import { GoogleButton } from "@/components/auth/google-button";
 
@@ -7,7 +9,9 @@ export const metadata = { title: "Sign in", description: "Sign in to SpeakEng or
 export default async function SignInPage({ searchParams }: { searchParams: Promise<Record<string, string | undefined>> }) {
   const sp = await searchParams;
   const mode = sp.mode === "sign-up" ? "sign-up" : "sign-in";
-  const next = sp.next && sp.next.startsWith("/") ? sp.next : "/dashboard";
+  const next = sp.next && sp.next.startsWith("/") && !sp.next.startsWith("//") ? sp.next : "/dashboard";
+  // Already signed in: go where they were heading instead of showing the form.
+  if (await getCurrentProfile()) redirect(next);
   return (
     <section className="mx-auto max-w-md px-4 py-12">
       <div className="mb-6 flex gap-2 rounded-xl bg-ink-100 p-1 text-sm" role="tablist">

@@ -2,7 +2,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { refreshSession } from "@/lib/supabase/middleware";
 
 /** Routes that need a signed-in learner. Role checks happen in each page (requireRole). */
-const PROTECTED = ["/dashboard", "/account", "/admin", "/community/new", "/checkout"];
+// /checkout is not listed: the checkout page sends guests to sign-in and keeps the plan in the address.
+const PROTECTED = ["/dashboard", "/account", "/admin", "/community/new"];
 
 export async function middleware(request: NextRequest) {
   const { response, userId } = await refreshSession(request);
