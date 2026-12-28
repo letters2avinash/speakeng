@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { synthesizeSpeech, TTS_MAX_CHARS } from "@/lib/speech/tts";
 
 export const runtime = "nodejs";
+export const maxDuration = 30;
 
 /**
  * GET /api/tts?text=... returns a WAV of the text. Identical requests are cached at the edge,
