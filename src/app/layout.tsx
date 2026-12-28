@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { cookies } from "next/headers";
 import "./globals.css";
 import { BRAND, siteUrl } from "@/lib/config/site";
 import { DEFAULT_LOCALE, LOCALE_COOKIE, isLocaleCode } from "@/lib/i18n/locales";
@@ -34,9 +33,8 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const jar = await cookies();
-  const cookieLocale = jar.get(LOCALE_COOKIE)?.value;
-  const locale = isLocaleCode(cookieLocale) ? cookieLocale : DEFAULT_LOCALE;
+  // Fixed locale so the shell can be cached. Language switching is reworked in the UI pass.
+  const locale = DEFAULT_LOCALE;
   const rtl = false; // Urdu is shown LTR in the UI chrome for now; revisit with a design review.
 
   return (

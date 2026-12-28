@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { cookies } from "next/headers";
 import { translate } from "@/lib/i18n";
-import { DEFAULT_LOCALE, LOCALE_COOKIE, isLocaleCode } from "@/lib/i18n/locales";
+import { DEFAULT_LOCALE } from "@/lib/i18n/locales";
+
+// Public page with no per-visitor data: cache it at the edge.
+export const revalidate = 3600;
 
 export default async function HomePage() {
-  const jar = await cookies();
-  const c = jar.get(LOCALE_COOKIE)?.value;
-  const locale = isLocaleCode(c) ? c : DEFAULT_LOCALE;
+  const locale = DEFAULT_LOCALE;
   const t = (k: string) => translate(locale, k);
 
   const features = [
