@@ -106,7 +106,7 @@ export async function scoreAttempt(attemptId: string, mode: ScoringMode): Promis
 
   // Scripted tasks: the model answer is the text itself. Echo Chamber repeats the sentence, so a new paragraph makes no sense.
   if (scripted) {
-    judge = { ...judge, modelAnswer: referenceText };
+    judge = { ...judge, modelAnswer: (q.prompt_text as string).replace(/^Repeat:\s*/, "") };
   }
 
   const feedback = buildFeedback(pron, judge, mode);
