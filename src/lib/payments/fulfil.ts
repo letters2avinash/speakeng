@@ -37,7 +37,8 @@ export async function fulfilOrder(orderId: string): Promise<{ ok: true; alreadyP
   const { error: upErr } = await admin.from("orders").update({ status: "paid", paid_at: paidAt, updated_at: paidAt }).eq("id", orderId).neq("status", "paid");
   if (upErr) return { ok: false, reason: "update_failed" };
 
-  await admin.from("payments").insert({
+  // A second webhook for the same order hits the unique rule. That means it is already fulfilled, so skip quietly.
+  const { error: payErr } = await admin.from("payments").insert({
     order_id: orderId,
     cashfree_payment_id: null,
     amount_paise: order.total_paise,
@@ -45,12 +46,13 @@ export async function fulfilOrder(orderId: string): Promise<{ ok: true; alreadyP
     method: null,
     raw: { cashfree_status: remote.order_status },
   });
+  if (payErr && payErr.code !== "23505") return { ok: false, reason: "payment_record_failed" };
 
   if (order.kind === "plan") {
     const { data: plan } = await admin.from("plans").select("id, duration_days, access_tier").eq("id", order.item_id).maybeSingle();
     if (plan) {
       const end = new Date(Date.now() + plan.duration_days * 86400000).toISOString();
-      await admin.from("subscriptions").insert({
+      const { error: subErr } = await admin.from("subscriptions").insert({
         user_id: order.user_id,
         plan_id: plan.id,
         order_id: orderId,
@@ -58,6 +60,7 @@ export async function fulfilOrder(orderId: string): Promise<{ ok: true; alreadyP
         current_period_start: paidAt,
         current_period_end: end,
       });
+      if (subErr && subErr.code !== "23505") return { ok: false, reason: "subscription_failed" };
     }
   } else if (order.kind === "session" && seatType) {
     const { error: bookErr } = await admin.from("bookings").insert({ slot_id: order.slot_id, user_id: order.user_id, seat_type: seatType, order_id: orderId });
