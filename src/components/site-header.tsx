@@ -3,7 +3,8 @@ import { BRAND } from "@/lib/config/site";
 import { translate } from "@/lib/i18n";
 import type { LocaleCode } from "@/lib/i18n/locales";
 import { supabaseConfigured } from "@/lib/env";
-import { createServerSupabase } from "@/lib/supabase/server";
+import { createServerSupabase, createServiceSupabase } from "@/lib/supabase/server";
+import { unstable_cache } from "next/cache";
 import { signOutAction } from "@/app/auth/actions";
 import { BrandMark } from "./brand-mark";
 import { LanguageSwitcher } from "./language-switcher";
@@ -32,16 +33,20 @@ async function currentUser() {
 }
 
 /** Speaking topics for the header dropdown. Empty if the database is not connected. */
-async function speakTopics(): Promise<{ slug: string; name: string }[]> {
-  if (!supabaseConfigured()) return [];
-  const supabase = await createServerSupabase();
-  const { data } = await supabase
-    .from("speaking_task_types")
-    .select("slug, name")
-    .eq("is_active", true)
-    .order("sort_order");
-  return data ?? [];
-}
+const speakTopics = unstable_cache(
+  async (): Promise<{ slug: string; name: string }[]> => {
+    if (!supabaseConfigured()) return [];
+    const supabase = createServiceSupabase();
+    const { data } = await supabase
+      .from("speaking_task_types")
+      .select("slug, name")
+      .eq("is_active", true)
+      .order("sort_order");
+    return data ?? [];
+  },
+  ["speak-topics"],
+  { revalidate: 3600 },
+);
 
 export async function SiteHeader({ locale }: { locale: LocaleCode }) {
   const t = (k: string) => translate(locale, k);
