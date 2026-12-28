@@ -104,6 +104,11 @@ export async function scoreAttempt(attemptId: string, mode: ScoringMode): Promis
     return fail(admin, attemptId, "ENGINE_UNAVAILABLE", detail);
   }
 
+  // Scripted tasks: the model answer is the text itself. Echo Chamber repeats the sentence, so a new paragraph makes no sense.
+  if (scripted) {
+    judge = { ...judge, modelAnswer: referenceText };
+  }
+
   const feedback = buildFeedback(pron, judge, mode);
   const isMock = pron.isMock || judge.isMock;
   const cost = (pron.isMock ? 0 : pron.engine.startsWith("azure") ? pronunciationCostMicroUsd(seconds) : 0) + judge.costMicroUsd;
