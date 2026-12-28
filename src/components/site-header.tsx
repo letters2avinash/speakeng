@@ -8,7 +8,7 @@ import { unstable_cache } from "next/cache";
 import { AuthNav } from "./auth-nav";
 import { BrandMark } from "./brand-mark";
 import { LanguageSwitcher } from "./language-switcher";
-import { SpeakMenu } from "./speak/speak-menu";
+import { SiteMenu } from "./site-menu";
 
 const NAV = [
   { href: "/learn", key: "nav.learn" },
@@ -39,37 +39,20 @@ const speakTopics = unstable_cache(
 export async function SiteHeader({ locale }: { locale: LocaleCode }) {
   const t = (k: string) => translate(locale, k);
   const topics = await speakTopics();
-  const speakMenu = <SpeakMenu label={t("nav.speak")} topics={topics} />;
+  const menuItems = NAV.map((item) => ({ href: item.href, label: t(item.key) }));
   return (
     <header className="sticky top-0 z-40 border-b border-ink-200 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
+      <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
         <Link href="/" className="flex items-center gap-2 font-semibold text-ink-950">
           <BrandMark />
           <span className="text-lg">{BRAND.name}</span>
         </Link>
-        <nav aria-label="Main" className="ml-4 hidden items-center gap-5 text-sm text-ink-700 md:flex">
-          {NAV.map((item) =>
-            item.href === "/speak" ? (
-              <span key={item.href}>{speakMenu}</span>
-            ) : (
-              <Link key={item.href} href={item.href} className="hover:text-ink-950">
-                {t(item.key)}
-              </Link>
-            ),
-          )}
-        </nav>
-        <div className="ml-auto flex items-center gap-3">
+        <div className="ml-auto flex items-center gap-2 sm:gap-3">
           <LanguageSwitcher current={locale} label={t("nav.language")} />
           <AuthNav labels={{ dashboard: t("nav.dashboard"), signOut: t("nav.signOut"), signIn: t("nav.signIn") }} />
+          <SiteMenu items={menuItems} topics={topics} speakHref="/speak" topicsLabel={t("nav.speak")} />
         </div>
       </div>
-      <nav aria-label="Main mobile" className="flex gap-4 overflow-x-auto border-t border-ink-100 px-4 py-2 text-sm text-ink-700 md:hidden">
-        {NAV.map((item) => (
-          <Link key={item.href} href={item.href} className="shrink-0 hover:text-ink-950">
-            {t(item.key)}
-          </Link>
-        ))}
-      </nav>
     </header>
   );
 }
