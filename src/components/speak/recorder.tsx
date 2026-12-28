@@ -10,6 +10,9 @@ import { ScenePhoto } from "./scene-photo";
 import { ShareScore } from "./share-score";
 
 export type TaskView = { slug: string; name: string; instructions: string; prepSeconds: number; maxSeconds: number; isListening: boolean };
+/** Same size for Start, Previous and Next on every speaking activity. */
+const NAV_BTN = "flex h-11 w-full items-center justify-center rounded-xl border-2 px-4 text-sm font-semibold sm:w-36";
+
 export type QuestionView = { id: string; prompt: string; context: string };
 
 type Phase = "ready" | "prep" | "recording" | "review" | "submitting" | "result";
@@ -185,9 +188,17 @@ export function Recorder({ task, questions, strictEnabled, userId, previewMock, 
       {(phase === "ready" || phase === "prep" || phase === "recording") && (
         <div className="flex flex-wrap items-center gap-4">
           {phase === "ready" && (
-            <button type="button" onClick={begin} className="min-h-14 rounded-2xl bg-danger-600 px-8 text-lg font-semibold text-white">
-              {task.prepSeconds > 0 ? "Start prep" : "Record"}
-            </button>
+            <div className="grid w-full grid-cols-3 gap-3 sm:flex sm:w-auto">
+              <button type="button" onClick={begin} className={`${NAV_BTN} border-danger-600 bg-danger-600 text-white hover:bg-danger-700`}>
+                Start
+              </button>
+              <button type="button" onClick={() => setIndex((i) => (i - 1 + questions.length) % questions.length)} className={`${NAV_BTN} border-ink-300 bg-white text-ink-900 hover:border-ink-950`}>
+                Previous
+              </button>
+              <button type="button" onClick={() => setIndex((i) => (i + 1) % questions.length)} className={`${NAV_BTN} border-ink-300 bg-white text-ink-900 hover:border-ink-950`}>
+                Next
+              </button>
+            </div>
           )}
           {phase === "prep" && (
             <p className="text-lg" aria-live="polite">Prep: <span className="font-semibold tabular-nums">{seconds}s</span></p>
@@ -199,9 +210,6 @@ export function Recorder({ task, questions, strictEnabled, userId, previewMock, 
               </p>
               <button type="button" onClick={stopRecording} className="min-h-14 rounded-2xl bg-ink-950 px-8 text-lg font-semibold text-white">Stop</button>
             </>
-          )}
-          {phase === "ready" && (
-            <button type="button" onClick={() => setIndex((i) => (i + 1) % questions.length)} className="text-sm underline">Another question</button>
           )}
         </div>
       )}
