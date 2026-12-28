@@ -40,7 +40,7 @@ export default async function SpeakTaskPage({ params, searchParams }: { params: 
       <aside aria-label="Questions" className="rounded-2xl border border-ink-200 p-3 lg:max-h-[80vh] lg:overflow-y-auto">
         <nav aria-label="Task types" className="mb-3 flex flex-wrap gap-2 text-xs">
           {(allTasks ?? []).map((t) => (
-            <Link key={t.slug} href={`/speak/${t.slug}`} className={`rounded-full px-3 py-1.5 ${t.slug === task.slug ? "bg-ink-950 text-white" : "bg-ink-100 text-ink-700"}`}>
+            <Link key={t.slug} href={`/speak/${t.slug}`} className={`inline-flex min-h-9 items-center rounded-full border px-3 py-1.5 text-sm font-bold ${t.slug === task.slug ? "border-ink-950 bg-ink-950 text-white" : "border-ink-200 bg-white text-ink-800 hover:border-ink-400"}`}>
               {t.name}
             </Link>
           ))}

@@ -89,6 +89,12 @@ export function FeedbackCard({ result, isMock }: { result: FeedbackView; isMock:
         </dl>
       </div>
 
+      {result.words && result.words.length > 0 && (
+        <div className="mt-8 rounded-xl bg-ink-50 p-4">
+          <WordTranscript words={result.words} />
+        </div>
+      )}
+
       <div className="mt-8">
         <h3 className="font-semibold">Fix these first</h3>
         {result.fixes.length === 0 ? (
@@ -111,7 +117,6 @@ export function FeedbackCard({ result, isMock }: { result: FeedbackView; isMock:
       <div className="mt-8">
         <h3 className="font-semibold">Model answer</h3>
         <p className="mt-2 whitespace-pre-line text-ink-800">{result.modelAnswer}</p>
-        {result.words && result.words.length > 0 && <WordTranscript words={result.words} />}
         <button type="button" onClick={() => speakText(result.modelAnswer)} className="mt-3 min-h-11 rounded-lg border border-ink-950 px-4 text-sm font-semibold">
           Listen to model answer
         </button>
