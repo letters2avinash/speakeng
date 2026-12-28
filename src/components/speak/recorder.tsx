@@ -160,14 +160,14 @@ export function Recorder({ task, questions, strictEnabled, userId, previewMock, 
             <p className="mt-2 text-xs text-ink-500">The sentence is read aloud by our voice. Replay as often as you like.</p>
           </div>
         ) : showPrompt ? (
-          <>
-            {task.slug === "scene-sketch" && (
-              <div className="mt-4"><ScenePhoto text={q.prompt} /></div>
-            )}
+          task.slug === "scene-sketch" ? (
+            // The picture is the only prompt, so the learner describes what they see in their own words.
+            <div className="mt-4"><ScenePhoto text={q.prompt} /></div>
+          ) : (
             <p className="mt-4 text-xl leading-relaxed md:text-2xl">{q.prompt}</p>
-          </>
+          )
         ) : null}
-        {q.context && (task.slug !== "story-relay" || phase !== "recording") && showPrompt && (
+        {q.context && task.slug !== "scene-sketch" && (task.slug !== "story-relay" || phase !== "recording") && showPrompt && (
           <p className="mt-3 text-ink-700">{q.context}</p>
         )}
         {task.slug === "story-relay" && phase === "prep" && (
