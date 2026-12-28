@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { mockPronunciation } from "@/lib/speech/mock";
 import { azurePronunciation, azureTranscribe } from "@/lib/speech/azure";
 import { geminiJudge, judgePrompt } from "@/lib/speech/gemini";
 import { encodeWav } from "@/lib/audio/wav";
