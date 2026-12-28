@@ -108,6 +108,38 @@ export function Reader({
 
   return (
     <div className="flex flex-col gap-3">
+      {/* Controls stay at the top, pinned under the site menu while the text moves. */}
+      <div className="sticky top-16 z-10 flex flex-wrap items-center justify-center gap-2 bg-white/95 py-2 backdrop-blur">
+        {prev ? (
+          <Link href={prev.href} className={BTN_LIGHT}>← {prev.label}</Link>
+        ) : (
+          <span className={`${BTN_LIGHT} cursor-not-allowed`} aria-disabled="true">← Previous</span>
+        )}
+        <button type="button" onClick={() => setWpm((w) => clampWpm(w - WPM_STEP))} disabled={wpm <= WPM_MIN} className={BTN_LIGHT} aria-label="Slower by 5 words per minute">−5</button>
+        <span className="flex h-11 min-w-[9rem] items-center justify-center rounded-xl bg-ink-50 px-4 text-sm font-bold tabular-nums" aria-live="polite">
+          {wpm} wpm
+        </span>
+        <button type="button" onClick={() => setWpm((w) => clampWpm(w + WPM_STEP))} disabled={wpm >= WPM_MAX} className={BTN_LIGHT} aria-label="Faster by 5 words per minute">+5</button>
+        <button
+          type="button"
+          onClick={() => {
+            if (doneRef.current) return;
+            setRunning((r) => !r);
+          }}
+          className={BTN_DARK}
+        >
+          {running ? "Pause" : "Start"}
+        </button>
+        {next ? (
+          <Link href={next.href} className={BTN_LIGHT}>Next →</Link>
+        ) : (
+          <span className={`${BTN_LIGHT} cursor-not-allowed`} aria-disabled="true">Next →</span>
+        )}
+      </div>
+      {done && (
+        <p className="text-center text-sm font-semibold text-success-600">Chapter complete. Choose Next to carry on.</p>
+      )}
+
       <div ref={windowRef} className="relative h-[58vh] overflow-hidden rounded-2xl bg-white" aria-live="off">
         <div
           ref={textRef}
@@ -120,42 +152,6 @@ export function Reader({
         </div>
       </div>
 
-      {/* Controls stay at the bottom while the text moves. */}
-      <div className="sticky bottom-0 z-10 -mx-4 border-t border-ink-200 bg-white/95 px-4 py-3 backdrop-blur">
-        <div className="flex flex-wrap items-center justify-center gap-2">
-          {prev ? (
-            <Link href={prev.href} className={BTN_LIGHT}>← {prev.label}</Link>
-          ) : (
-            <span className={`${BTN_LIGHT} cursor-not-allowed`} aria-disabled="true">← Previous</span>
-          )}
-          <button type="button" onClick={() => setWpm((w) => clampWpm(w - WPM_STEP))} disabled={wpm <= WPM_MIN} className={BTN_LIGHT} aria-label="Slower by 5 words per minute">−5</button>
-          <span className="flex h-11 min-w-[9rem] items-center justify-center rounded-xl bg-ink-50 px-4 text-sm font-bold tabular-nums" aria-live="polite">
-            {wpm} wpm
-          </span>
-          <button type="button" onClick={() => setWpm((w) => clampWpm(w + WPM_STEP))} disabled={wpm >= WPM_MAX} className={BTN_LIGHT} aria-label="Faster by 5 words per minute">+5</button>
-          <button
-            type="button"
-            onClick={() => {
-              if (doneRef.current) return;
-              setRunning((r) => !r);
-            }}
-            className={BTN_DARK}
-          >
-            {running ? "Pause" : "Start"}
-          </button>
-          {next ? (
-            <Link href={next.href} className={BTN_LIGHT}>{next.label} →</Link>
-          ) : (
-            <span className={`${BTN_LIGHT} cursor-not-allowed`} aria-disabled="true">Next →</span>
-          )}
-        </div>
-        <div className="mt-2 flex justify-center">
-          <Link href={novelHref} className={`${BTN_LIGHT} min-w-0 px-6`}>All chapters</Link>
-        </div>
-        {done && (
-          <p className="mt-2 text-center text-sm font-semibold text-success-600">Chapter complete. Choose Next to carry on.</p>
-        )}
-      </div>
     </div>
   );
 }
