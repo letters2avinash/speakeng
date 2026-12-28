@@ -1,32 +1,34 @@
 "use client";
 
 /**
- * Reads text aloud with the device's voice. Prefers a natural-sounding English voice when the device has one.
- * Warmer pace and pitch than the default. A recorded human voice can replace this later.
+ * Reads text aloud. Uses a Gemini voice (via /api/tts) for a natural sound.
+ * If that fails, falls back to the device voice so the learner is never left in silence.
  */
-let cachedVoice: SpeechSynthesisVoice | null = null;
+let current: HTMLAudioElement | null = null;
 
-function pickVoice(): SpeechSynthesisVoice | null {
-  if (cachedVoice) return cachedVoice;
-  const voices = window.speechSynthesis.getVoices();
-  const english = voices.filter((v) => v.lang.toLowerCase().startsWith("en"));
-  const preferred = [/natural/i, /neural/i, /premium/i, /enhanced/i, /google/i, /samantha|karen|daniel/i];
-  for (const rx of preferred) {
-    const v = english.find((x) => rx.test(x.name));
-    if (v) return (cachedVoice = v);
-  }
-  return (cachedVoice = english[0] ?? null);
-}
-
-export function speakText(text: string, lang = "en-IN") {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
+function deviceSpeak(text: string, lang = "en-IN") {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
   window.speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = lang;
   u.rate = 0.95;
   u.pitch = 1.05;
-  const voice = pickVoice();
-  if (voice) u.voice = voice;
   window.speechSynthesis.speak(u);
-  return true;
+}
+
+export async function speakText(text: string) {
+  if (typeof window === "undefined") return;
+  current?.pause();
+  window.speechSynthesis?.cancel();
+  try {
+    const res = await fetch(`/api/tts?text=${encodeURIComponent(text)}`);
+    if (!res.ok) throw new Error(String(res.status));
+    const url = URL.createObjectURL(await res.blob());
+    const audio = new Audio(url);
+    current = audio;
+    audio.onended = () => URL.revokeObjectURL(url);
+    await audio.play();
+  } catch {
+    deviceSpeak(text);
+  }
 }
