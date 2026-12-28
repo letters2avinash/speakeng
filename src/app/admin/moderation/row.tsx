@@ -22,10 +22,10 @@ export function ModerationRow({ row }: { row: Row }) {
       {row.details && <p className="mt-2 text-sm text-ink-700">Reporter says: {row.details}</p>}
       <textarea value={note} onChange={(e) => setNote(e.target.value)} maxLength={300} placeholder="Note for the record (optional)" rows={2} className="mt-3 block w-full rounded-lg border border-ink-200 p-2 text-sm" />
       <div className="mt-3 flex flex-wrap gap-2 text-sm">
-        <button disabled={pending} onClick={() => act("hide")} className="min-h-11 rounded-lg bg-ink-950 px-3 font-semibold text-white">Hide</button>
-        <button disabled={pending} onClick={() => act("delete")} className="min-h-11 rounded-lg border border-danger-600 px-3 font-semibold text-danger-600">Delete</button>
-        <button disabled={pending} onClick={() => act("restore")} className="min-h-11 rounded-lg border border-ink-950 px-3">Restore</button>
-        <button disabled={pending} onClick={() => act("dismiss")} className="min-h-11 rounded-lg border border-ink-200 px-3">Dismiss</button>
+        <button disabled={pending} onClick={() => act("hide")} className="min-h-9 rounded-lg bg-ink-950 px-3 font-semibold text-white">Hide</button>
+        <button disabled={pending} onClick={() => act("delete")} className="min-h-9 rounded-lg border border-danger-600 px-3 font-semibold text-danger-600">Delete</button>
+        <button disabled={pending} onClick={() => act("restore")} className="min-h-9 rounded-lg border border-ink-950 px-3">Restore</button>
+        <button disabled={pending} onClick={() => act("dismiss")} className="min-h-9 rounded-lg border border-ink-200 px-3">Dismiss</button>
       </div>
     </li>
   );

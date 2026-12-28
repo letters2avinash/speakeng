@@ -15,7 +15,7 @@ export function GoogleButton({ next }: { next: string }) {
           options: { redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}` },
         });
       }}
-      className="min-h-12 w-full rounded-xl border border-ink-300 bg-white px-4 py-3 font-semibold"
+      className="min-h-10 w-full rounded-xl border border-ink-300 bg-white px-4 py-3 font-semibold"
     >
       Continue with Google
     </button>

@@ -84,7 +84,7 @@ export function AuthForm({ mode, next, guardianNotice }: { mode: "sign-in" | "si
       <button
         type="submit"
         disabled={pending || underAge}
-        className="min-h-12 w-full rounded-xl bg-ink-950 px-4 py-3 font-semibold text-white disabled:opacity-60"
+        className="min-h-10 w-full rounded-xl bg-ink-950 px-4 py-3 font-semibold text-white disabled:opacity-60"
       >
         {pending ? "Please wait…" : mode === "sign-in" ? "Sign in" : "Create account"}
       </button>

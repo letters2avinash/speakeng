@@ -153,7 +153,7 @@ export function Recorder({ task, questions, strictEnabled, userId, previewMock, 
         <p className="text-sm text-ink-500">{task.instructions}</p>
         {task.isListening ? (
           <div className="mt-4">
-            <button type="button" onClick={() => speakText(q.prompt)} className="min-h-12 rounded-xl border border-ink-950 px-5 font-semibold">
+            <button type="button" onClick={() => speakText(q.prompt)} className="min-h-10 rounded-xl border border-ink-950 px-5 font-semibold">
               Play the sentence
             </button>
             <p className="mt-2 text-xs text-ink-500">The sentence is read aloud by our voice. Replay as often as you like.</p>
@@ -210,8 +210,8 @@ export function Recorder({ task, questions, strictEnabled, userId, previewMock, 
             </label>
           )}
           <div className="flex flex-wrap gap-3">
-            <button type="button" onClick={submit} className="min-h-12 rounded-xl bg-brand-600 px-6 font-semibold text-white">Get my score</button>
-            <button type="button" onClick={begin} className="min-h-12 rounded-xl border border-ink-950 px-5 font-semibold">Record again</button>
+            <button type="button" onClick={submit} className="min-h-10 rounded-xl bg-brand-600 px-6 font-semibold text-white">Get my score</button>
+            <button type="button" onClick={begin} className="min-h-10 rounded-xl border border-ink-950 px-5 font-semibold">Record again</button>
           </div>
         </div>
       )}
@@ -222,7 +222,7 @@ export function Recorder({ task, questions, strictEnabled, userId, previewMock, 
         <div className="space-y-6">
           <FeedbackCard result={result.feedback as FeedbackView} isMock={result.isMock} />
           {!result.isMock && <ShareScore attemptId={result.attemptId} overall={result.overall} />}
-          <button type="button" onClick={next} className="min-h-12 rounded-xl bg-ink-950 px-6 font-semibold text-white">Next question</button>
+          <button type="button" onClick={next} className="min-h-10 rounded-xl bg-ink-950 px-6 font-semibold text-white">Next question</button>
         </div>
       )}
     </div>

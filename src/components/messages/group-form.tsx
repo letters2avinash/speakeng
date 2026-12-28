@@ -12,7 +12,7 @@ export function GroupForm() {
       {state && <p role={state.ok ? "status" : "alert"} className="text-sm">{state.message}</p>}
       <input name="title" required maxLength={60} placeholder="Group name" className="block w-full rounded-lg border border-ink-200 px-3 py-2.5 text-sm" />
       <input name="handles" required placeholder="handle1, handle2" className="block w-full rounded-lg border border-ink-200 px-3 py-2.5 text-sm" />
-      <button disabled={pending} className="min-h-11 w-full rounded-lg bg-ink-950 px-4 text-sm font-semibold text-white disabled:opacity-60">Create group</button>
+      <button disabled={pending} className="min-h-9 w-full rounded-lg bg-ink-950 px-4 text-sm font-semibold text-white disabled:opacity-60">Create group</button>
     </form>
   );
 }

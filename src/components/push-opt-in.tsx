@@ -20,7 +20,7 @@ export function PushOptIn() {
       <button
         type="button"
         disabled={state === "working" || state === "on"}
-        className="mt-3 min-h-11 rounded-lg bg-ink-950 px-4 text-sm font-semibold text-white disabled:opacity-60"
+        className="mt-3 min-h-9 rounded-lg bg-ink-950 px-4 text-sm font-semibold text-white disabled:opacity-60"
         onClick={async () => {
           if (!("serviceWorker" in navigator) || !("PushManager" in window)) return setState("unsupported");
           setState("working");

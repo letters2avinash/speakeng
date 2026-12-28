@@ -40,7 +40,7 @@ export default async function GuardianConsentPage({ searchParams }: { searchPara
       {token && !failed && (
         <form action={confirm} className="mt-6">
           <input type="hidden" name="token" value={token} />
-          <button type="submit" className="min-h-12 w-full rounded-xl bg-ink-950 px-4 py-3 font-semibold text-white">
+          <button type="submit" className="min-h-10 w-full rounded-xl bg-ink-950 px-4 py-3 font-semibold text-white">
             I am the parent or guardian. Confirm consent
           </button>
         </form>

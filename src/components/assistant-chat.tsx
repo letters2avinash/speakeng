@@ -36,8 +36,8 @@ export function AssistantChat({ initial }: { initial: Turn[] }) {
         }}
       >
         <label className="sr-only" htmlFor="q">Your question</label>
-        <input id="q" value={draft} maxLength={500} onChange={(e) => setDraft(e.target.value)} placeholder="Ask a question" className="min-h-12 flex-1 rounded-xl border border-ink-200 px-4" />
-        <button disabled={pending || !draft.trim()} className="min-h-12 rounded-xl bg-ink-950 px-5 font-semibold text-white disabled:opacity-50">{pending ? "…" : "Ask"}</button>
+        <input id="q" value={draft} maxLength={500} onChange={(e) => setDraft(e.target.value)} placeholder="Ask a question" className="min-h-10 flex-1 rounded-xl border border-ink-200 px-4" />
+        <button disabled={pending || !draft.trim()} className="min-h-10 rounded-xl bg-ink-950 px-5 font-semibold text-white disabled:opacity-50">{pending ? "…" : "Ask"}</button>
       </form>
       {error && <p role="alert" className="text-sm text-danger-600">{error}</p>}
     </div>

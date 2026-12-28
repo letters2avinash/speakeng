@@ -23,7 +23,7 @@ export function ReportButton({ targetType, targetId, compact = false }: { target
   const [pending, start] = useTransition();
   if (!open) {
     return (
-      <button type="button" onClick={() => setOpen(true)} className={`${compact ? "" : "min-h-11 px-2"} text-ink-500 underline`}>
+      <button type="button" onClick={() => setOpen(true)} className={`${compact ? "" : "min-h-9 px-2"} text-ink-500 underline`}>
         Report
       </button>
     );
@@ -51,8 +51,8 @@ export function ReportButton({ targetType, targetId, compact = false }: { target
         <textarea value={details} maxLength={500} onChange={(e) => setDetails(e.target.value)} className="mt-1 block w-full rounded-lg border border-ink-200 px-2 py-2" rows={2} />
       </label>
       <div className="flex gap-2">
-        <button disabled={pending} className="min-h-11 rounded-lg bg-ink-950 px-4 font-semibold text-white">Send report</button>
-        <button type="button" onClick={() => setOpen(false)} className="min-h-11 px-3 underline">Cancel</button>
+        <button disabled={pending} className="min-h-9 rounded-lg bg-ink-950 px-4 font-semibold text-white">Send report</button>
+        <button type="button" onClick={() => setOpen(false)} className="min-h-9 px-3 underline">Cancel</button>
       </div>
       {note && <p role="status">{note}</p>}
     </form>

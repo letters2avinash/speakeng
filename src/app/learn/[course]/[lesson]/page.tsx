@@ -64,7 +64,7 @@ export default async function LessonPage({ params }: { params: Promise<{ course:
 
       {notesUrl && (
         <p className="mt-6">
-          <a href={notesUrl} className="inline-flex min-h-11 items-center rounded-lg border border-ink-950 px-4 font-semibold" download>
+          <a href={notesUrl} className="inline-flex min-h-9 items-center rounded-lg border border-ink-950 px-4 font-semibold" download>
             Download notes (PDF)
           </a>
         </p>

@@ -19,7 +19,7 @@ export function TeamForm() {
       <label className="text-sm">Title<input name="title" defaultValue="Speaking coach" className={field} /></label>
       <label className="text-sm md:col-span-2">Skills (comma separated)<input name="skills" placeholder="Confidence, Interviews" className={field} /></label>
       <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="active" defaultChecked /> Active</label>
-      <div className="md:col-span-2"><button disabled={pending} className="min-h-11 rounded-lg bg-ink-950 px-4 text-sm font-semibold text-white">Save</button> {r && <span role="status" className="text-sm">{r.ok ? "Saved." : r.message}</span>}</div>
+      <div className="md:col-span-2"><button disabled={pending} className="min-h-9 rounded-lg bg-ink-950 px-4 text-sm font-semibold text-white">Save</button> {r && <span role="status" className="text-sm">{r.ok ? "Saved." : r.message}</span>}</div>
     </form>
   );
 }
@@ -42,7 +42,7 @@ export function WebinarForm() {
       <label className="text-sm">Duration (minutes)<input name="durationMinutes" type="number" min={15} max={240} defaultValue={60} className={field} /></label>
       <label className="text-sm md:col-span-2">Google Meet link<input name="meetUrl" type="url" className={field} /></label>
       <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="isPublished" /> Published</label>
-      <div className="md:col-span-2"><button disabled={pending} className="min-h-11 rounded-lg bg-ink-950 px-4 text-sm font-semibold text-white">Save webinar</button> {r && <span role="status" className="text-sm">{r.ok ? "Saved." : r.message}</span>}</div>
+      <div className="md:col-span-2"><button disabled={pending} className="min-h-9 rounded-lg bg-ink-950 px-4 text-sm font-semibold text-white">Save webinar</button> {r && <span role="status" className="text-sm">{r.ok ? "Saved." : r.message}</span>}</div>
     </form>
   );
 }

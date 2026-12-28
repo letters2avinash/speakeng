@@ -51,7 +51,7 @@ export function Composer({ userId, isMinor }: { userId: string; isMinor: boolean
         <input type="file" accept="image/jpeg,image/png,image/webp,audio/*" onChange={(e) => setFile(e.target.files?.[0] ?? null)} className="mt-1 block w-full text-sm" />
       </label>
       {error && <p role="alert" className="rounded-lg bg-danger-100 p-3 text-sm text-danger-600">{error}</p>}
-      <button disabled={pending || (!body.trim() && !file)} className="min-h-12 rounded-xl bg-ink-950 px-6 font-semibold text-white disabled:opacity-50">
+      <button disabled={pending || (!body.trim() && !file)} className="min-h-10 rounded-xl bg-ink-950 px-6 font-semibold text-white disabled:opacity-50">
         {pending ? "Posting…" : "Post"}
       </button>
     </form>

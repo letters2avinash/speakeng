@@ -33,7 +33,7 @@ export function OnboardingForm({ defaultName, languages }: { defaultName: string
         <input type="checkbox" name="acceptTerms" className="mt-1 h-5 w-5" />
         <span>I agree to the <a className="underline" href="/legal/terms">Terms</a> and <a className="underline" href="/legal/privacy">Privacy policy</a>.</span>
       </label>
-      <button disabled={pending || underAge} className="min-h-12 w-full rounded-xl bg-ink-950 px-4 py-3 font-semibold text-white disabled:opacity-60">{pending ? "Please wait…" : "Finish"}</button>
+      <button disabled={pending || underAge} className="min-h-10 w-full rounded-xl bg-ink-950 px-4 py-3 font-semibold text-white disabled:opacity-60">{pending ? "Please wait…" : "Finish"}</button>
     </form>
   );
 }

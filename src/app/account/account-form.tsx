@@ -38,7 +38,7 @@ export function AccountForm({
         </select>
         {isMinor && <span className="mt-1 block text-xs text-ink-500">Learners under 18 have private profiles.</span>}
       </label>
-      <button disabled={pending} className="min-h-12 rounded-xl bg-ink-950 px-5 py-3 font-semibold text-white disabled:opacity-60">
+      <button disabled={pending} className="min-h-10 rounded-xl bg-ink-950 px-5 py-3 font-semibold text-white disabled:opacity-60">
         {pending ? "Saving…" : "Save changes"}
       </button>
     </form>

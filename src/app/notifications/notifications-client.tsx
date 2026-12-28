@@ -12,8 +12,8 @@ export function FriendRequestRow({ id, name }: { id: string; name: string }) {
     <li className="flex items-center justify-between gap-3 rounded-xl border border-ink-200 p-3 text-sm">
       <span><span className="font-semibold">{name}</span> wants to connect</span>
       <span className="flex gap-2">
-        <button disabled={pending} onClick={() => start(async () => { const r = await respondFriendAction(id, true); setDone(r.ok ? "friends now" : "could not accept"); })} className="min-h-11 rounded-lg bg-ink-950 px-3 font-semibold text-white">Accept</button>
-        <button disabled={pending} onClick={() => start(async () => { await respondFriendAction(id, false); setDone("declined"); })} className="min-h-11 rounded-lg border border-ink-950 px-3">Decline</button>
+        <button disabled={pending} onClick={() => start(async () => { const r = await respondFriendAction(id, true); setDone(r.ok ? "friends now" : "could not accept"); })} className="min-h-9 rounded-lg bg-ink-950 px-3 font-semibold text-white">Accept</button>
+        <button disabled={pending} onClick={() => start(async () => { await respondFriendAction(id, false); setDone("declined"); })} className="min-h-9 rounded-lg border border-ink-950 px-3">Decline</button>
       </span>
     </li>
   );

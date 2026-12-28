@@ -78,7 +78,7 @@ export function PostCard({ post, viewerId }: { post: PostView; viewerId: string 
               }
             })
           }
-          className={`min-h-11 rounded-lg px-3 ${liked ? "font-semibold text-danger-600" : "text-ink-700"}`}
+          className={`min-h-9 rounded-lg px-3 ${liked ? "font-semibold text-danger-600" : "text-ink-700"}`}
         >
           {liked ? "♥" : "♡"} {likes}
         </button>
@@ -118,8 +118,8 @@ export function PostCard({ post, viewerId }: { post: PostView; viewerId: string 
             {replyTo && <p className="text-xs text-ink-500">Replying · <button type="button" className="underline" onClick={() => setReplyTo(null)}>cancel</button></p>}
             <label className="sr-only" htmlFor={`c-${post.id}`}>Write a comment</label>
             <div className="flex gap-2">
-              <input id={`c-${post.id}`} value={draft} maxLength={500} onChange={(e) => setDraft(e.target.value)} placeholder="Write a comment" className="min-h-11 flex-1 rounded-lg border border-ink-200 px-3" />
-              <button disabled={pending} className="min-h-11 rounded-lg bg-ink-950 px-4 text-sm font-semibold text-white">Send</button>
+              <input id={`c-${post.id}`} value={draft} maxLength={500} onChange={(e) => setDraft(e.target.value)} placeholder="Write a comment" className="min-h-9 flex-1 rounded-lg border border-ink-200 px-3" />
+              <button disabled={pending} className="min-h-9 rounded-lg bg-ink-950 px-4 text-sm font-semibold text-white">Send</button>
             </div>
           </form>
         )}

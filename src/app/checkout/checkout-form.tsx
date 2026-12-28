@@ -44,7 +44,7 @@ export function CheckoutForm({ kind, itemId, slotId, seatType, label, priceLabel
       <label className="block text-sm"><span className="font-medium">Coupon code (optional)</span>
         <input name="coupon" maxLength={40} className="mt-1 block w-full rounded-lg border border-ink-200 px-3 py-2.5 uppercase" />
       </label>
-      <button disabled={pending} className="min-h-12 w-full rounded-xl bg-ink-950 px-4 py-3 font-semibold text-white disabled:opacity-60">
+      <button disabled={pending} className="min-h-10 w-full rounded-xl bg-ink-950 px-4 py-3 font-semibold text-white disabled:opacity-60">
         {pending ? "Starting payment…" : "Pay securely"}
       </button>
       <p className="text-xs text-ink-500">Payments are processed by Cashfree Payments. Refunds follow our refund policy.</p>

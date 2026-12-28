@@ -46,13 +46,13 @@ export default async function LeaderboardPage({ searchParams }: { searchParams: 
       <p className="mt-2 text-ink-700">Scores come from real assessments only. Learners under 18 appear as &ldquo;Young learner&rdquo;.</p>
 
       <div className="mt-6 flex flex-wrap gap-2" role="tablist" aria-label="Board">
-        <Link href={base({ view: "overall", question: undefined })} role="tab" aria-selected={!isQuestionView} className={`min-h-11 rounded-full px-4 py-2 text-sm font-semibold ${!isQuestionView ? "bg-ink-950 text-white" : "bg-ink-100"}`}>Overall</Link>
-        <Link href={base({ view: "question" })} role="tab" aria-selected={isQuestionView} className={`min-h-11 rounded-full px-4 py-2 text-sm font-semibold ${isQuestionView ? "bg-ink-950 text-white" : "bg-ink-100"}`}>Per question</Link>
+        <Link href={base({ view: "overall", question: undefined })} role="tab" aria-selected={!isQuestionView} className={`min-h-9 rounded-full px-4 py-2 text-sm font-semibold ${!isQuestionView ? "bg-ink-950 text-white" : "bg-ink-100"}`}>Overall</Link>
+        <Link href={base({ view: "question" })} role="tab" aria-selected={isQuestionView} className={`min-h-9 rounded-full px-4 py-2 text-sm font-semibold ${isQuestionView ? "bg-ink-950 text-white" : "bg-ink-100"}`}>Per question</Link>
       </div>
 
       <div className="mt-4 flex flex-wrap gap-2" aria-label="Time window">
         {WINDOWS.map((w) => (
-          <Link key={w.key} href={base({ window: w.key })} className={`min-h-11 rounded-full border px-4 py-2 text-sm ${windowKey === w.key ? "border-brand-600 text-brand-600" : "border-ink-200"}`}>{w.label}</Link>
+          <Link key={w.key} href={base({ window: w.key })} className={`min-h-9 rounded-full border px-4 py-2 text-sm ${windowKey === w.key ? "border-brand-600 text-brand-600" : "border-ink-200"}`}>{w.label}</Link>
         ))}
       </div>
 
@@ -72,7 +72,7 @@ export default async function LeaderboardPage({ searchParams }: { searchParams: 
               {questions?.map((q) => <option key={q.id} value={q.id}>{q.prompt_text.slice(0, 90)}</option>)}
             </select>
           </label>
-          <button className="min-h-11 rounded-lg bg-ink-950 px-4 text-sm font-semibold text-white md:col-span-2 md:w-fit">Show board</button>
+          <button className="min-h-9 rounded-lg bg-ink-950 px-4 text-sm font-semibold text-white md:col-span-2 md:w-fit">Show board</button>
         </form>
       )}
 

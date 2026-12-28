@@ -9,7 +9,7 @@ export function RegisterButton({ webinarId, registered, signedIn }: { webinarId:
   const [message, setMessage] = useState<string | null>(null);
   const [pending, start] = useTransition();
   if (!signedIn) {
-    return <Link href="/auth/sign-in?next=/live" className="inline-flex min-h-11 items-center rounded-lg bg-ink-950 px-4 text-sm font-semibold text-white">Sign in to register</Link>;
+    return <Link href="/auth/sign-in?next=/live" className="inline-flex min-h-9 items-center rounded-lg bg-ink-950 px-4 text-sm font-semibold text-white">Sign in to register</Link>;
   }
   return (
     <div>
@@ -23,7 +23,7 @@ export function RegisterButton({ webinarId, registered, signedIn }: { webinarId:
             if (r.ok) setIsIn(!isIn);
           })
         }
-        className={`min-h-11 rounded-lg px-4 text-sm font-semibold ${isIn ? "border border-ink-950" : "bg-ink-950 text-white"}`}
+        className={`min-h-9 rounded-lg px-4 text-sm font-semibold ${isIn ? "border border-ink-950" : "bg-ink-950 text-white"}`}
       >
         {isIn ? "Cancel my registration" : "Register"}
       </button>

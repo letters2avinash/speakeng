@@ -27,7 +27,7 @@ export function SlotForm() {
       <label className="block text-sm"><span className="font-medium">Google Meet link</span>
         <input name="meetUrl" type="url" placeholder="https://meet.google.com/..." className="mt-1 block w-full rounded-lg border border-ink-200 px-3 py-2.5" />
       </label>
-      <button disabled={pending} className="min-h-12 rounded-xl bg-ink-950 px-5 font-semibold text-white disabled:opacity-60">{pending ? "Publishing…" : "Publish slot"}</button>
+      <button disabled={pending} className="min-h-10 rounded-xl bg-ink-950 px-5 font-semibold text-white disabled:opacity-60">{pending ? "Publishing…" : "Publish slot"}</button>
     </form>
   );
 }

@@ -20,7 +20,7 @@ export function ExerciseCard({ exercise, index }: { exercise: ExerciseView; inde
       <fieldset className="mt-3 space-y-2">
         <legend className="sr-only">Choose an answer</legend>
         {exercise.options.map((opt, i) => (
-          <label key={i} className="flex min-h-11 cursor-pointer items-center gap-3 rounded-lg border border-ink-200 px-3 py-2 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50">
+          <label key={i} className="flex min-h-9 cursor-pointer items-center gap-3 rounded-lg border border-ink-200 px-3 py-2 has-[:checked]:border-brand-500 has-[:checked]:bg-brand-50">
             <input type="radio" name={`ex-${exercise.id}`} value={i} checked={choice === i} onChange={() => setChoice(i)} className="h-4 w-4" />
             <span>{opt}</span>
           </label>
@@ -38,7 +38,7 @@ export function ExerciseCard({ exercise, index }: { exercise: ExerciseView; inde
               else setError(r.error);
             })
           }
-          className="min-h-11 rounded-lg bg-ink-950 px-4 text-sm font-semibold text-white disabled:opacity-50"
+          className="min-h-9 rounded-lg bg-ink-950 px-4 text-sm font-semibold text-white disabled:opacity-50"
         >
           Check answer
         </button>

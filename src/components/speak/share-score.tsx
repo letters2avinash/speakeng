@@ -22,7 +22,7 @@ export function ShareScore({ attemptId, overall }: { attemptId: string; overall:
             setMsg(post.ok ? "Shared to the community." : post.message);
           })
         }
-        className="min-h-11 rounded-lg bg-brand-600 px-4 font-semibold text-white disabled:opacity-60"
+        className="min-h-9 rounded-lg bg-brand-600 px-4 font-semibold text-white disabled:opacity-60"
       >
         Share to community
       </button>
@@ -36,7 +36,7 @@ export function ShareScore({ attemptId, overall }: { attemptId: string; overall:
             else setMsg(card.message);
           })
         }
-        className="min-h-11 rounded-lg border border-ink-950 px-4 font-semibold"
+        className="min-h-9 rounded-lg border border-ink-950 px-4 font-semibold"
       >
         Get score card image
       </button>

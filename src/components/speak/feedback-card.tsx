@@ -117,7 +117,7 @@ export function FeedbackCard({ result, isMock }: { result: FeedbackView; isMock:
       <div className="mt-8">
         <h3 className="font-semibold">Model answer</h3>
         <p className="mt-2 whitespace-pre-line text-ink-800">{result.modelAnswer}</p>
-        <button type="button" onClick={() => speakText(result.modelAnswer)} className="mt-3 min-h-11 rounded-lg border border-ink-950 px-4 text-sm font-semibold">
+        <button type="button" onClick={() => speakText(result.modelAnswer)} className="mt-3 min-h-9 rounded-lg border border-ink-950 px-4 text-sm font-semibold">
           Listen to model answer
         </button>
       </div>

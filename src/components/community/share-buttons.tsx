@@ -17,7 +17,7 @@ export function ShareButtons({ postId, url, text }: { postId: string; url: strin
     <div className="flex flex-wrap items-center gap-2 text-xs" aria-label="Share">
       <button
         type="button"
-        className="min-h-11 rounded-lg border border-ink-200 px-3"
+        className="min-h-9 rounded-lg border border-ink-200 px-3"
         onClick={async () => {
           if (navigator.share) {
             try {
@@ -41,7 +41,7 @@ export function ShareButtons({ postId, url, text }: { postId: string; url: strin
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => void recordShareAction(postId, c.key)}
-          className="inline-flex min-h-11 items-center rounded-lg border border-ink-200 px-3"
+          className="inline-flex min-h-9 items-center rounded-lg border border-ink-200 px-3"
         >
           {c.label}
         </a>

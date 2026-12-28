@@ -23,12 +23,14 @@ const NAV = [
 async function currentUser() {
   if (!supabaseConfigured()) return null;
   const supabase = await createServerSupabase();
-  const { data } = await supabase.auth.getUser();
-  if (!data.user) return null;
-  const meta = data.user.user_metadata as { avatar_url?: string; picture?: string; full_name?: string; name?: string };
+  // Display only: reads the session cookie without a network call. Protected pages still verify the user.
+  const { data } = await supabase.auth.getSession();
+  if (!data.session?.user) return null;
+  const user = data.session.user;
+  const meta = user.user_metadata as { avatar_url?: string; picture?: string; full_name?: string; name?: string };
   return {
     avatar: meta.avatar_url ?? meta.picture ?? null,
-    initial: (meta.full_name ?? meta.name ?? data.user.email ?? "L").trim().charAt(0).toUpperCase(),
+    initial: (meta.full_name ?? meta.name ?? user.email ?? "L").trim().charAt(0).toUpperCase(),
   };
 }
 

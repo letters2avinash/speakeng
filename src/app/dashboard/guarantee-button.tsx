@@ -12,7 +12,7 @@ export function GuaranteeButton({ eligible, reason }: { eligible: boolean; reaso
         type="button"
         disabled={!eligible || pending}
         onClick={() => start(async () => setMessage((await requestGuaranteeAction()).message))}
-        className="min-h-11 rounded-lg bg-ink-950 px-4 text-sm font-semibold text-white disabled:opacity-50"
+        className="min-h-9 rounded-lg bg-ink-950 px-4 text-sm font-semibold text-white disabled:opacity-50"
       >
         Request my free month
       </button>

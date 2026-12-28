@@ -31,7 +31,7 @@ export function CourseForm() {
       <label className="text-sm">Level<select name="level" className={field}><option>beginner</option><option>intermediate</option><option>advanced</option></select></label>
       <label className="text-sm">Access<select name="accessTier" className={field}><option value="free">Free</option><option value="plus">Plus</option><option value="programme">Programme</option></select></label>
       <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="isPublished" /> Published</label>
-      <div className="md:col-span-2"><button disabled={pending} className="min-h-11 rounded-lg bg-ink-950 px-4 text-sm font-semibold text-white">Save course</button> <Status r={r} /></div>
+      <div className="md:col-span-2"><button disabled={pending} className="min-h-9 rounded-lg bg-ink-950 px-4 text-sm font-semibold text-white">Save course</button> <Status r={r} /></div>
     </form>
   );
 }
@@ -74,7 +74,7 @@ export function LessonForm({ moduleOptions, existing }: { moduleOptions: { id: s
         {notesMsg && <span className="text-xs">{notesMsg}</span>}
       </div>
       <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="isPublished" defaultChecked={existing?.is_published ?? false} /> Published</label>
-      <div className="md:col-span-2"><button disabled={pending} className="min-h-11 rounded-lg bg-ink-950 px-4 text-sm font-semibold text-white">Save lesson</button> <Status r={r} /></div>
+      <div className="md:col-span-2"><button disabled={pending} className="min-h-9 rounded-lg bg-ink-950 px-4 text-sm font-semibold text-white">Save lesson</button> <Status r={r} /></div>
     </form>
   );
 }
@@ -89,7 +89,7 @@ export function QuestionForm({ tasks }: { tasks: { id: string; name: string }[] 
       <label className="text-sm md:col-span-2">Prompt<textarea name="prompt" required rows={2} className={field} /></label>
       <label className="text-sm md:col-span-2">Context shown with the prompt (optional)<textarea name="context" rows={2} className={field} /></label>
       <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="isActive" defaultChecked /> Active</label>
-      <div className="md:col-span-2"><button disabled={pending} className="min-h-11 rounded-lg bg-ink-950 px-4 text-sm font-semibold text-white">Save question</button> <Status r={state} /></div>
+      <div className="md:col-span-2"><button disabled={pending} className="min-h-9 rounded-lg bg-ink-950 px-4 text-sm font-semibold text-white">Save question</button> <Status r={state} /></div>
     </form>
   );
 }

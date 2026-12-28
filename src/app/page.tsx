@@ -26,10 +26,10 @@ export default async function HomePage() {
           <h1 className="mt-5 max-w-3xl text-4xl font-bold leading-tight md:text-6xl">{t("home.title")}</h1>
           <p className="mt-5 max-w-2xl text-lg text-ink-200">{t("home.subtitle")}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/auth/sign-in" className="min-h-12 rounded-xl bg-accent-500 px-6 py-3 font-semibold text-ink-950">
+            <Link href="/auth/sign-in" className="min-h-10 rounded-xl bg-accent-500 px-6 py-3 font-semibold text-ink-950">
               {t("home.ctaStart")}
             </Link>
-            <Link href="/speak" className="min-h-12 rounded-xl border border-white/30 px-6 py-3 font-semibold">
+            <Link href="/speak" className="min-h-10 rounded-xl border border-white/30 px-6 py-3 font-semibold">
               {t("home.ctaSpeak")}
             </Link>
           </div>

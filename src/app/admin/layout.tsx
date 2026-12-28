@@ -18,7 +18,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     <div className="mx-auto grid max-w-6xl gap-6 px-4 py-8 md:grid-cols-[200px_1fr]">
       <nav aria-label="Admin" className="flex flex-wrap gap-2 text-sm md:flex-col">
         {NAV.filter((n) => (n.roles as readonly string[]).includes(me.role)).map((n) => (
-          <Link key={n.href} href={n.href} className="min-h-11 rounded-lg px-3 py-2 hover:bg-ink-100">{n.label}</Link>
+          <Link key={n.href} href={n.href} className="min-h-9 rounded-lg px-3 py-2 hover:bg-ink-100">{n.label}</Link>
         ))}
       </nav>
       <div className="min-w-0">{children}</div>

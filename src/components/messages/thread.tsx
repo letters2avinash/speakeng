@@ -68,8 +68,8 @@ export function Thread({ conversationId, meId, initial }: { conversationId: stri
         }}
       >
         <label className="sr-only" htmlFor="msg">Message</label>
-        <input id="msg" value={draft} maxLength={1000} onChange={(e) => setDraft(e.target.value)} placeholder="Write a message" className="min-h-12 flex-1 rounded-xl border border-ink-200 px-4" />
-        <button disabled={pending || !draft.trim()} className="min-h-12 rounded-xl bg-ink-950 px-5 font-semibold text-white disabled:opacity-50">Send</button>
+        <input id="msg" value={draft} maxLength={1000} onChange={(e) => setDraft(e.target.value)} placeholder="Write a message" className="min-h-10 flex-1 rounded-xl border border-ink-200 px-4" />
+        <button disabled={pending || !draft.trim()} className="min-h-10 rounded-xl bg-ink-950 px-5 font-semibold text-white disabled:opacity-50">Send</button>
       </form>
       {error && <p role="alert" className="mt-2 text-sm text-danger-600">{error}</p>}
     </div>

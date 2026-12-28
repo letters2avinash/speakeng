@@ -20,7 +20,7 @@ export function CompleteButton({ lessonId, coursePath, completed }: { lessonId: 
             else setError(r.error);
           })
         }
-        className="min-h-12 rounded-xl bg-accent-500 px-5 font-semibold text-ink-950 disabled:opacity-60"
+        className="min-h-10 rounded-xl bg-accent-500 px-5 font-semibold text-ink-950 disabled:opacity-60"
       >
         Mark as complete
       </button>

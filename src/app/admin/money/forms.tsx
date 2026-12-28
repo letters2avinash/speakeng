@@ -37,7 +37,7 @@ export function CouponForm() {
       <label className="text-sm">Flat amount off (₹)<input name="amountOffRupees" type="number" min={1} className={field} /></label>
       <label className="text-sm">Max uses<input name="maxRedemptions" type="number" min={1} className={field} /></label>
       <label className="text-sm">Valid until (IST date)<input name="validUntil" type="date" className={field} /></label>
-      <div className="md:col-span-2"><button disabled={pending} className="min-h-11 rounded-lg bg-ink-950 px-4 text-sm font-semibold text-white">Create coupon</button> {r && <span role="status" className="text-sm">{r.ok ? "Created." : r.message}</span>}</div>
+      <div className="md:col-span-2"><button disabled={pending} className="min-h-9 rounded-lg bg-ink-950 px-4 text-sm font-semibold text-white">Create coupon</button> {r && <span role="status" className="text-sm">{r.ok ? "Created." : r.message}</span>}</div>
     </form>
   );
 }

@@ -20,7 +20,7 @@ export function CertificateButton({ courseId, coursePath }: { courseId: string; 
             if (r.ok && r.data) setCode(r.data.code);
             else if (!r.ok) setError(r.error);
           })}
-          className="min-h-11 rounded-lg border border-ink-950 px-4 font-semibold"
+          className="min-h-9 rounded-lg border border-ink-950 px-4 font-semibold"
         >
           Get certificate
         </button>

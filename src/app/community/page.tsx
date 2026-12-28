@@ -55,9 +55,9 @@ export default async function CommunityPage() {
       <div className="flex items-center justify-between gap-4">
         <h1 className="text-3xl font-bold">Community</h1>
         {me ? (
-          <Link href="/community/new" className="min-h-11 rounded-lg bg-ink-950 px-4 py-2.5 text-sm font-semibold text-white">Share something</Link>
+          <Link href="/community/new" className="min-h-9 rounded-lg bg-ink-950 px-4 py-2.5 text-sm font-semibold text-white">Share something</Link>
         ) : (
-          <Link href="/auth/sign-in?next=/community" className="min-h-11 rounded-lg border border-ink-950 px-4 py-2.5 text-sm font-semibold">Sign in to join</Link>
+          <Link href="/auth/sign-in?next=/community" className="min-h-9 rounded-lg border border-ink-950 px-4 py-2.5 text-sm font-semibold">Sign in to join</Link>
         )}
       </div>
       <p className="mt-2 text-ink-700">Share wins, ask for feedback and cheer each other on. Be kind. Posts with abuse are hidden.</p>

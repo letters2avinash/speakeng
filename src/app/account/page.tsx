@@ -44,7 +44,7 @@ export default async function AccountPage() {
       <section className="mt-12 border-t border-ink-200 pt-8">
         <h2 className="font-semibold">Your data</h2>
         <p className="mt-2 text-sm text-ink-700">Download a copy of your profile, scores, progress, posts and messages as a file.</p>
-        <a href="/api/account/export" className="mt-3 inline-flex min-h-11 items-center rounded-lg border border-ink-950 px-4 text-sm font-semibold">Download my data (JSON)</a>
+        <a href="/api/account/export" className="mt-3 inline-flex min-h-9 items-center rounded-lg border border-ink-950 px-4 text-sm font-semibold">Download my data (JSON)</a>
       </section>
       <section className="mt-12 border-t border-ink-200 pt-8">
         <h2 className="font-semibold">Delete account</h2>

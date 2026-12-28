@@ -33,7 +33,7 @@ export async function SpeakingHistory({ userId, isMinor, isPublic }: { userId: s
           </p>
           <form action={setSpeakingPublicAction} className="mt-3">
             <input type="hidden" name="on" value={isPublic ? "false" : "true"} />
-            <button className="min-h-11 rounded-lg border border-ink-950 px-4 text-sm font-semibold">
+            <button className="min-h-9 rounded-lg border border-ink-950 px-4 text-sm font-semibold">
               {isPublic ? "Turn off my public speaking profile" : "Make my speaking profile public"}
             </button>
           </form>
