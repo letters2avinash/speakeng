@@ -34,7 +34,7 @@ export async function SharedAnswers({ questionId, meId, meIsPublic }: { question
 
   return (
     <section className="mt-10" aria-labelledby="shared-answers">
-      <h2 id="shared-answers" className="text-lg font-semibold">Answers shared by other learners</h2>
+      <h2 id="shared-answers" className="text-lg font-semibold">Other learners' attempts</h2>
       {withAudio.length === 0 ? (
         <p className="mt-2 text-sm text-ink-700">No shared answers for this question yet. Share yours from your account to start the list.</p>
       ) : (

@@ -7,6 +7,7 @@ import { flag } from "@/lib/env";
 import { providerChoice } from "@/lib/speech/pipeline";
 import { Recorder } from "@/components/speak/recorder";
 import { SharedAnswers } from "@/components/speak/shared-answers";
+import { MyAttempts } from "@/components/speak/my-attempts";
 
 const BTN = "flex h-11 items-center justify-center rounded-xl border-2 px-4 text-sm font-semibold";
 
@@ -108,6 +109,9 @@ export default async function SpeakTaskPage({ params, searchParams }: { params: 
           previewMock={demo}
         />
       </div>
+      <Suspense fallback={null}>
+        <MyAttempts questionId={question.id} />
+      </Suspense>
       <Suspense fallback={null}>
         <SharedAnswers questionId={question.id} meId={me.id} meIsPublic={me.speaking_public} />
       </Suspense>
