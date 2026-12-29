@@ -16,6 +16,24 @@ function deviceSpeak(text: string, lang = "en-IN") {
   window.speechSynthesis.speak(u);
 }
 
+/** Plays a listening question by its id, so the sentence is never sent to the browser. */
+export async function playQuestion(id: string) {
+  if (typeof window === "undefined") return;
+  current?.pause();
+  window.speechSynthesis?.cancel();
+  try {
+    const res = await fetch(`/api/tts-question?id=${encodeURIComponent(id)}`);
+    if (!res.ok) throw new Error(String(res.status));
+    const url = URL.createObjectURL(await res.blob());
+    const audio = new Audio(url);
+    current = audio;
+    audio.onended = () => URL.revokeObjectURL(url);
+    await audio.play();
+  } catch {
+    // No device-voice fallback here: it would need the sentence text in the browser.
+  }
+}
+
 export async function speakText(text: string) {
   if (typeof window === "undefined") return;
   current?.pause();

@@ -47,7 +47,13 @@ export default async function SpeakTaskPage({ params, searchParams }: { params: 
     .range(number - 1, number - 1);
   const row = rows?.[0];
   if (!row) notFound();
-  const question = { id: row.id, prompt: row.prompt_text.replace(/^Repeat:\s*/, ""), context: row.context_text ?? "" };
+  // Listening tasks never send the sentence to the browser: it is played from the server by id.
+  const listening = task.slug === "echo-chamber";
+  const question = {
+    id: row.id,
+    prompt: listening ? "" : row.prompt_text.replace(/^Repeat:\s*/, ""),
+    context: listening ? "" : row.context_text ?? "",
+  };
 
   const prevNo = number === 1 ? total : number - 1;
   const nextNo = number === total ? 1 : number + 1;

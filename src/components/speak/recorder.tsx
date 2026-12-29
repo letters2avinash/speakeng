@@ -8,7 +8,7 @@ import { createBrowserSupabase } from "@/lib/supabase/browser";
 import { recordingToWav, preferredRecordingMime } from "@/lib/audio/client";
 import { submitAttemptAction, type SubmitResult } from "@/app/speak/actions";
 import { FeedbackCard, type FeedbackView } from "./feedback-card";
-import { speakText } from "./speak-utils";
+import { speakText, playQuestion } from "./speak-utils";
 import { ScenePhoto } from "./scene-photo";
 import { ShareScore } from "./share-score";
 
@@ -158,7 +158,7 @@ export function Recorder({ task, question, strictEnabled, userId, previewMock, p
         <p className="text-sm text-ink-500">{task.instructions}</p>
         {task.isListening ? (
           <div className="mt-4">
-            <button type="button" onClick={() => speakText(q.prompt)} className="min-h-10 rounded-xl border border-ink-950 px-5 font-semibold">
+            <button type="button" onClick={() => playQuestion(q.id)} className="min-h-10 rounded-xl border border-ink-950 px-5 font-semibold">
               Play the sentence
             </button>
             <p className="mt-2 text-xs text-ink-500">The sentence is read aloud by our voice. Replay as often as you like.</p>
