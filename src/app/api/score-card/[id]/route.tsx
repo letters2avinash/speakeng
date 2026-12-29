@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { type NextRequest } from "next/server";
 import { createServerSupabase, createServiceSupabase } from "@/lib/supabase/server";
 
-export const runtime = "nodejs";
+export const runtime = "edge";
 
 /**
  * Score card image (1080 x 1080 PNG), generated on demand from the stored score. Nothing is stored as an image.
