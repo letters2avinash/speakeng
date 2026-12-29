@@ -35,25 +35,27 @@ export default async function SpeakTaskPage({ params, searchParams }: { params: 
   const demo = choice.pronunciation === "mock" || choice.judge === "mock";
   return (
     <section className="mx-auto grid max-w-6xl gap-6 px-4 py-8 lg:grid-cols-[280px_minmax(0,1fr)]">
-      <aside aria-label="Questions" className="rounded-2xl border border-ink-200 p-3 lg:max-h-[80vh] lg:overflow-y-auto">
-        <p className="mb-1 px-1 text-xs text-ink-500">Speaking lab · {task.name}</p>
-        <p className="mb-2 px-1 text-xs text-ink-500">{list.length} questions</p>
-        <ol className="space-y-1">
+      {/* Numbers only: the list never reveals the text of a question. On phones the recorder comes first. */}
+      <aside aria-label="Questions" className="order-2 rounded-2xl border border-ink-200 p-3 lg:order-1 lg:max-h-[80vh] lg:overflow-y-auto">
+        <p className="px-1 text-xs font-semibold uppercase tracking-wide text-ink-500">{task.name}</p>
+        <p className="mb-3 px-1 text-xs text-ink-500">{list.length} questions</p>
+        <ol className="grid grid-cols-6 gap-1.5 sm:grid-cols-10 lg:grid-cols-5">
           {list.map((item, i) => (
             <li key={item.id}>
               <Link
                 href={`/speak/${task.slug}?q=${item.id}`}
                 aria-current={item.id === activeId ? "true" : undefined}
-                className={`block rounded-lg px-3 py-2 text-sm ${item.id === activeId ? "bg-brand-50 font-semibold text-brand-600" : "hover:bg-ink-50"}`}
+                aria-label={`Question ${i + 1}`}
+                className={`flex h-10 items-center justify-center rounded-lg border text-sm font-semibold tabular-nums ${item.id === activeId ? "border-brand-600 bg-brand-600 text-white" : "border-ink-200 bg-white text-ink-800 hover:border-ink-950"}`}
               >
-                <span className="text-ink-500">{i + 1}.</span> {item.prompt.slice(0, 60)}{item.prompt.length > 60 ? "…" : ""}
+                {i + 1}
               </Link>
             </li>
           ))}
         </ol>
       </aside>
 
-      <div className="min-w-0">
+      <div className="order-1 min-w-0 lg:order-2">
         <header className="rounded-2xl bg-ink-50 p-5">
           <p className="text-xs font-semibold uppercase tracking-wide text-brand-600">Speaking lab</p>
           <h1 className="mt-1 text-2xl font-bold">{task.name}</h1>
