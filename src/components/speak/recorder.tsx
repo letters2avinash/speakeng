@@ -8,6 +8,7 @@ import { createBrowserSupabase } from "@/lib/supabase/browser";
 import { recordingToWav, preferredRecordingMime } from "@/lib/audio/client";
 import { submitAttemptAction, type SubmitResult } from "@/app/speak/actions";
 import { FeedbackCard, type FeedbackView } from "./feedback-card";
+import { ScoreFeedback } from "./score-feedback";
 import { speakText, playQuestion, prefetchQuestion } from "./speak-utils";
 import { ScenePhoto } from "./scene-photo";
 import { ShareScore } from "./share-score";
@@ -241,6 +242,7 @@ export function Recorder({ task, question, strictEnabled, userId, previewMock, p
       {phase === "result" && result && (
         <div className="space-y-6">
           <FeedbackCard result={result.feedback as FeedbackView} isMock={result.isMock} />
+          {!result.isMock && <ScoreFeedback attemptId={result.attemptId} />}
           {!result.isMock && (
             <ShareScore
               attemptId={result.attemptId}

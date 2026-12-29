@@ -52,6 +52,16 @@ const SUB_LABELS: Array<[keyof FeedbackView["sub"], string]> = [
   ["confidence", "Confidence"],
 ];
 
+const CRITERIA_HELP: Record<keyof FeedbackView["sub"], string> = {
+  clarity: "How clearly each sound and word comes across.",
+  fluency: "How smoothly you speak, with few stops and no long gaps.",
+  rhythmStress: "Where the stress and pauses fall in a sentence.",
+  grammar: "Whether the sentences are correct and complete.",
+  vocabulary: "How varied and accurate your word choice is.",
+  relevance: "How well your answer matches what was asked.",
+  confidence: "How steady and assured your delivery sounds.",
+};
+
 const BAND_TEXT: Record<string, string> = {
   developing: "Developing",
   competent: "Competent",
@@ -68,27 +78,39 @@ export function FeedbackCard({ result, isMock }: { result: FeedbackView; isMock:
           Demo scoring is on. Scores are generated for testing and are not real assessments.
         </p>
       )}
-      <div className="grid gap-4 md:grid-cols-[minmax(0,15rem)_1fr]">
-        {/* The overall score: a clear block of its own. */}
-        <div className="flex flex-col items-center justify-center rounded-2xl bg-brand-600 p-5 text-center text-white">
-          <p id="score-title" className="text-sm font-bold uppercase tracking-wide">Speaking Score</p>
-          <p className="mt-1 text-7xl font-extrabold leading-none tabular-nums" aria-label={`Speaking Score ${result.overall} out of 100`}>{result.overall}</p>
+      <div className="grid gap-5 md:grid-cols-[minmax(0,15rem)_1fr]">
+        {/* Overall score ring */}
+        <div className="flex flex-col items-center justify-center rounded-3xl bg-gradient-to-br from-brand-600 to-accent-500 p-6 text-center text-white">
+          <p id="score-title" className="text-xs font-bold uppercase tracking-[0.2em] text-white/80">Speaking Score</p>
+          <div className="relative mt-3 flex h-36 w-36 items-center justify-center">
+            <svg viewBox="0 0 120 120" className="absolute inset-0 h-full w-full -rotate-90" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.25)" strokeWidth="10" />
+              <circle cx="60" cy="60" r="52" fill="none" stroke="#fff" strokeWidth="10" strokeLinecap="round" strokeDasharray={`${(result.overall / 100) * 327} 327`} />
+            </svg>
+            <span className="text-5xl font-extrabold tabular-nums" aria-label={`Speaking Score ${result.overall} out of 100`}>{result.overall}</span>
+          </div>
           <p className="mt-3 rounded-full bg-white/20 px-3 py-1 text-sm font-semibold">{BAND_TEXT[result.band] ?? result.band}</p>
           <p className="mt-1 text-xs text-white/80">{result.mode === "strict" ? "Strict mode" : "Standard mode"}</p>
         </div>
 
-        {/* The parts of the score, one tile each. */}
-        <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        {/* Each part of the score: name, bar, number, and a short explanation */}
+        <ul className="space-y-3">
           {SUB_LABELS.map(([key, label]) => (
-            <div key={key} className="rounded-xl border-2 border-ink-200 bg-white p-3">
-              <dt className="text-xs font-bold uppercase tracking-wide text-ink-600">{label}</dt>
-              <dd className="mt-1 text-3xl font-extrabold tabular-nums text-ink-950">{result.sub[key]}</dd>
-              <span className="mt-2 block h-2 overflow-hidden rounded-full bg-ink-100" aria-hidden="true">
-                <span className="block h-2 rounded-full bg-brand-600" style={{ width: `${result.sub[key]}%` }} />
+            <li key={key} className="rounded-2xl border border-ink-200 p-3">
+              <div className="flex items-center justify-between gap-3">
+                <span className="font-semibold">{label}</span>
+                <span className="text-sm font-extrabold tabular-nums">{result.sub[key]}<span className="text-ink-500"> / 100</span></span>
+              </div>
+              <span className="mt-2 block h-2.5 overflow-hidden rounded-full bg-ink-100" aria-hidden="true">
+                <span className="block h-2.5 rounded-full bg-gradient-to-r from-brand-600 to-accent-500" style={{ width: `${result.sub[key]}%` }} />
               </span>
-            </div>
+              <details className="mt-2 text-xs text-ink-600">
+                <summary className="cursor-pointer font-semibold text-brand-600">What is this?</summary>
+                <p className="mt-1">{CRITERIA_HELP[key]}</p>
+              </details>
+            </li>
           ))}
-        </dl>
+        </ul>
       </div>
 
       {result.words && result.words.length > 0 && (
