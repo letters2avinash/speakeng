@@ -67,7 +67,7 @@ async function renderCard(first: string, band: string, score: ScoreRow) {
           <div style={{ fontSize: 240, fontWeight: 700, lineHeight: 1 }}>{score.overall}</div>
           <div style={{ fontSize: 48, marginLeft: 24, marginBottom: 40, color: "#CBD5E1" }}>/ 100</div>
         </div>
-        <div style={{ fontSize: 40, marginTop: 8, color: "#F59E0B", textTransform: "capitalize" }}>{band}</div>
+        <div style={{ fontSize: 40, marginTop: 8, color: "#F59E0B" }}>{band}</div>
         <div style={{ display: "flex", flexWrap: "wrap", marginTop: 56 }}>
           {subs.map(([label, v]) => (
             <div key={label} style={{ display: "flex", flexDirection: "column", width: "33%", marginBottom: 28 }}>
@@ -76,7 +76,7 @@ async function renderCard(first: string, band: string, score: ScoreRow) {
             </div>
           ))}
         </div>
-        <div style={{ marginTop: "auto", fontSize: 30, color: "#CBD5E1" }}>{first} · speakeng.fun</div>
+        <div style={{ marginTop: "auto", fontSize: 30, color: "#CBD5E1" }}>{`${first} · speakeng.fun`}</div>
       </div>
     ),
     { width: 1080, height: 1080, headers: { "Cache-Control": "private, max-age=3600" } },
