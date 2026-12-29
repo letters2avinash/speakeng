@@ -3,9 +3,10 @@
 import { useState, useTransition } from "react";
 import { createScoreCardAction } from "@/app/community/score-card-action";
 import { createPostAction } from "@/app/community/actions";
+import { drawScoreCard, type CardData } from "@/lib/speech/card-canvas";
 
 /** Shares a scored, real attempt: makes the card, then posts it to the community feed. */
-export function ShareScore({ attemptId, overall }: { attemptId: string; overall: number }) {
+export function ShareScore({ attemptId, overall, card }: { attemptId: string; overall: number; card: CardData }) {
   const [msg, setMsg] = useState<string | null>(null);
   const [cardImg, setCardImg] = useState<string | null>(null);
   const [pending, start] = useTransition();
@@ -28,23 +29,15 @@ export function ShareScore({ attemptId, overall }: { attemptId: string; overall:
       </button>
       <button
         type="button"
-        disabled={pending}
-        onClick={() =>
-          start(async () => {
-            setMsg(null);
-            const card = await createScoreCardAction(attemptId);
-            if (!card.ok) return setMsg(card.message);
-            const res = await fetch(`/api/score-card/${card.cardId}`);
-            if (!res.ok) {
-              const detail = (await res.text()).slice(0, 300);
-              return setMsg(`We could not make the card (error ${res.status}): ${detail}`);
-            }
-            // Show the card on the page. Phones block downloads that start after a delay, so the learner presses and holds the image to save it.
-            const url = URL.createObjectURL(await res.blob());
-            setCardImg(url);
+        onClick={() => {
+          setMsg(null);
+          try {
+            setCardImg(drawScoreCard(card));
             setMsg("Press and hold the card to save it to your phone.");
-          })
-        }
+          } catch {
+            setMsg("We could not draw the card on this device.");
+          }
+        }}
         className="min-h-9 rounded-lg border border-ink-950 px-4 font-semibold"
       >
         Get score card

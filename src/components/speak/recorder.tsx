@@ -241,7 +241,24 @@ export function Recorder({ task, question, strictEnabled, userId, previewMock, p
       {phase === "result" && result && (
         <div className="space-y-6">
           <FeedbackCard result={result.feedback as FeedbackView} isMock={result.isMock} />
-          {!result.isMock && <ShareScore attemptId={result.attemptId} overall={result.overall} />}
+          {!result.isMock && (
+            <ShareScore
+              attemptId={result.attemptId}
+              overall={result.overall}
+              card={{
+                overall: result.overall,
+                band: (result.feedback as FeedbackView).band,
+                sub: [
+                  ["Clarity", (result.feedback as FeedbackView).sub.clarity],
+                  ["Fluency", (result.feedback as FeedbackView).sub.fluency],
+                  ["Rhythm and stress", (result.feedback as FeedbackView).sub.rhythmStress],
+                  ["Grammar", (result.feedback as FeedbackView).sub.grammar],
+                  ["Vocabulary", (result.feedback as FeedbackView).sub.vocabulary],
+                  ["Relevance", (result.feedback as FeedbackView).sub.relevance],
+                ],
+              }}
+            />
+          )}
           <button type="button" onClick={next} className="min-h-10 rounded-xl bg-ink-950 px-6 font-semibold text-white">Next question</button>
         </div>
       )}
