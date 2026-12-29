@@ -1,5 +1,8 @@
 "use client";
 
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+
 import { useEffect, useRef, useState } from "react";
 import { createBrowserSupabase } from "@/lib/supabase/browser";
 import { recordingToWav, preferredRecordingMime } from "@/lib/audio/client";
@@ -18,11 +21,9 @@ export type QuestionView = { id: string; prompt: string; context: string };
 type Phase = "ready" | "prep" | "recording" | "review" | "submitting" | "result";
 
 /** Records one answer, converts it to WAV in the browser, uploads it, and shows the score. */
-export function Recorder({ task, questions, strictEnabled, userId, previewMock, initialQuestionId }: { task: TaskView; questions: QuestionView[]; strictEnabled: boolean; userId: string; previewMock: boolean; initialQuestionId?: string }) {
-  const [index, setIndex] = useState(() => {
-    const picked = initialQuestionId ? questions.findIndex((q) => q.id === initialQuestionId) : -1;
-    return picked >= 0 ? picked : Math.floor(Math.random() * questions.length);
-  });
+/** One question at a time. The page loads only this question, so answers are never sent to the browser early. */
+export function Recorder({ task, question, strictEnabled, userId, previewMock, prevHref, nextHref }: { task: TaskView; question: QuestionView; strictEnabled: boolean; userId: string; previewMock: boolean; prevHref: string; nextHref: string }) {
+  const router = useRouter();
   const [phase, setPhase] = useState<Phase>("ready");
   const [seconds, setSeconds] = useState(0);
   const [mode, setMode] = useState<"standard" | "strict">("standard");
@@ -33,7 +34,7 @@ export function Recorder({ task, questions, strictEnabled, userId, previewMock, 
   const recorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
   const streamRef = useRef<MediaStream | null>(null);
-  const q = questions[index]!;
+  const q = question;
 
   useEffect(() => () => {
     streamRef.current?.getTracks().forEach((t) => t.stop());
@@ -141,8 +142,8 @@ export function Recorder({ task, questions, strictEnabled, userId, previewMock, 
   function next() {
     setResult(null);
     setWav(null);
-    setIndex((i) => (i + 1) % questions.length);
     setPhase("ready");
+    router.push(nextHref);
   }
 
   const showPrompt = !(task.slug === "story-relay" && phase === "prep" && !showContext) && !task.isListening;
@@ -192,12 +193,12 @@ export function Recorder({ task, questions, strictEnabled, userId, previewMock, 
               <button type="button" onClick={begin} className={`${NAV_BTN} border-danger-600 bg-danger-600 text-white hover:bg-danger-700`}>
                 Start
               </button>
-              <button type="button" onClick={() => setIndex((i) => (i - 1 + questions.length) % questions.length)} className={`${NAV_BTN} border-ink-300 bg-white text-ink-900 hover:border-ink-950`}>
+              <Link href={prevHref} className={`${NAV_BTN} border-ink-300 bg-white text-ink-900 hover:border-ink-950`}>
                 Previous
-              </button>
-              <button type="button" onClick={() => setIndex((i) => (i + 1) % questions.length)} className={`${NAV_BTN} border-ink-300 bg-white text-ink-900 hover:border-ink-950`}>
+              </Link>
+              <Link href={nextHref} className={`${NAV_BTN} border-ink-300 bg-white text-ink-900 hover:border-ink-950`}>
                 Next
-              </button>
+              </Link>
             </div>
           )}
           {phase === "prep" && (
