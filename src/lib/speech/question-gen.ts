@@ -76,7 +76,9 @@ export async function generateBatch(slug: string, count = 30): Promise<{ saved: 
       continue;
     }
     seen.add(key);
-    const level = ["easy", "medium", "hard"].includes(it.difficulty) ? it.difficulty : "medium";
+    // The table uses starter / core / stretch.
+    const LEVEL: Record<string, string> = { easy: "starter", medium: "core", hard: "stretch" };
+    const level = LEVEL[String(it.difficulty)] ?? "core";
     const keywords = Array.isArray(it.keywords) ? it.keywords.map((k) => String(k).toLowerCase()).slice(0, 6) : [];
     rows.push({
       task_type_id: task.id,
