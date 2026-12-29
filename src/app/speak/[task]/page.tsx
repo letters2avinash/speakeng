@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { requireProfile } from "@/lib/auth/session";
@@ -24,28 +25,27 @@ export default async function SpeakTaskPage({ params, searchParams }: { params: 
     .maybeSingle();
   if (!task) notFound();
 
-  const { count } = await supabase
-    .from("speaking_questions")
-    .select("id", { count: "exact", head: true })
-    .eq("task_type_id", task.id)
-    .eq("is_active", true);
+  // Count and the requested question are fetched together, so the page waits for one round trip.
+  const requested = Number.parseInt(n ?? "", 10);
+  const rowAt = (i: number) =>
+    supabase
+      .from("speaking_questions")
+      .select("id, prompt_text, context_text")
+      .eq("task_type_id", task.id)
+      .eq("is_active", true)
+      .order("sort_order")
+      .range(i - 1, i - 1);
+  const [{ count }, first] = await Promise.all([
+    supabase.from("speaking_questions").select("id", { count: "exact", head: true }).eq("task_type_id", task.id).eq("is_active", true),
+    rowAt(Number.isFinite(requested) && requested >= 1 ? requested : 1),
+  ]);
   const total = count ?? 0;
   if (total === 0) notFound();
 
-  // Question number from the link (1-based). With no number, start at a random question.
-  const requested = Number.parseInt(n ?? "", 10);
-  const number = Number.isFinite(requested) && requested >= 1 && requested <= total
-    ? requested
-    : Math.floor(Math.random() * total) + 1;
-
-  const { data: rows } = await supabase
-    .from("speaking_questions")
-    .select("id, prompt_text, context_text")
-    .eq("task_type_id", task.id)
-    .eq("is_active", true)
-    .order("sort_order")
-    .range(number - 1, number - 1);
-  const row = rows?.[0];
+  // Question number from the link (1-based). With no valid number, start at a random question.
+  const valid = Number.isFinite(requested) && requested >= 1 && requested <= total;
+  const number = valid ? requested : Math.floor(Math.random() * total) + 1;
+  const row = valid ? first.data?.[0] : (await rowAt(number)).data?.[0];
   if (!row) notFound();
   // Listening tasks never send the sentence to the browser: it is played from the server by id.
   const listening = task.slug === "echo-chamber";
@@ -108,7 +108,9 @@ export default async function SpeakTaskPage({ params, searchParams }: { params: 
           previewMock={demo}
         />
       </div>
-      <SharedAnswers questionId={question.id} meId={me.id} meIsPublic={me.speaking_public} />
+      <Suspense fallback={null}>
+        <SharedAnswers questionId={question.id} meId={me.id} meIsPublic={me.speaking_public} />
+      </Suspense>
     </section>
   );
 }

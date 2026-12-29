@@ -21,7 +21,7 @@ export async function SharedAnswers({ questionId, meId, meIsPublic }: { question
     .eq("question_id", questionId)
     .eq("is_shared", true)
     .order("created_at", { ascending: false })
-    .limit(20);
+    .limit(10);
   const rows = (data ?? []) as unknown as Row[];
 
   const admin = createServiceSupabase();

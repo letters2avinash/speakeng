@@ -72,32 +72,35 @@ export async function scoreAttempt(attemptId: string, mode: ScoringMode): Promis
       : choice.pronunciation === "azure"
         ? await azureTranscribe(wav, { key: process.env.AZURE_SPEECH_KEY!, region })
         : "mock transcript";
-    if (choice.pronunciation === "azure") {
-      pron = await azurePronunciation(wav, referenceText, { key: process.env.AZURE_SPEECH_KEY!, region });
-    } else if (choice.pronunciation === "gemini") {
-      pron = await geminiPronunciation(wav, "audio/wav", scripted ? referenceText : null, seconds, {
-        key: process.env.GEMINI_API_KEY!,
-        model: process.env.GEMINI_JUDGE_MODEL ?? "gemini-2.5-flash",
-      });
-    } else {
-      pron = mockPronunciation(wav, referenceText);
-    }
-    judge =
+    // The two checks run at the same time, so the learner waits for the slower one, not both.
+    const pronP: Promise<PronunciationResult> =
+      choice.pronunciation === "azure"
+        ? azurePronunciation(wav, referenceText, { key: process.env.AZURE_SPEECH_KEY!, region })
+        : choice.pronunciation === "gemini"
+          ? geminiPronunciation(wav, "audio/wav", scripted ? referenceText : null, seconds, {
+              key: process.env.GEMINI_API_KEY!,
+              model: process.env.GEMINI_JUDGE_MODEL ?? "gemini-2.5-flash",
+            })
+          : Promise.resolve(mockPronunciation(wav, referenceText));
+    const judgeP: Promise<JudgeResult> =
       choice.judge === "gemini"
-        ? await geminiJudge(
+        ? geminiJudge(
             wav,
             "audio/wav",
             judgePrompt({ name: task.name as string, instructions: task.instructions as string }, q.prompt_text as string, mode),
             seconds,
             { key: process.env.GEMINI_API_KEY!, model: process.env.GEMINI_JUDGE_MODEL ?? "gemini-2.5-flash" },
           )
-        : mockJudge(wav, {
-            task: task.name as string,
-            question: q.prompt_text as string,
-            keywords,
-            echoTarget: task.name === "Echo Chamber" ? (q.prompt_text as string) : undefined,
-            durationSeconds: seconds,
-          });
+        : Promise.resolve(
+            mockJudge(wav, {
+              task: task.name as string,
+              question: q.prompt_text as string,
+              keywords,
+              echoTarget: task.name === "Echo Chamber" ? (q.prompt_text as string) : undefined,
+              durationSeconds: seconds,
+            }),
+          );
+    [pron, judge] = await Promise.all([pronP, judgeP]);
   } catch (e) {
     const detail = (e as Error).message ?? "unknown";
     console.error("speech engine failed", { attemptId, message: detail });

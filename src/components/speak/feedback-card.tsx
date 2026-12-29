@@ -68,22 +68,24 @@ export function FeedbackCard({ result, isMock }: { result: FeedbackView; isMock:
           Demo scoring is on. Scores are generated for testing and are not real assessments.
         </p>
       )}
-      <div className="flex flex-wrap items-end gap-6">
-        <div>
-          <p id="score-title" className="text-sm font-semibold uppercase tracking-wide text-brand-600">Speaking Score</p>
-          <p className="text-6xl font-bold tabular-nums" aria-label={`Speaking Score ${result.overall} out of 100`}>{result.overall}</p>
-          <p className="text-sm text-ink-700">{BAND_TEXT[result.band] ?? result.band} · {result.mode === "strict" ? "Strict mode" : "Standard mode"}</p>
+      <div className="grid gap-4 md:grid-cols-[minmax(0,15rem)_1fr]">
+        {/* The overall score: a clear block of its own. */}
+        <div className="flex flex-col items-center justify-center rounded-2xl bg-brand-600 p-5 text-center text-white">
+          <p id="score-title" className="text-sm font-bold uppercase tracking-wide">Speaking Score</p>
+          <p className="mt-1 text-7xl font-extrabold leading-none tabular-nums" aria-label={`Speaking Score ${result.overall} out of 100`}>{result.overall}</p>
+          <p className="mt-3 rounded-full bg-white/20 px-3 py-1 text-sm font-semibold">{BAND_TEXT[result.band] ?? result.band}</p>
+          <p className="mt-1 text-xs text-white/80">{result.mode === "strict" ? "Strict mode" : "Standard mode"}</p>
         </div>
-        <dl className="grid flex-1 grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3">
+
+        {/* The parts of the score, one tile each. */}
+        <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {SUB_LABELS.map(([key, label]) => (
-            <div key={key}>
-              <dt className="text-xs text-ink-500">{label}</dt>
-              <dd className="mt-1 flex items-center gap-2">
-                <span className="h-2 flex-1 rounded-full bg-ink-100" aria-hidden="true">
-                  <span className="block h-2 rounded-full bg-brand-600" style={{ width: `${result.sub[key]}%` }} />
-                </span>
-                <span className="w-8 text-right text-sm font-semibold tabular-nums">{result.sub[key]}</span>
-              </dd>
+            <div key={key} className="rounded-xl border-2 border-ink-200 bg-white p-3">
+              <dt className="text-xs font-bold uppercase tracking-wide text-ink-600">{label}</dt>
+              <dd className="mt-1 text-3xl font-extrabold tabular-nums text-ink-950">{result.sub[key]}</dd>
+              <span className="mt-2 block h-2 overflow-hidden rounded-full bg-ink-100" aria-hidden="true">
+                <span className="block h-2 rounded-full bg-brand-600" style={{ width: `${result.sub[key]}%` }} />
+              </span>
             </div>
           ))}
         </dl>
