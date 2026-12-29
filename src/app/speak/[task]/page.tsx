@@ -6,14 +6,13 @@ import { requireProfile } from "@/lib/auth/session";
 import { flag } from "@/lib/env";
 import { providerChoice } from "@/lib/speech/pipeline";
 import { Recorder } from "@/components/speak/recorder";
-import { SharedAnswers } from "@/components/speak/shared-answers";
-import { MyAttempts } from "@/components/speak/my-attempts";
+import { AttemptsBoard } from "@/components/speak/attempts-board";
 
 const BTN = "flex h-11 items-center justify-center rounded-xl border-2 px-4 text-sm font-semibold";
 
-export default async function SpeakTaskPage({ params, searchParams }: { params: Promise<{ task: string }>; searchParams: Promise<{ n?: string }> }) {
+export default async function SpeakTaskPage({ params, searchParams }: { params: Promise<{ task: string }>; searchParams: Promise<{ n?: string; f?: string }> }) {
   const { task: slug } = await params;
-  const { n } = await searchParams;
+  const { n, f } = await searchParams;
   // Guests go to sign-in; signed-in users without a profile finish onboarding first.
   const me = await requireProfile(`/speak/${slug}`);
 
@@ -110,10 +109,7 @@ export default async function SpeakTaskPage({ params, searchParams }: { params: 
         />
       </div>
       <Suspense fallback={null}>
-        <MyAttempts questionId={question.id} />
-      </Suspense>
-      <Suspense fallback={null}>
-        <SharedAnswers questionId={question.id} meId={me.id} meIsPublic={me.speaking_public} />
+        <AttemptsBoard questionId={question.id} basePath={`${base}?n=${number}`} filter={f ?? "all"} />
       </Suspense>
     </section>
   );
