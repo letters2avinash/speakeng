@@ -4,6 +4,7 @@ import { useState, useTransition } from "react";
 import { createScoreCardAction } from "@/app/community/score-card-action";
 import { createPostAction } from "@/app/community/actions";
 import { drawScoreCard, type CardData } from "@/lib/speech/card-canvas";
+import { createBrowserSupabase } from "@/lib/supabase/browser";
 
 /** Shares a scored, real attempt: makes the card, then posts it to the community feed. */
 export function ShareScore({ attemptId, overall, card }: { attemptId: string; overall: number; card: CardData }) {
@@ -31,12 +32,20 @@ export function ShareScore({ attemptId, overall, card }: { attemptId: string; ov
         type="button"
         onClick={() => {
           setMsg(null);
-          try {
-            setCardImg(drawScoreCard(card));
-            setMsg("Press and hold the card to save it to your phone.");
-          } catch {
-            setMsg("We could not draw the card on this device.");
-          }
+          void (async () => {
+            try {
+              // The learner's photo and first name, from their own sign-in (read in the browser).
+              const { data } = await createBrowserSupabase().auth.getSession();
+              const meta = (data.session?.user.user_metadata ?? {}) as { full_name?: string; name?: string; avatar_url?: string; picture?: string };
+              const profile = data.session?.user
+                ? { name: meta.full_name ?? meta.name ?? "Learner", avatarUrl: meta.avatar_url ?? meta.picture ?? null }
+                : undefined;
+              setCardImg(await drawScoreCard(card, profile));
+              setMsg("Press and hold the card to save it to your phone.");
+            } catch {
+              setMsg("We could not draw the card on this device.");
+            }
+          })();
         }}
         className="min-h-9 rounded-lg border border-ink-950 px-4 font-semibold"
       >
