@@ -8,7 +8,17 @@ export const runtime = "nodejs";
  * Score card image (1080 x 1080 PNG), generated on demand from the stored score. Nothing is stored as an image.
  * Access: the owner, or anyone who can see a post that carries this card (checked with RLS).
  */
-export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+export async function GET(req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
+  try {
+    return await handle(req, ctx);
+  } catch (e) {
+    const message = e instanceof Error ? `${e.name}: ${e.message}` : String(e);
+    console.error("score card failed", message);
+    return new Response(`Card error: ${message.slice(0, 300)}`, { status: 500 });
+  }
+}
+
+async function handle(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/i.test(id)) return new Response("not found", { status: 404 });
   const supabase = await createServerSupabase();

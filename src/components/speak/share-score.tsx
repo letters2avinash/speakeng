@@ -35,7 +35,10 @@ export function ShareScore({ attemptId, overall }: { attemptId: string; overall:
             if (!card.ok) return setMsg(card.message);
             // Fetch the picture here and save it, so the download works on phones too.
             const res = await fetch(`/api/score-card/${card.cardId}`);
-            if (!res.ok) return setMsg(`We could not make the card (error ${res.status}). Please try again.`);
+            if (!res.ok) {
+              const detail = (await res.text()).slice(0, 300);
+              return setMsg(`We could not make the card (error ${res.status}): ${detail}`);
+            }
             const url = URL.createObjectURL(await res.blob());
             const a = document.createElement("a");
             a.href = url;
