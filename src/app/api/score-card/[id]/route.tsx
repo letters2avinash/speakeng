@@ -40,6 +40,25 @@ export async function GET(_req: NextRequest, { params }: { params: Promise<{ id:
     ["Relevance", score.relevance],
   ];
 
+  try {
+    return await renderCard(first, band, score);
+  } catch (e) {
+    console.error("score card render failed", e instanceof Error ? e.message : e);
+    return new Response("We could not draw the card. Please try again.", { status: 500 });
+  }
+}
+
+type ScoreRow = { overall: number; clarity: number; fluency: number; rhythm_stress: number; grammar: number; vocabulary: number; relevance: number };
+
+async function renderCard(first: string, band: string, score: ScoreRow) {
+  const subs: Array<[string, number]> = [
+    ["Clarity", score.clarity],
+    ["Fluency", score.fluency],
+    ["Rhythm", score.rhythm_stress],
+    ["Grammar", score.grammar],
+    ["Vocabulary", score.vocabulary],
+    ["Relevance", score.relevance],
+  ];
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", padding: 80, background: "#0B1020", color: "white", fontFamily: "sans-serif" }}>

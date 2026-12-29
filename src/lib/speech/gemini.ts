@@ -76,7 +76,7 @@ export async function geminiJudge(
           parts: [{ inline_data: { mime_type: mimeType, data: Buffer.from(audio).toString("base64") } }, { text: prompt }],
         },
       ],
-      generationConfig: { responseMimeType: "application/json", responseSchema: RESPONSE_SCHEMA, temperature: 0.2 },
+      generationConfig: { responseMimeType: "application/json", responseSchema: RESPONSE_SCHEMA, temperature: 0.2, thinkingConfig: { thinkingBudget: 0 } },
     }),
   });
   if (!res.ok) throw new Error(`gemini_http_${res.status}`);
@@ -162,7 +162,7 @@ export async function geminiPronunciation(
     headers: { "Content-Type": "application/json", "x-goog-api-key": opts.key },
     body: JSON.stringify({
       contents: [{ role: "user", parts: [{ inline_data: { mime_type: mimeType, data: Buffer.from(audio).toString("base64") } }, { text: pronunciationPrompt(referenceText) }] }],
-      generationConfig: { responseMimeType: "application/json", responseSchema: PRON_SCHEMA, temperature: 0.1 },
+      generationConfig: { responseMimeType: "application/json", responseSchema: PRON_SCHEMA, temperature: 0.1, thinkingConfig: { thinkingBudget: 0 } },
     }),
   });
   if (!res.ok) throw new Error(`gemini_http_${res.status}`);

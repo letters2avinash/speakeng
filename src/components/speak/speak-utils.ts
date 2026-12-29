@@ -16,21 +16,42 @@ function deviceSpeak(text: string, lang = "en-IN") {
   window.speechSynthesis.speak(u);
 }
 
+// Audio for listening questions, fetched ahead of time so Play starts at once.
+const ready = new Map<string, Promise<string | null>>();
+
+function loadQuestion(id: string): Promise<string | null> {
+  let p = ready.get(id);
+  if (!p) {
+    p = fetch(`/api/tts-question?id=${encodeURIComponent(id)}`)
+      .then((res) => (res.ok ? res.blob() : Promise.reject(new Error(String(res.status)))))
+      .then((blob) => URL.createObjectURL(blob))
+      .catch(() => {
+        ready.delete(id);
+        return null;
+      });
+    ready.set(id, p);
+  }
+  return p;
+}
+
+/** Starts loading a listening question's audio before the learner presses Play. */
+export function prefetchQuestion(id: string) {
+  if (typeof window !== "undefined") void loadQuestion(id);
+}
+
 /** Plays a listening question by its id, so the sentence is never sent to the browser. */
 export async function playQuestion(id: string) {
   if (typeof window === "undefined") return;
   current?.pause();
   window.speechSynthesis?.cancel();
+  const url = await loadQuestion(id);
+  if (!url) return;
+  const audio = new Audio(url);
+  current = audio;
   try {
-    const res = await fetch(`/api/tts-question?id=${encodeURIComponent(id)}`);
-    if (!res.ok) throw new Error(String(res.status));
-    const url = URL.createObjectURL(await res.blob());
-    const audio = new Audio(url);
-    current = audio;
-    audio.onended = () => URL.revokeObjectURL(url);
     await audio.play();
   } catch {
-    // No device-voice fallback here: it would need the sentence text in the browser.
+    // Playback blocked or failed: the learner can press Play again.
   }
 }
 

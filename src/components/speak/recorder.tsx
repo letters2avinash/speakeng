@@ -8,7 +8,7 @@ import { createBrowserSupabase } from "@/lib/supabase/browser";
 import { recordingToWav, preferredRecordingMime } from "@/lib/audio/client";
 import { submitAttemptAction, type SubmitResult } from "@/app/speak/actions";
 import { FeedbackCard, type FeedbackView } from "./feedback-card";
-import { speakText, playQuestion } from "./speak-utils";
+import { speakText, playQuestion, prefetchQuestion } from "./speak-utils";
 import { ScenePhoto } from "./scene-photo";
 import { ShareScore } from "./share-score";
 
@@ -35,6 +35,11 @@ export function Recorder({ task, question, strictEnabled, userId, previewMock, p
   const chunksRef = useRef<Blob[]>([]);
   const streamRef = useRef<MediaStream | null>(null);
   const q = question;
+
+  // Listening tasks: load the audio for this question now, so Play starts at once.
+  useEffect(() => {
+    if (task.isListening) prefetchQuestion(q.id);
+  }, [q.id, task.isListening]);
 
   useEffect(() => () => {
     streamRef.current?.getTracks().forEach((t) => t.stop());
