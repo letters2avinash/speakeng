@@ -56,7 +56,7 @@ export async function drawScoreCard(data: CardData, profile?: CardProfile): Prom
   const colW = (size - 160) / cols;
   data.sub.forEach(([label, value], i) => {
     const x = 80 + (i % cols) * colW;
-    const y = 600 + Math.floor(i / cols) * 190;
+    const y = 590 + Math.floor(i / cols) * 165;
     ctx.fillStyle = "#94A3B8";
     ctx.font = `500 32px ${FONT}`;
     ctx.fillText(label, x, y);
@@ -98,11 +98,11 @@ export async function drawScoreCard(data: CardData, profile?: CardProfile): Prom
   // Message and app name
   ctx.fillStyle = "#E2E8F0";
   ctx.font = `500 40px ${FONT}`;
-  ctx.fillText("Look at my Speaking Score on SpeakEng.", 80, 930);
-  ctx.fillText("Can you beat it?", 80, 985);
+  ctx.fillText("Look at my Speaking Score on SpeakEng.", 80, 975);
+  ctx.fillText("Can you beat it?", 80, 1025);
   ctx.fillStyle = "#A5B4FC";
   ctx.font = `600 36px ${FONT}`;
-  ctx.fillText("speakeng.fun", 80, 1040);
+  ctx.fillText("speakeng.fun", 80, 1072);
 
   return canvas.toDataURL("image/png");
 }
