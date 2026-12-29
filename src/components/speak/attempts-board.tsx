@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { connectAction } from "@/app/account/speaking-actions";
 import { createServerSupabase, createServiceSupabase } from "@/lib/supabase/server";
 
 type Row = {
@@ -9,6 +10,7 @@ type Row = {
   clarity: number;
   fluency: number;
   grammar: number;
+  learner_id: string | null;
   audio_path: string | null;
   shared: boolean;
 };
@@ -20,7 +22,7 @@ const FILTERS = [
 ] as const;
 
 /** Scores on this question: mine and other adult learners'. Others are anonymous; audio only when shared. */
-export async function AttemptsBoard({ questionId, basePath, filter }: { questionId: string; basePath: string; filter: string }) {
+export async function AttemptsBoard({ questionId, basePath, filter, meIsPublic }: { questionId: string; basePath: string; filter: string; meIsPublic: boolean }) {
   const supabase = await createServerSupabase();
   const { data, error } = await supabase.rpc("topic_attempts", { p_question: questionId });
   if (error) return <p className="mt-10 text-sm text-ink-600">Scores are not available right now.</p>;
@@ -72,6 +74,12 @@ export async function AttemptsBoard({ questionId, basePath, filter }: { question
                 </span>
                 <span className="text-lg font-extrabold tabular-nums text-ink-950">{r.overall}</span>
               </div>
+              {!r.is_mine && r.learner_id && meIsPublic && (
+                <form action={connectAction} className="mt-2">
+                  <input type="hidden" name="to" value={r.learner_id} />
+                  <button className="min-h-9 rounded-lg border border-ink-950 px-4 text-sm font-semibold">Connect</button>
+                </form>
+              )}
               <p className="mt-1 text-xs text-ink-600">
                 Clarity {r.clarity} · Fluency {r.fluency} · Grammar {r.grammar}
               </p>

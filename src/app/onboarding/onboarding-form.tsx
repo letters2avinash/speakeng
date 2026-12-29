@@ -30,6 +30,9 @@ export function OnboardingForm({ defaultName, languages }: { defaultName: string
         </select>
       </label>
       <label className="flex items-start gap-2 text-sm">
+        <p className="text-sm text-ink-700">
+          Your speaking scores are shown on the website, anonymously, so other learners can compare. Your name and photo are not shown, and your audio is shared only when you choose to share it.
+        </p>
         <input type="checkbox" name="acceptTerms" className="mt-1 h-5 w-5" />
         <span>I agree to the <a className="underline" href="/legal/terms">Terms</a> and <a className="underline" href="/legal/privacy">Privacy policy</a>.</span>
       </label>

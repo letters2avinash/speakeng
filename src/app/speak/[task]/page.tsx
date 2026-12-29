@@ -109,7 +109,7 @@ export default async function SpeakTaskPage({ params, searchParams }: { params: 
         />
       </div>
       <Suspense fallback={null}>
-        <AttemptsBoard questionId={question.id} basePath={`${base}?n=${number}`} filter={f ?? "all"} />
+        <AttemptsBoard questionId={question.id} basePath={`${base}?n=${number}`} filter={f ?? "all"} meIsPublic={me.speaking_public} />
       </Suspense>
     </section>
   );
