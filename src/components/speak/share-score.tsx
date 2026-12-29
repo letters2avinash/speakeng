@@ -34,6 +34,11 @@ export function ShareScore({ attemptId, overall }: { attemptId: string; overall:
             setMsg(null);
             const card = await createScoreCardAction(attemptId);
             if (!card.ok) return setMsg(card.message);
+            const res = await fetch(`/api/score-card/${card.cardId}`);
+            if (!res.ok) {
+              const detail = (await res.text()).slice(0, 300);
+              return setMsg(`We could not make the card (error ${res.status}): ${detail}`);
+            }
             // Show the card on the page. Phones block downloads that start after a delay, so the learner presses and holds the image to save it.
             const url = URL.createObjectURL(await res.blob());
             setCardImg(url);
