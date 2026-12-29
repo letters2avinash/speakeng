@@ -29,6 +29,9 @@ export const viewport: Viewport = {
   themeColor: BRAND.themeColor,
   width: "device-width",
   initialScale: 1,
+  // The app is laid out for one screen width: no pinch-zoom, so nothing spills off the edge.
+  maximumScale: 1,
+  userScalable: false,
   viewportFit: "cover",
 };
 

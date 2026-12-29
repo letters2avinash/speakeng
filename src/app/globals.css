@@ -28,6 +28,20 @@ html {
   text-size-adjust: 100%;
 }
 
+/* Nothing may spill sideways on a phone: long words and text wrap instead. */
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+img,
+svg,
+video,
+iframe {
+  max-width: 100%;
+}
+
 body {
   font-family: var(--font-sans);
   color: var(--color-ink-900);

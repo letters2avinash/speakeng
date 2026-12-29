@@ -63,8 +63,8 @@ export default async function SpeakTaskPage({ params, searchParams }: { params: 
   const choice = providerChoice();
   const demo = choice.pronunciation === "mock" || choice.judge === "mock";
   return (
-    <section className="mx-auto max-w-3xl px-4 py-8">
-      <header className="rounded-2xl bg-ink-50 p-5">
+    <section className="mx-auto min-w-0 max-w-3xl px-3 py-4 sm:px-4 sm:py-8">
+      <header className="hidden rounded-2xl bg-ink-50 p-5 sm:block">
         <p className="text-xs font-semibold uppercase tracking-wide text-brand-600">Speaking lab</p>
         <h1 className="mt-1 text-2xl font-bold">{task.name}</h1>
         <p className="mt-2 text-sm text-ink-700">{task.description}</p>
