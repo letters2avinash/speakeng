@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { requireProfile, requireRole } from "@/lib/auth/session";
+import { getCurrentProfile, requireProfile, requireRole } from "@/lib/auth/session";
 import { createServerSupabase, createServiceSupabase } from "@/lib/supabase/server";
 import { createMeeting, zoomConfigured } from "@/lib/live/zoom";
 
@@ -15,6 +15,8 @@ function slugify(s: string) {
 /** Staff create a webinar with a Zoom meeting. Times are entered as India time (IST). */
 export async function createWebinarAction(_prev: unknown, form: FormData): Promise<ZoomResult> {
   await requireRole(["admin", "team"], "/");
+  const me = await getCurrentProfile();
+  if (!me) return { ok: false, message: "Sign in again." };
   const title = String(form.get("title") ?? "").trim();
   const skill = String(form.get("communication_skill") ?? "").trim();
   const when = String(form.get("starts_at") ?? "");
@@ -36,7 +38,7 @@ export async function createWebinarAction(_prev: unknown, form: FormData): Promi
   const slug = `${slugify(title)}-${Date.now().toString(36)}`;
   const { data, error } = await admin
     .from("webinars")
-    .insert({ slug, title, communication_skill: skill, starts_at: startsAt.toISOString(), duration_minutes: duration, capacity, is_published: true, meet_url: null })
+    .insert({ slug, title, communication_skill: skill, presenter_id: me.id, starts_at: startsAt.toISOString(), duration_minutes: duration, capacity, is_published: true, meet_url: null })
     .select("id")
     .single();
   if (error || !data) return { ok: false, message: "Could not save the webinar." };
