@@ -27,11 +27,10 @@ export default async function SpeakPage() {
           </li>
         ))}
       </ul>
-      <p className="mt-10 text-sm text-ink-700">
-        <Link href="/leaderboard" className="underline">See the leaderboard</Link>
-        {" · "}
-        <Link href="/fill" className="underline">Reading practice: fill in the blanks</Link>
-      </p>
+      <div className="mt-10 flex flex-wrap gap-3">
+        <Link href="/fill" className="flex h-11 items-center justify-center rounded-xl border-2 border-ink-950 bg-ink-950 px-4 text-sm font-semibold text-white">Reading practice: fill in the blanks</Link>
+        <Link href="/leaderboard" className="flex h-11 items-center justify-center rounded-xl border-2 border-ink-300 bg-white px-4 text-sm font-semibold text-ink-900 hover:border-ink-950">See the leaderboard</Link>
+      </div>
     </section>
   );
 }
