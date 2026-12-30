@@ -14,7 +14,7 @@ function slugify(s: string) {
 
 /** Staff create a webinar with a Zoom meeting. Times are entered as India time (IST). */
 export async function createWebinarAction(_prev: unknown, form: FormData): Promise<ZoomResult> {
-  await requireRole(["admin", "team"], "/live/admin");
+  await requireRole(["admin", "team"], "/");
   const title = String(form.get("title") ?? "").trim();
   const skill = String(form.get("communication_skill") ?? "").trim();
   const when = String(form.get("starts_at") ?? "");
@@ -49,7 +49,7 @@ export async function createWebinarAction(_prev: unknown, form: FormData): Promi
 
 /** Staff approve or decline a learner's registration. Approval is what lets the learner join. */
 export async function setRegistrationAction(webinarId: string, userId: string, approved: boolean): Promise<ZoomResult> {
-  await requireRole(["admin", "team"], "/live/admin");
+  await requireRole(["admin", "team"], "/");
   if (!UUID.test(webinarId) || !UUID.test(userId)) return { ok: false, message: "Bad request." };
   const admin = createServiceSupabase();
   if (approved) {

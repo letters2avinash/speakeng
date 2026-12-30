@@ -9,7 +9,7 @@ export const metadata = { title: "Live sessions admin" };
 const fmt = (iso: string) => new Date(iso).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }) + " IST";
 
 export default async function LiveAdminPage() {
-  await requireRole(["admin", "team"], "/live/admin");
+  await requireRole(["admin", "team"], "/");
   const admin = createServiceSupabase();
   const { data: webinars } = await admin
     .from("webinars")

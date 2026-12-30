@@ -23,7 +23,7 @@ function safeName(name: string) {
 
 /** Staff step 1: check the file and get a one-time upload address. The file goes straight to storage. */
 export async function startWebinarUploadAction(webinarId: string, name: string, bytes: number): Promise<FileResult> {
-  await requireRole(["admin", "team"], "/live/admin");
+  await requireRole(["admin", "team"], "/");
   if (!UUID.test(webinarId)) return { ok: false, message: "Bad request." };
   const ext = name.split(".").pop()?.toLowerCase() ?? "";
   const mime = ALLOWED[ext];
@@ -38,7 +38,7 @@ export async function startWebinarUploadAction(webinarId: string, name: string, 
 
 /** Staff step 2: after the upload, save the file's record so learners can see it. */
 export async function finishWebinarUploadAction(webinarId: string, path: string, name: string, bytes: number): Promise<FileResult> {
-  await requireRole(["admin", "team"], "/live/admin");
+  await requireRole(["admin", "team"], "/");
   if (!UUID.test(webinarId) || !path.startsWith(`${webinarId}/`)) return { ok: false, message: "Bad request." };
   const ext = name.split(".").pop()?.toLowerCase() ?? "";
   const admin = createServiceSupabase();
@@ -50,7 +50,7 @@ export async function finishWebinarUploadAction(webinarId: string, path: string,
 }
 
 export async function deleteWebinarFileAction(fileId: string): Promise<FileResult> {
-  await requireRole(["admin", "team"], "/live/admin");
+  await requireRole(["admin", "team"], "/");
   if (!UUID.test(fileId)) return { ok: false, message: "Bad request." };
   const admin = createServiceSupabase();
   const { data: f } = await admin.from("webinar_files").select("path").eq("id", fileId).maybeSingle();
