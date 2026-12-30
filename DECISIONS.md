@@ -388,3 +388,16 @@ Each entry: what was decided, why, and what would change the decision. Newest ph
 - **Decision:** The product name is SpeakEng and the website is speakeng.fun. The code, UI strings, docs and emails use these names. The short code prefix moved from TE to SE for certificate codes (`SE-`), invoice numbers (`SE/<FY>/...`) and payment order IDs (`SE_...`). The cookie is now `speakeng_locale`.
 - **Why:** The owner asked for SpeakEng everywhere.
 - **Not renamed:** The Vercel project and GitHub repository names still say `talkeng`. Changing them is a separate step.
+
+## Google Play app
+
+### D-078 Play app is a Trusted Web Activity
+- **Decision:** The Android app on Google Play opens speakeng.fun full screen through a Trusted Web Activity, built with PWABuilder (or Bubblewrap). Package id `fun.speakeng.app`. It opens `/?source=twa`.
+- **Digital Asset Links:** `/.well-known/assetlinks.json` is served from `ANDROID_PACKAGE_NAME` and `ANDROID_CERT_SHA256` (comma-separated). Add both the upload key and the Play app signing key fingerprints, or the app shows a browser address bar.
+
+### D-079 No purchases inside the Play app
+- **Decision:** Google Play's payments policy requires Play Billing for digital plans and does not allow pointing learners to another way to pay. Inside the Play app, elements marked `data-web-only` (plans, checkout, seat booking, "See plans" links) are hidden and a short note (`data-app-only`) is shown. Detection: `?source=twa` or an `android-app://` referrer, kept in sessionStorage so the normal website is not affected. Learners who paid on the website keep their access when they sign in.
+- **Later:** Selling inside the app needs Play Billing (Digital Goods API), optionally with India's alternative billing alongside it.
+
+### D-080 Account deletion
+- **Decision:** `/legal/delete-account` is a public page for Play's account deletion link. Recording deletion on account deletion is handled by `deleteSpeakingAudio` (commit 544c391); this page describes it.

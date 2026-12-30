@@ -17,7 +17,7 @@ const NAV = [
   { href: "/leaderboard", key: "nav.leaderboard" },
   { href: "/live", key: "nav.live" },
   { href: "/community", key: "nav.community" },
-  { href: "/pricing", key: "nav.pricing" },
+  { href: "/pricing", key: "nav.pricing", webOnly: true },
 ] as const;
 
 /** Speaking topics for the header dropdown. Empty if the database is not connected. */
@@ -39,7 +39,7 @@ const speakTopics = unstable_cache(
 export async function SiteHeader({ locale }: { locale: LocaleCode }) {
   const t = (k: string) => translate(locale, k);
   const topics = await speakTopics();
-  const menuItems = NAV.map((item) => ({ href: item.href, label: t(item.key) }));
+  const menuItems = NAV.map((item) => ({ href: item.href, label: t(item.key), webOnly: "webOnly" in item && item.webOnly }));
   return (
     <header className="sticky top-0 z-40 border-b border-ink-200 bg-white/90 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
