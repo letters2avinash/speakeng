@@ -32,7 +32,7 @@ export default function PrivacyPage() {
       <p>Hosting and database providers (Vercel, Supabase), speech and AI providers named above, Cashfree for payments, and email and push providers. We do not sell personal data.</p>
 
       <h2 className="text-xl font-semibold">How long we keep it</h2>
-      <p>Speaking recordings are deleted after 30 days. Deleted accounts are anonymised. Payment and GST records are kept for as long as Indian tax law requires.</p>
+      <p>Speaking recordings are kept until you delete your account or ask us to delete them. Deleting your account removes all your recordings. Deleted accounts are anonymised. Payment and GST records are kept for as long as Indian tax law requires.</p>
 
       <h2 className="text-xl font-semibold">Your rights</h2>
       <p>You can ask for a copy of your data, correct it, delete your account, withdraw consent, and make a complaint. Use the account page to edit or delete. Use the data export on your account page for a copy. For anything else, contact our grievance officer.</p>
