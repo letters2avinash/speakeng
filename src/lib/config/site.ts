@@ -26,11 +26,10 @@ export const CONTACT = {
  * Each entry is rendered as a button in the footer and on the contact page.
  */
 export const SOCIAL_LINKS = {
-  facebook: { label: "Facebook", href: "https://www.facebook.com/REPLACE_ME" },
-  linkedin: { label: "LinkedIn", href: "https://www.linkedin.com/company/REPLACE_ME" },
-  instagram: { label: "Instagram", href: "https://www.instagram.com/REPLACE_ME" },
+  // Facebook and Instagram are added here once the pages exist, so no broken links show.
+  linkedin: { label: "LinkedIn", href: "https://www.linkedin.com/showcase/speakeng-fun/" },
   whatsapp: {
-    label: "WhatsApp Business",
+    label: "WhatsApp",
     href: `https://wa.me/${CONTACT.whatsappE164}`,
   },
 } as const;
