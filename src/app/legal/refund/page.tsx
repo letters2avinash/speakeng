@@ -10,9 +10,9 @@ export default function RefundPage() {
       <h1 className="text-3xl font-bold">Refund policy</h1>
       <p>This policy covers {BRAND.name} plans, the 12-week programme and paid live sessions.</p>
       <h2 className="text-xl font-semibold">Monthly plans</h2>
-      <p>You can cancel at any time. Cancelling stops the next renewal. [Refund window for the first month, for example 7 days, to be confirmed.]</p>
+      <p>You can cancel at any time. Cancelling stops the next renewal. You can get a full refund within 3 days of purchase, as set out below.</p>
       <h2 className="text-xl font-semibold">12-week programme</h2>
-      <p>[Full refund within 7 days if you have used less than 20% of the programme. No refund after that. Confirm before launch.]</p>
+      <p>Full refund within 3 days of purchase. No refund after that.</p>
       <h2 className="text-xl font-semibold">Live sessions</h2>
       <p>Cancel at least 24 hours before a session for a full refund. Inside 24 hours, a credit to another session is offered. If we cancel or change a session, you get a full refund or a credit.</p>
       <h2 className="text-xl font-semibold">How refunds are paid</h2>
