@@ -3,6 +3,7 @@ import { createServerSupabase } from "@/lib/supabase/server";
 import { formatInr, seatPricePaise, type PriceRow } from "@/lib/live/rules";
 import { getCurrentProfile } from "@/lib/auth/session";
 import { RegisterButton } from "./register-button";
+import { JoinButton } from "./join-button";
 
 export const metadata = { title: "Live sessions" };
 
@@ -14,11 +15,12 @@ export default async function LivePage() {
   const nowIso = new Date().toISOString();
   const [{ data: webinars }, { data: regs }, { data: slots }, { data: prices }] = await Promise.all([
     supabase.from("webinars").select("id, slug, title, communication_skill, starts_at, duration_minutes, recording_url, is_published, team_members(profiles(display_name))").eq("is_published", true).order("starts_at"),
-    me ? supabase.from("webinar_registrations").select("webinar_id").eq("user_id", me.id) : Promise.resolve({ data: [] as { webinar_id: string }[] }),
+    me ? supabase.from("webinar_registrations").select("webinar_id, approved").eq("user_id", me.id) : Promise.resolve({ data: [] as { webinar_id: string; approved: boolean }[] }),
     supabase.from("session_slots").select("id, kind, skill, starts_at, duration_minutes, capacity, status, team_members(profiles(display_name))").eq("status", "open").gte("starts_at", nowIso).order("starts_at").limit(60),
     supabase.from("session_prices").select("id, kind, seat_type, amount_paise, is_active").eq("is_active", true),
   ]);
   const registered = new Set((regs ?? []).map((r) => r.webinar_id));
+  const approved = new Set((regs ?? []).filter((r) => r.approved).map((r) => r.webinar_id));
   const priceRows = (prices ?? []) as PriceRow[];
   const upcoming = (webinars ?? []).filter((w) => new Date(w.starts_at).getTime() > Date.now());
   const past = (webinars ?? []).filter((w) => new Date(w.starts_at).getTime() <= Date.now() && w.recording_url);
@@ -39,6 +41,8 @@ export default async function LivePage() {
               <p className="mt-1 text-sm text-ink-700">{fmt(w.starts_at)} · {w.duration_minutes} min · with {presenter}</p>
               <div className="mt-4">
                 <RegisterButton webinarId={w.id} registered={registered.has(w.id)} signedIn={!!me} />
+                {registered.has(w.id) && !approved.has(w.id) && <p className="mt-2 text-sm text-ink-700">Your place is waiting for approval.</p>}
+                {approved.has(w.id) && <div className="mt-3"><JoinButton webinarId={w.id} /></div>}
               </div>
             </li>
           );
