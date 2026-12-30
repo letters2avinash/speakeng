@@ -32,6 +32,10 @@ export default async function ReadingPage() {
         <Stat label="Average speed" value={`${stats.avgWpm} wpm`} />
       </div>
 
+      <div className="mt-6 flex flex-wrap gap-3">
+        <Link href="/fill" className="flex h-11 items-center justify-center rounded-xl border-2 border-ink-950 bg-ink-950 px-4 text-sm font-semibold text-white">Fill in the blanks practice</Link>
+      </div>
+
       <h2 className="mt-10 text-xl font-semibold">Today&apos;s news and editorials</h2>
       {(items ?? []).length === 0 ? (
         <p className="mt-3 text-sm text-ink-700">Today&apos;s stories are not ready yet. They are prepared each morning.</p>
