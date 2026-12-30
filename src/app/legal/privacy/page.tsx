@@ -26,7 +26,7 @@ export default function PrivacyPage() {
       <p>SpeakEng is for learners aged 13 and above. For learners under 18 we need verifiable consent from a parent or guardian before we open community, messaging and live-session features. Under-18 profiles are private by default. Their posts go to friends only. Their name appears as &ldquo;Young learner&rdquo; on public leaderboards. We do not track them for targeted advertising, and we do not show their location.</p>
 
       <h2 className="text-xl font-semibold">Speech and audio</h2>
-      <p>Speaking recordings are used only to score your answer and show your feedback. They are stored in a private area and are never used to train models [confirm with counsel and the speech providers&apos; terms before launch]. Recordings are processed by Azure AI Speech and Google Gemini under their data terms [confirm].</p>
+      <p>Speaking recordings are used only to score your answer and show your feedback. They are stored in a private area. Google Gemini processes them under the Gemini API paid-service terms, which do not use them to train its models.</p>
 
       <h2 className="text-xl font-semibold">Who we share with</h2>
       <p>Hosting and database providers (Vercel, Supabase), speech and AI providers named above, Cashfree for payments, and email and push providers. We do not sell personal data.</p>
