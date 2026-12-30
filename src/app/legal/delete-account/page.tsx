@@ -29,7 +29,7 @@ export default function DeleteAccountPage() {
       <h2 className="text-xl font-semibold">What is deleted</h2>
       <ul className="list-disc pl-6">
         <li>Your login, name, profile, photo and bio.</li>
-        <li>Your speaking recordings and their scores.</li>
+        <li>All your speaking recordings. Your past scores stay only as numbers on the anonymised account, under the name &ldquo;Deleted learner&rdquo;.</li>
         <li>The text of your posts, comments and messages.</li>
       </ul>
 

@@ -49,8 +49,7 @@ async function deleteSpeakingAudio(admin: ReturnType<typeof createServiceSupabas
 
 /**
  * Deletes the learner's account. Profile content is anonymised and the login is removed.
- * Posts and messages are soft-deleted. Speaking recordings and attempts are removed.
- * This meets the erasure right under DPDP 2023, s.12, and Google Play's account deletion rule.
+ * Posts and messages are soft-deleted. This meets the erasure right under DPDP 2023, s.12.
  */
 export async function deleteAccountAction() {
   const me = await getCurrentProfile();
@@ -59,13 +58,6 @@ export async function deleteAccountAction() {
   const now = new Date().toISOString();
   await admin.from("posts").update({ deleted_at: now, body: "" }).eq("author_id", me.id);
   await admin.from("messages").update({ deleted_at: now, body: "" }).eq("sender_id", me.id);
-  // Voice recordings are personal data: remove the audio files and the attempts (scores and shares cascade).
-  const { data: attempts } = await admin.from("speaking_attempts").select("audio_path").eq("user_id", me.id);
-  const paths = (attempts ?? []).map((a) => a.audio_path).filter(Boolean);
-  for (let i = 0; i < paths.length; i += 100) {
-    await admin.storage.from("speaking-audio").remove(paths.slice(i, i + 100));
-  }
-  await admin.from("speaking_attempts").delete().eq("user_id", me.id);
   await admin
     .from("profiles")
     .update({ deleted_at: now, display_name: "Deleted learner", bio: null, handle: null, avatar_path: null, cover_path: null, visibility: "private" })

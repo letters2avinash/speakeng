@@ -400,4 +400,4 @@ Each entry: what was decided, why, and what would change the decision. Newest ph
 - **Later:** Selling inside the app needs Play Billing (Digital Goods API), optionally with India's alternative billing alongside it.
 
 ### D-080 Account deletion
-- **Decision:** `/legal/delete-account` is a public page for Play's account deletion link. Deleting an account now also removes speaking recordings from storage and the attempts rows (scores and shares cascade).
+- **Decision:** `/legal/delete-account` is a public page for Play's account deletion link. Recording deletion on account deletion is handled by `deleteSpeakingAudio` (commit 544c391); this page describes it.
