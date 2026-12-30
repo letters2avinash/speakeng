@@ -10,7 +10,7 @@ export default async function CommunityPage() {
   const supabase = await createServerSupabase();
   const { data: posts, error: postsError } = await supabase
     .from("posts")
-    .select("id, body, media_path, media_kind, created_at, author_id, visibility, profiles!posts_author_id_fkey(display_name, handle, is_minor), post_likes(count), comments(id, body, parent_id, created_at, author_id, hidden, profiles(display_name)), score_card_id")
+    .select("id, body, media_path, media_kind, created_at, author_id, visibility, profiles!posts_author_id_fkey(display_name, handle, is_minor), post_likes(count), comments(id, body, parent_id, created_at, author_id, hidden, profiles!comments_author_id_fkey(display_name)), score_card_id")
     .eq("hidden", false)
     .is("deleted_at", null)
     .order("created_at", { ascending: false })
