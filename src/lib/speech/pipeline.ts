@@ -8,7 +8,7 @@ import { geminiJudge, judgePrompt, geminiPronunciation } from "./gemini";
 import type { ScoringMode, PronunciationResult, JudgeResult } from "./types";
 
 /** Tasks where the learner reads known text. Every other task is unscripted. */
-const SCRIPTED_TASKS = new Set(["Echo Chamber", "Clear Voice Reading"]);
+const SCRIPTED_TASKS = new Set(["Echo Chamber", "Clear Voice Reading", "Pronunciation Manual"]);
 
 export type ScoreOutcome =
   | { ok: true; attemptId: string; overall: number; band: string; isMock: boolean; feedback: ReturnType<typeof buildFeedback> }
