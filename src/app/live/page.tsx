@@ -4,6 +4,7 @@ import { formatInr, seatPricePaise, type PriceRow } from "@/lib/live/rules";
 import { getCurrentProfile } from "@/lib/auth/session";
 import { RegisterButton } from "./register-button";
 import { JoinButton } from "./join-button";
+import { Materials } from "./materials";
 
 export const metadata = { title: "Live sessions" };
 
@@ -20,6 +21,11 @@ export default async function LivePage() {
     supabase.from("session_prices").select("id, kind, seat_type, amount_paise, is_active").eq("is_active", true),
   ]);
   const registered = new Set((regs ?? []).map((r) => r.webinar_id));
+  const { data: files } = me ? await supabase.from("webinar_files").select("id, webinar_id, name") : { data: [] as { id: string; webinar_id: string; name: string }[] };
+  const filesByWebinar = new Map<string, { id: string; name: string }[]>();
+  for (const f of files ?? []) filesByWebinar.set(f.webinar_id, [...(filesByWebinar.get(f.webinar_id) ?? []), { id: f.id, name: f.name }]);
+  // A recording is looked up on click. Any webinar that has started may have one.
+  const recordedIds = new Set<string>(((webinars ?? []).filter((w) => new Date(w.starts_at).getTime() <= Date.now()).map((w) => w.id)));
   const approved = new Set((regs ?? []).filter((r) => r.approved).map((r) => r.webinar_id));
   const priceRows = (prices ?? []) as PriceRow[];
   const upcoming = (webinars ?? []).filter((w) => new Date(w.starts_at).getTime() > Date.now());
@@ -43,6 +49,7 @@ export default async function LivePage() {
                 <RegisterButton webinarId={w.id} registered={registered.has(w.id)} signedIn={!!me} />
                 {registered.has(w.id) && !approved.has(w.id) && <p className="mt-2 text-sm text-ink-700">Your place is waiting for approval.</p>}
                 {approved.has(w.id) && <div className="mt-3"><JoinButton webinarId={w.id} /></div>}
+                {approved.has(w.id) && <Materials webinarId={w.id} files={(filesByWebinar.get(w.id) ?? [])} hasRecording={recordedIds.has(w.id)} />}
               </div>
             </li>
           );

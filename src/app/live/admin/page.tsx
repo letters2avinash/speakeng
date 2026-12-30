@@ -2,6 +2,7 @@ import { requireRole } from "@/lib/auth/session";
 import { createServiceSupabase } from "@/lib/supabase/server";
 import { CreateWebinarForm } from "./create-form";
 import { ApproveButtons } from "./approve-buttons";
+import { WebinarUpload } from "./upload";
 
 export const metadata = { title: "Live sessions admin" };
 
@@ -12,7 +13,7 @@ export default async function LiveAdminPage() {
   const admin = createServiceSupabase();
   const { data: webinars } = await admin
     .from("webinars")
-    .select("id, title, starts_at, capacity, webinar_registrations(user_id, approved, profiles(display_name))")
+    .select("id, title, starts_at, capacity, webinar_registrations(user_id, approved, profiles(display_name)), webinar_files(id, name)")
     .order("starts_at", { ascending: false })
     .limit(30);
 
@@ -30,6 +31,9 @@ export default async function LiveAdminPage() {
           <div key={w.id} className="mt-5 rounded-2xl border border-ink-200 p-5">
             <p className="font-semibold">{w.title}</p>
             <p className="text-sm text-ink-700">{fmt(w.starts_at)} · {approved} of {w.capacity} places approved</p>
+            <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-ink-500">Files for approved learners</p>
+            <ul className="mt-1 text-sm">{((w.webinar_files as unknown as Array<{ id: string; name: string }>) ?? []).map((f) => <li key={f.id}>{f.name}</li>)}</ul>
+            <WebinarUpload webinarId={w.id} />
             <ul className="mt-3 divide-y divide-ink-100">
               {regs.length === 0 && <li className="py-2 text-sm text-ink-600">No registrations yet.</li>}
               {regs.map((r) => (
