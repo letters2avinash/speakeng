@@ -1,11 +1,16 @@
 /* SpeakEng service worker: offline shell, cached static assets, push notifications.
  * Network-first for pages and API so content stays fresh; cache-first for hashed assets.
  * Audio and media are never cached here (privacy and size). Bump CACHE when shell files change. */
-const CACHE = "speakeng-shell-v1";
-const SHELL = ["/", "/brand/logo.svg", "/manifest.webmanifest", "/offline"];
+const CACHE = "speakeng-shell-v2";
+const SHELL = ["/", "/brand/logo.png", "/manifest.webmanifest", "/offline"];
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // Cache each file on its own, so one missing file cannot stop the worker from installing.
+  event.waitUntil(
+    caches.open(CACHE)
+      .then((c) => Promise.all(SHELL.map((url) => c.add(url).catch(() => undefined))))
+      .then(() => self.skipWaiting()),
+  );
 });
 
 self.addEventListener("activate", (event) => {
