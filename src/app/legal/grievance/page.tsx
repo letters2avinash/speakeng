@@ -4,7 +4,7 @@ import { DraftBanner } from "@/components/legal/draft-banner";
 export const metadata = { title: "Grievance officer" };
 
 export default function GrievancePage() {
-  const name = process.env.GRIEVANCE_OFFICER_NAME || "[Grievance officer name to be confirmed]";
+  const name = process.env.GRIEVANCE_OFFICER_NAME || "Shashank Kumar";
   return (
     <article className="prose-speakeng mx-auto max-w-3xl space-y-4 px-4 py-10 leading-relaxed text-ink-800">
       <DraftBanner />
@@ -16,7 +16,7 @@ export default function GrievancePage() {
         <div><dt className="font-semibold">Email</dt><dd><a className="underline" href={`mailto:${CONTACT.grievanceEmail}`}>{CONTACT.grievanceEmail}</a></dd></div>
         <div><dt className="font-semibold">Phone and WhatsApp Business</dt><dd><a className="underline" href={`tel:${CONTACT.phoneE164}`}>{CONTACT.phoneDisplay}</a></dd></div>
       </dl>
-      <p>We acknowledge complaints promptly and respond within the timelines set by the DPDP Act, 2023 and its rules [confirm timelines with counsel]. You can also use the in-app report button on any post, comment, profile or message.</p>
+      <p>We acknowledge complaints within 2 working days and aim to resolve them within 30 days. You can also use the in-app report button on any post, comment, profile or message.</p>
     </article>
   );
 }

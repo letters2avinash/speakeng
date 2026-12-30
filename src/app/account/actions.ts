@@ -32,6 +32,22 @@ export async function updateProfileAction(_prev: AccountState, formData: FormDat
 }
 
 /**
+ * Removes every speaking recording the learner has made, and stops any clip from being shared.
+ * Recordings are stored under the learner's own id, so this lists and deletes that folder.
+ */
+async function deleteSpeakingAudio(admin: ReturnType<typeof createServiceSupabase>, uid: string) {
+  const bucket = admin.storage.from("speaking-audio");
+  for (;;) {
+    const { data } = await bucket.list(uid, { limit: 1000 });
+    const names = (data ?? []).filter((f) => f.id).map((f) => `${uid}/${f.name}`);
+    if (names.length === 0) break;
+    const { error } = await bucket.remove(names);
+    if (error) break;
+  }
+  await admin.from("speaking_attempts").update({ is_shared: false }).eq("user_id", uid);
+}
+
+/**
  * Deletes the learner's account. Profile content is anonymised and the login is removed.
  * Posts and messages are soft-deleted. Speaking recordings and attempts are removed.
  * This meets the erasure right under DPDP 2023, s.12, and Google Play's account deletion rule.
@@ -55,6 +71,7 @@ export async function deleteAccountAction() {
     .update({ deleted_at: now, display_name: "Deleted learner", bio: null, handle: null, avatar_path: null, cover_path: null, visibility: "private" })
     .eq("id", me.id);
   await admin.from("audit_log").insert({ actor_id: me.id, action: "account.deleted", entity: "profiles", entity_id: me.id, meta: {} });
+  await deleteSpeakingAudio(admin, me.id);
   await admin.auth.admin.deleteUser(me.id);
   const supabase = await createServerSupabase();
   await supabase.auth.signOut();

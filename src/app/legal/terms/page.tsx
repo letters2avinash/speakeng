@@ -20,7 +20,7 @@ export default function TermsPage() {
       <h2 className="text-xl font-semibold">Content</h2>
       <p>Our lessons and questions are ours. You keep the rights to what you post and give us a licence to show it on the service.</p>
       <h2 className="text-xl font-semibold">Liability</h2>
-      <p>[Liability limits and governing law (India, courts of [city]) to be confirmed with counsel.]</p>
+      <p>This agreement is governed by the laws of India. The courts of Patna, Bihar have jurisdiction.</p>
     </article>
   );
 }
