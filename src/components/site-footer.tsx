@@ -7,6 +7,7 @@ const LEGAL = [
   { href: "/legal/terms", label: "Terms" },
   { href: "/legal/refund", label: "Refunds" },
   { href: "/legal/grievance", label: "Grievance officer" },
+  { href: "/legal/delete-account", label: "Delete account" },
 ] as const;
 
 /** A slim footer: brand and legal links on one row, contact and social links on the next. */

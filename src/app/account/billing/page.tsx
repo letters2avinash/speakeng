@@ -23,7 +23,7 @@ export default async function BillingPage() {
           {(subs ?? []).map((s, i) => (
             <li key={i}>{(s.plans as unknown as { name: string } | null)?.name ?? s.plan_id} · {s.status} · until {new Date(s.current_period_end as string).toLocaleDateString("en-IN", { timeZone: "Asia/Kolkata" })}</li>
           ))}
-          {(subs ?? []).length === 0 && <li>Free. <Link href="/pricing" className="underline">See plans</Link>.</li>}
+          {(subs ?? []).length === 0 && <li>Free.<span data-web-only> <Link href="/pricing" className="underline">See plans</Link>.</span></li>}
         </ul>
       </div>
       <h2 className="mt-8 font-semibold">Orders and invoices</h2>

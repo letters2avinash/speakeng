@@ -77,3 +77,14 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Google Play app: hide purchase paths (see src/components/android-app-mode.tsx). */
+[data-app-only] {
+  display: none;
+}
+html.in-android-app [data-web-only] {
+  display: none !important;
+}
+html.in-android-app [data-app-only] {
+  display: block;
+}

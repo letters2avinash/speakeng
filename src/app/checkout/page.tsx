@@ -18,7 +18,8 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
     return (
       <section className="mx-auto max-w-lg px-4 py-10">
         <h1 className="text-2xl font-bold">Checkout</h1>
-        <div className="mt-6">
+        <p data-app-only className="mt-6 rounded-lg bg-accent-100 p-3 text-sm text-ink-900">Plans and paid sessions are not available in the Android app yet.</p>
+        <div data-web-only className="mt-6">
           <CheckoutForm kind="plan" itemId={plan.id} label={plan.name} priceLabel={`${formatInr(plan.amount_paise)}${plan.billing_interval === "month" ? " per month" : " one time"}`} />
         </div>
       </section>
@@ -33,7 +34,8 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
       <section className="mx-auto max-w-lg px-4 py-10">
         <h1 className="text-2xl font-bold">Checkout</h1>
         <p className="mt-2 text-sm text-ink-700">{slot.skill} · {new Date(slot.starts_at).toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" })} IST</p>
-        <div className="mt-6">
+        <p data-app-only className="mt-6 rounded-lg bg-accent-100 p-3 text-sm text-ink-900">Plans and paid sessions are not available in the Android app yet.</p>
+        <div data-web-only className="mt-6">
           <CheckoutForm kind="session" itemId={sp.seat} slotId={slot.id} seatType={sp.seat} label={seatLabel} priceLabel="Price per learner" />
         </div>
       </section>
@@ -42,7 +44,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
 
   return (
     <section className="mx-auto max-w-lg px-4 py-10">
-      <p>Choose a plan or a session first. <a className="underline" href="/pricing">See plans</a>.</p>
+      <p data-web-only>Choose a plan or a session first. <a className="underline" href="/pricing">See plans</a>.</p>
     </section>
   );
 }
