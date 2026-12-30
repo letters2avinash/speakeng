@@ -26,7 +26,8 @@ export const CONTACT = {
  * Each entry is rendered as a button in the footer and on the contact page.
  */
 export const SOCIAL_LINKS = {
-  // Facebook and Instagram are added here once the pages exist, so no broken links show.
+  facebook: { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61598431193337" },
+  instagram: { label: "Instagram", href: "https://www.instagram.com/preptician" },
   linkedin: { label: "LinkedIn", href: "https://www.linkedin.com/showcase/speakeng-fun/" },
   whatsapp: {
     label: "WhatsApp",
