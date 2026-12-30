@@ -29,6 +29,8 @@ export default async function SpeakPage() {
       </ul>
       <p className="mt-10 text-sm text-ink-700">
         <Link href="/leaderboard" className="underline">See the leaderboard</Link>
+        {" · "}
+        <Link href="/fill" className="underline">Reading practice: fill in the blanks</Link>
       </p>
     </section>
   );
