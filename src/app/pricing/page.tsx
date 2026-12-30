@@ -19,8 +19,11 @@ export default async function PricingPage() {
     <section className="mx-auto max-w-4xl px-4 py-12">
       <p className="text-sm font-semibold text-brand-600">Pricing</p>
       <h1 className="mt-1 text-3xl font-bold tracking-tight">Start free. Upgrade for more practice.</h1>
-      <p className="mt-2 text-sm text-ink-600">All prices include 18% GST.</p>
+      <p data-web-only className="mt-2 text-sm text-ink-600">All prices include 18% GST.</p>
 
+      <p data-app-only className="mt-6 rounded-lg bg-accent-100 p-3 text-sm text-ink-900">Plans and paid sessions are not available in the Android app yet.</p>
+
+      <div data-web-only>
       <div className="mt-8 grid gap-4 md:grid-cols-2">
         <article className="flex flex-col rounded-2xl border border-ink-200 bg-white p-5">
           <h2 className="font-semibold">Free</h2>
@@ -71,6 +74,7 @@ export default async function PricingPage() {
         <p className="mt-3 text-xs text-ink-600">
           Webinars are free. Refunds follow our <Link href="/legal/refund" className="underline">refund policy</Link>.
         </p>
+      </div>
       </div>
     </section>
   );

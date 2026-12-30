@@ -75,12 +75,12 @@ export default async function LivePage() {
               </p>
               <div className="mt-4 flex flex-wrap gap-3">
                 {me ? (
-                  <Link href={`/checkout?slot=${s.id}&seat=${seats}`} className="inline-flex min-h-9 items-center rounded-lg bg-ink-950 px-4 text-sm font-semibold text-white">Book a seat</Link>
+                  <Link href={`/checkout?slot=${s.id}&seat=${seats}`} data-web-only className="inline-flex min-h-9 items-center rounded-lg bg-ink-950 px-4 text-sm font-semibold text-white">Book a seat</Link>
                 ) : (
                   <Link href="/auth/sign-in?next=/live" className="inline-flex min-h-9 items-center rounded-lg border border-ink-950 px-4 text-sm font-semibold">Sign in to book</Link>
                 )}
                 {solo && me && (
-                  <Link href={`/checkout?slot=${s.id}&seat=personal_solo`} className="inline-flex min-h-9 items-center rounded-lg border border-ink-950 px-4 text-sm font-semibold">Book solo</Link>
+                  <Link href={`/checkout?slot=${s.id}&seat=personal_solo`} data-web-only className="inline-flex min-h-9 items-center rounded-lg border border-ink-950 px-4 text-sm font-semibold">Book solo</Link>
                 )}
               </div>
             </li>

@@ -69,7 +69,7 @@ export default async function CoursePage({ params }: { params: Promise<{ course:
           <div className="mt-3"><CertificateButton courseId={course.id} coursePath={coursePath} /></div>
         </div>
       )}
-      {course.access_tier !== "free" && <p className="mt-6 rounded-lg bg-accent-100 p-3 text-sm">This course is part of SpeakEng Plus. <a className="underline" href="/pricing">See plans</a>.</p>}
+      {course.access_tier !== "free" && <p className="mt-6 rounded-lg bg-accent-100 p-3 text-sm">This course is part of SpeakEng Plus.<span data-web-only className="inline"> <a className="underline" href="/pricing">See plans</a>.</span></p>}
       {!signedIn && <p className="mt-8 text-sm text-ink-700"><Link href={`/auth/sign-in?next=${coursePath}`} className="underline">Sign in</Link> to track your progress.</p>}
     </section>
   );

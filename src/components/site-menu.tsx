@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 
-export type MenuItem = { href: string; label: string };
+export type MenuItem = { href: string; label: string; webOnly?: boolean };
 
 /**
  * One menu for the whole site, opened from a hamburger button on phones and computers.
@@ -53,7 +53,7 @@ export function SiteMenu({ items, topics, speakHref, topicsLabel }: { items: Men
               <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="flex h-10 w-10 items-center justify-center rounded-lg border border-ink-300 text-xl leading-none">×</button>
             </div>
             {items.map((i) => (
-              <Link key={i.href} href={i.href} onClick={() => setOpen(false)} className="flex h-11 items-center rounded-lg px-3 text-base font-semibold hover:bg-ink-50">
+              <Link key={i.href} href={i.href} onClick={() => setOpen(false)} data-web-only={i.webOnly ? "" : undefined} className="flex h-11 items-center rounded-lg px-3 text-base font-semibold hover:bg-ink-50">
                 {i.label}
               </Link>
             ))}

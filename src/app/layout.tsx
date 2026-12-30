@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { PwaRegistrar } from "@/components/pwa-registrar";
 import { InstallPrompt } from "@/components/install-prompt";
+import { AndroidAppMode } from "@/components/android-app-mode";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
@@ -41,7 +42,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const rtl = false; // Urdu is shown LTR in the UI chrome for now; revisit with a design review.
 
   return (
-    <html lang={locale} dir={rtl ? "rtl" : "ltr"}>
+    <html lang={locale} dir={rtl ? "rtl" : "ltr"} suppressHydrationWarning>
+      <head>
+        <AndroidAppMode />
+      </head>
       <body className="min-h-dvh flex flex-col">
         <a href="#main" className="skip-link">
           Skip to content
