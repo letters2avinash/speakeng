@@ -26,7 +26,7 @@ const ERROR_TEXT: Record<string, string> = {
  * Checks: signed in, path belongs to the learner, size limit, daily cap, strict-mode switch.
  */
 /** Practice answers allowed per topic per day (India time). */
-export const PER_TOPIC_DAILY_CAP = 5;
+const PER_TOPIC_DAILY_CAP = 5;
 
 export async function submitAttemptAction(input: {
   questionId: string;
