@@ -25,6 +25,9 @@ const ERROR_TEXT: Record<string, string> = {
  * Records an attempt after the browser has uploaded the WAV to the learner's own folder.
  * Checks: signed in, path belongs to the learner, size limit, daily cap, strict-mode switch.
  */
+/** Practice answers allowed per topic per day (India time). */
+export const PER_TOPIC_DAILY_CAP = 5;
+
 export async function submitAttemptAction(input: {
   questionId: string;
   audioPath: string;
@@ -74,6 +77,17 @@ export async function submitAttemptAction(input: {
     .eq("id", input.questionId)
     .maybeSingle();
   if (!question) return { ok: false, error: ERROR_TEXT.NOT_FOUND! };
+
+  // Cap per topic: each speaking topic, including Pronunciation Manual, gets this many attempts per day.
+  const { count: topicCount } = await supabase
+    .from("speaking_attempts")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", me.id)
+    .eq("task_type_id", question.task_type_id)
+    .gte("created_at", istDayStartIso());
+  if ((topicCount ?? 0) >= PER_TOPIC_DAILY_CAP) {
+    return { ok: false, error: `You have used today's ${PER_TOPIC_DAILY_CAP} practice answers for this topic. Try another topic, or come back tomorrow.` };
+  }
 
   const { data: attempt, error } = await supabase
     .from("speaking_attempts")
